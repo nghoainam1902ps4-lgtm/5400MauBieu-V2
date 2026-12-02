@@ -1,0 +1,20 @@
+# Build output (chứa cả dữ liệu runtime: DB, hồ sơ khách hàng, log, backup)
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Dữ liệu runtime nếu chạy app ngay tại thư mục source
+Data/
+Backup/
+Documents/
+HoSoKH/
+Log/
+Updates/
+*.db
+
+# Office temp files
+~$*

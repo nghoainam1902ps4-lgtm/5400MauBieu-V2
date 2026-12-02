@@ -1,0 +1,144 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+	<PropertyGroup>
+		<AssemblyName>Models</AssemblyName>
+		<GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+		<UseWindowsForms>True</UseWindowsForms>
+		<TargetFramework>net40</TargetFramework>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<LangVersion>12.0</LangVersion>
+		<AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+	</PropertyGroup>
+
+	<!-- Để rỗng để tên resource ăn theo đúng namespace trong code -->
+	<PropertyGroup>
+		<RootNamespace />
+	</PropertyGroup>
+
+	<!-- Ảnh nhúng (giữ nguyên như bạn đang dùng) -->
+	<ItemGroup>
+		<None Remove="resources\ic_folder_open.png" />
+		<None Remove="resources\ic_close.png" />
+		<None Remove="resources\ic_cached.png" />
+		<None Remove="resources\ic_done.png" />
+		<EmbeddedResource Include="resources\ic_folder_open.png" LogicalName="resources/ic_folder_open.png" />
+		<EmbeddedResource Include="resources\ic_close.png" LogicalName="resources/ic_close.png" />
+		<EmbeddedResource Include="resources\ic_cached.png" LogicalName="resources/ic_cached.png" />
+		<EmbeddedResource Include="resources\ic_done.png" LogicalName="resources/ic_done.png" />
+	</ItemGroup>
+
+	<!-- ========= QUY TẮC RESX CHO CLASS LIBRARY ========= -->
+	<ItemGroup>
+		<!-- (1) Mọi *.resx: sinh class resource (Public) + Designer.cs -->
+		<EmbeddedResource Update="**\*.resx">
+			<!-- PublicResXFileCodeGenerator => class resource public để dùng từ project khác -->
+			<Generator>PublicResXFileCodeGenerator</Generator>
+			<LastGenOutput>%(Filename).Designer.cs</LastGenOutput>
+		</EmbeddedResource>
+
+		<!-- (2) Các file bản địa hoá (vd: Labels.vi.resx, Labels.en.resx) GHI ĐÈ để KHÔNG sinh Designer -->
+		<EmbeddedResource Update="**\*.*.resx">
+			<Generator></Generator>
+			<LastGenOutput></LastGenOutput>
+		</EmbeddedResource>
+
+		<!-- (3) Lồng mọi *.Designer.cs (do .resx sinh) dưới đúng file .resx -->
+		<Compile Update="**\*.Designer.cs">
+			<DependentUpon>%(Filename).resx</DependentUpon>
+			<DesignTime>True</DesignTime>
+			<AutoGen>True</AutoGen>
+		</Compile>
+	</ItemGroup>
+	<!-- ================================================ -->
+
+	<!-- Tham chiếu DLL -->
+	<ItemGroup>
+		<Reference Include="Dapper.Contrib">
+			<HintPath>..\Lib\Dapper.Contrib.dll</HintPath>
+		</Reference>
+		<Reference Include="DocxLibrary">
+			<HintPath>..\Lib\DocxLibrary.dll</HintPath>
+		</Reference>
+		<Reference Include="ExcelDataReader">
+			<HintPath>..\Lib\ExcelDataReader.dll</HintPath>
+		</Reference>
+		<Reference Include="ExcelDataReader.DataSet">
+			<HintPath>..\Lib\ExcelDataReader.DataSet.dll</HintPath>
+		</Reference>
+		<Reference Include="ICSharpCode.SharpZipLib">
+			<HintPath>..\Lib\ICSharpCode.SharpZipLib.dll</HintPath>
+		</Reference>
+		<Reference Include="log4net">
+			<HintPath>..\Lib\log4net.dll</HintPath>
+		</Reference>
+		<Reference Include="Newtonsoft.Json">
+			<HintPath>..\Lib\Newtonsoft.Json.dll</HintPath>
+		</Reference>
+		<Reference Include="Ninject">
+			<HintPath>..\Lib\Ninject.dll</HintPath>
+		</Reference>
+		<Reference Include="Ninject.Extensions.Wcf">
+			<HintPath>..\Lib\Ninject.Extensions.Wcf.dll</HintPath>
+		</Reference>
+		<Reference Include="PdfLibrary">
+			<HintPath>..\Lib\PdfLibrary.dll</HintPath>
+		</Reference>
+		<Reference Include="System.Core" />
+		<Reference Include="System.Data" />
+		<Reference Include="System.ServiceModel" />
+		<Reference Include="System.Runtime.Caching" />
+		<Reference Include="System.Management" />
+		<Reference Include="System.ComponentModel.DataAnnotations" />
+		<Reference Include="System.Xml.Linq" />
+		<Reference Include="System.Xml" />
+		<Reference Include="Microsoft.CSharp" />
+	</ItemGroup>
+	<ItemGroup>
+	  <EmbeddedResource Update="Models.ResourceFiles\Client\ClientRes.resx">
+	    <LastGenOutput>ClientRes.Designer.cs</LastGenOutput>
+	  </EmbeddedResource>
+	  <EmbeddedResource Update="Models.ResourceFiles\Core\Icons.resx">
+	    <LastGenOutput>Icons.Designer.cs</LastGenOutput>
+	  </EmbeddedResource>
+	  <EmbeddedResource Update="Models.ResourceFiles\Core\IconsMenu.resx">
+	    <LastGenOutput>IconsMenu.Designer.cs</LastGenOutput>
+	  </EmbeddedResource>
+	  <EmbeddedResource Update="Models.ResourceFiles\FileManager\FileManagerRes.resx">
+	    <LastGenOutput>FileManagerRes.Designer.cs</LastGenOutput>
+	  </EmbeddedResource>
+	  <EmbeddedResource Update="Models.ResourceFiles\Main\MainRes.resx">
+	    <LastGenOutput>MainRes.Designer.cs</LastGenOutput>
+	  </EmbeddedResource>
+	  <EmbeddedResource Update="Models.ResourceFiles\Main\Resources.resx">
+	    <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+	  </EmbeddedResource>
+	  <EmbeddedResource Update="Models.ResourceFiles\Messages\Res_Label.resx">
+	    <LastGenOutput>Res_Label.Designer.cs</LastGenOutput>
+	  </EmbeddedResource>
+	  <EmbeddedResource Update="Models.ResourceFiles\Messages\Res_Messages.resx">
+	    <LastGenOutput>Res_Messages.Designer.cs</LastGenOutput>
+	  </EmbeddedResource>
+	  <EmbeddedResource Update="Models.ResourceFiles\Messages\Res_ValidationMessage.resx">
+	    <LastGenOutput>Res_ValidationMessage.Designer.cs</LastGenOutput>
+	  </EmbeddedResource>
+	  <EmbeddedResource Update="Models.ResourceFiles\Messages\Res_Warning.resx">
+	    <LastGenOutput>Res_Warning.Designer.cs</LastGenOutput>
+	  </EmbeddedResource>
+	  <EmbeddedResource Update="Models.ResourceFiles\Profile\ProfileRes.resx">
+	    <LastGenOutput>ProfileRes.Designer.cs</LastGenOutput>
+	  </EmbeddedResource>
+	  <EmbeddedResource Update="Models.ResourceFiles\Template\TemplateRes.resx">
+	    <LastGenOutput>TemplateRes.Designer.cs</LastGenOutput>
+	  </EmbeddedResource>
+	  <EmbeddedResource Update="Models.ResourceFiles\User\UserRes.resx">
+	    <LastGenOutput>UserRes.Designer.cs</LastGenOutput>
+	  </EmbeddedResource>
+	  <EmbeddedResource Update="Models.ResourceFiles\Utility\UtilityRes.resx">
+	    <LastGenOutput>UtilityRes.Designer.cs</LastGenOutput>
+	  </EmbeddedResource>
+	</ItemGroup>
+	<ItemGroup>
+	  <Folder Include="Models.ResourceFiles\Update\" />
+	</ItemGroup>
+</Project>

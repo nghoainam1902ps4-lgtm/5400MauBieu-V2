@@ -1,0 +1,26 @@
+using System;
+using Dapper.Contrib.Extensions;
+using Models.Interfaces.Server;
+
+namespace Models.Entities;
+
+[Table("Client_AttributeValues")]
+public class ClientAttributeValueEntity : IEntity, ISite
+{
+	[ExplicitKey]
+	public Guid Id { get; set; }
+
+	public int SiteId { get; set; }
+
+	public Guid ClientId { get; set; }
+
+	public Guid AttributeId { get; set; }
+
+	public string Value { get; set; }
+
+	public DateTime CreatedTime { get; set; }
+
+	public DateTime? UpdatedTime { get; set; }
+
+	public Guid CreatedBy { get; set; }
+}

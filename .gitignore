@@ -1,0 +1,114 @@
+# Ignore Visual Studio temporary files, build results, and
+# user-specific files
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+*.dll
+*.exe
+*.pdb
+*.cache
+*.log
+*.vspscc
+*.vssscc
+*.suo
+*.user
+*.sdf
+*.dbmdl
+*.psess
+*.vsp
+*.vsix
+*.docstates
+*.pidb
+*.svclog
+*.scc
+*.suo
+*.ntvs_analysis.dat
+*.njsproj
+*.sln.docstates
+*.orig
+
+# Visual Studio Code
+.vscode/
+
+# Visual Studio
+.vs/
+
+# Others
+*.swp
+*.bak
+*.tmp
+*.vsidx
+
+# Office temp files
+~$*
+
+# Windows image file caches
+Thumbs.db
+ehthumbs.db
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# NuGet packages
+*.nupkg
+# The packages folder can be ignored because of Package Restore
+**/packages/*
+
+# Others
+*.rar
+*.zip
+*.7z
+*.tar
+*.gz
+*.tgz
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.bak
+*.tmp
+*.temp
+*.old
+*.orig
+
+# Ignore docx and other output files
+*.docx
+*.xlsx
+*.pdf
+*.doc
+*.xls
+*.ppt
+*.pptx
+
+# Ignore Temp folders
+Temp/
+*.scc
+
+# Ignore all .vsidx files
+*.vsidx
+
+# "*.user" o tren khop ca thu muc ma nguon (BUS.User, Daos.User...) vi core.ignorecase; giu lai cac thu muc do
+!*.User/
+
+# --- Bổ sung khi tạo bản phát hành sạch V1.0.0 ---
+# Dữ liệu runtime/khách hàng: tuyệt đối không đưa lên git
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+**/Data/
+**/Backup/
+**/HoSoKH/
+**/Documents/
+**/Log/
+# Thư viện bên thứ ba dùng để build (HintPath ..\Lib\)
+!Lib/
+!Lib/*.dll
+# Mã nguồn bị "*.cache" chặn nhầm (Windows không phân biệt hoa thường)
+!Control/Ctrl.Cache/

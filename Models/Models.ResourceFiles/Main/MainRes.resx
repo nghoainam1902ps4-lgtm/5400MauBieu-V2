@@ -1,0 +1,403 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppSetting_ReadTextSpecial1" xml:space="preserve">
+    <value>App_ReadTextSpecial1</value>
+  </data>
+  <data name="MauBieuVersion" xml:space="preserve">
+    <value>Phiên bản: {0}</value>
+  </data>
+  <data name="FolerNotFound" xml:space="preserve">
+    <value>Không tìm thấy thư mục data</value>
+  </data>
+  <data name="KeyExpired" xml:space="preserve">
+    <value>Phần mềm đã hết hạn sử dụng!</value>
+  </data>
+  <data name="AppSetting_LastAccess" xml:space="preserve">
+    <value>App_LastAccess</value>
+  </data>
+  <data name="UpdateSettingSucess" xml:space="preserve">
+    <value>Vui lòng khởi động lại chương trình!</value>
+  </data>
+  <data name="CantOpenFile" xml:space="preserve">
+    <value>Không thể mở file</value>
+  </data>
+  <data name="RemainDays" xml:space="preserve">
+    <value>Còn {0} ngày sử dụng</value>
+  </data>
+  <data name="AppSetting_ReadTextSpecial" xml:space="preserve">
+    <value>App_ReadTextSpecial</value>
+  </data>
+  <data name="JsonNameAppdata" xml:space="preserve">
+    <value>info.maubieu</value>
+  </data>
+  <data name="NeedRestart" xml:space="preserve">
+    <value>Khởi động lại chương trình để sử dụng phần mềm.</value>
+  </data>
+  <data name="AppSetting_NumberOfOpenApp" xml:space="preserve">
+    <value>App_NumberOfOpen</value>
+  </data>
+  <data name="AppSetting_ChatConfig" xml:space="preserve">
+    <value>App_ChatConfig</value>
+  </data>
+  <data name="FileNotFound" xml:space="preserve">
+    <value>Không tìm thấy file</value>
+  </data>
+  <data name="ImportSuccess" xml:space="preserve">
+    <value>Import thành công.</value>
+  </data>
+  <data name="RemainDaysPopup" xml:space="preserve">
+    <value>App còn lại {0} ngày sử dụng</value>
+  </data>
+  <data name="RequireSelectFolder" xml:space="preserve">
+    <value>Vui lòng chọn đường dẫn thư mục chứa file APC.exe</value>
+  </data>
+  <data name="AppSetting_ShowAgreementForm" xml:space="preserve">
+    <value>App_ShowAgreementForm</value>
+  </data>
+  <data name="RequireCheckbox" xml:space="preserve">
+    <value>Vui lòng  đồng ý điều khoản để tiếp tục!</value>
+  </data>
+  <data name="AppSetting_AutoUpdate" xml:space="preserve">
+    <value>App_AutoUpdate</value>
+  </data>
+  <data name="AppSetting_IsSetupFileName" xml:space="preserve">
+    <value>App_IsSetupFileName</value>
+  </data>
+  <data name="AppSetting_ShowTab" xml:space="preserve">
+    <value>App_ShowTab</value>
+  </data>
+  <data name="BackupSuccess" xml:space="preserve">
+    <value>Sao lưu và dọn rác thành công!</value>
+  </data>
+  <data name="DataNull" xml:space="preserve">
+    <value>Không có dữ liệu</value>
+  </data>
+  <data name="RequireVersion" xml:space="preserve">
+    <value>Phiên bản phải từ 6.5.5.0 trở lên</value>
+  </data>
+  <data name="ValidKey" xml:space="preserve">
+    <value>Kích hoạt thành công!</value>
+  </data>
+  <data name="FolderNotNull" xml:space="preserve">
+    <value>Đường dẫn không được để trống!</value>
+  </data>
+  <data name="UpdateSuccess" xml:space="preserve">
+    <value>Cập nhật thành công, chương trình sẽ khởi động lại!</value>
+  </data>
+  <data name="AppSetting_CheckUpdateInternal" xml:space="preserve">
+    <value>App_CheckUpdateInternal</value>
+  </data>
+  <data name="AppSetting_PrinterListConfig" xml:space="preserve">
+    <value>App_PrinterListConfig</value>
+  </data>
+  <data name="KeyNotFound" xml:space="preserve">
+    <value>Không tồn tại Key của máy này trong dữ liệu!</value>
+  </data>
+  <data name="StatusBarDate" xml:space="preserve">
+    <value>Hôm nay: {0}</value>
+  </data>
+  <data name="StatusBarUser" xml:space="preserve">
+    <value>Người dùng: {0}</value>
+  </data>
+  <data name="AppSetting_LinkUpdate" xml:space="preserve">
+    <value>Link_Update</value>
+  </data>
+  <data name="AppAndDataNotEqual" xml:space="preserve">
+    <value>Phiên bản dữ liệu và ứng dụng không giống nhau!
+Vui lòng mở form 'Thực thi lệnh', sau đó gõ 'Update Data' và thực thi!</value>
+  </data>
+  <data name="AppSetting_UpdateTime" xml:space="preserve">
+    <value>Update_Time</value>
+  </data>
+  <data name="ChatTemplate" xml:space="preserve">
+    <value>&lt;meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/&gt;&lt;html lang="en" xmlns="http://www.w3.org/1999/xhtml"&gt;&lt;head&gt; &lt;meta charset="utf-8"/&gt; &lt;title&gt;&lt;/title&gt; &lt;style&gt;body{background-color: #F5F5F5; margin: 0px;}.container{padding: 0; background-color: #FFF; box-shadow: 0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23);}.online{position: relative; top: 25px; left: 20px; width: 10px; height: 10px; background-color: #8BC34A; border-radius: 13px; border: 3px solid #FAFAFA;}.offline{position: relative; top: 25px; left: 20px; width: 10px; height: 10px; background-color: #E8E5E5; border-radius: 13px; border: 2px solid lightgray;}.onlinegroup{position: relative; top: 0px; left: 90px; width: 10px; height: 10px; background-color: #8BC34A; border-radius: 13px; border: 3px solid #FAFAFA;}.offlinegroup{position: relative; top: 0px; left: 90px; width: 10px; height: 10px; background-color: #E8E5E5; border-radius: 13px; border: 2px solid lightgray;}.desc-contact{height: 43px; width: 50%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}.chat{width: 100%; display: inline-block; float: right;}.header-chat{background-color: #FFF; height: 30px; box-shadow: 0px 3px 2px rgba(0,0,0,0.100); display: flex; align-items: center; position: fixed; width: 100%; text-align: center; z-index: 1000;}.chat .header-chat .icon{margin-left: 30px; color: #515151; font-size: 14pt;}.chat .header-chat .name{text-transform: uppercase; font-family: Tahoma, sans-serif; font-size: 13pt; color: #515151; width:100%;}.chat .header-chat .right{position: absolute; right: 40px;}.chat .messages-chat{padding: 25px 15px; height: 100%; overflow-y: auto; margin-top: 20px;}.chat .messages-chat .message{display: flex; align-items: center; margin-bottom: 8px; width: calc(100% - 50px);}.chat .messages-chat .message .photo{display: block; width: 32px; height: 32px; background: #E6E7ED; -moz-border-radius: 50px; border-radius: 50px; background-position: center; background-size: cover; background-repeat: no-repeat;}.chat .messages-chat .message .photogroup{display: block; width: 100px; height: 32px; background: #E6E7ED; background-position-x: 0%; background-position-y: 0%; -moz-border-radius: 5px; border-radius: 5px; background-position: center; text-align: center; padding-top: 10px; font-weight: bold;}.chat .messages-chat .text{margin: 0 3px; background-color: #dbdbdb; padding: 15px; border-radius: 12px; font-size: 15px;}.text-only{margin-left: 45px;}.message .send-time{visibility: hidden; background-color: #696b6c; color: #fff; text-align: center; border-radius: 6px; padding: 3px; position: absolute; z-index: 1; font-size: 12px;}.message:hover .send-time{visibility: visible;}.send{float: right; margin-right: 0px !important; margin-left: auto;}.send .text{background-color: #1877F2 !important; color: white !important;}.send .clickable{cursor: pointer;}&lt;/style&gt;&lt;/head&gt;&lt;body&gt; &lt;div class="container"&gt; &lt;div class="row"&gt; &lt;section class="chat"&gt; &lt;div class="header-chat"&gt; &lt;div class="name"&gt;{{UserName}}&lt;/div&gt;&lt;/div&gt;&lt;div id="messages-chat" class="messages-chat"&gt;{{ChatData}}&lt;/div&gt;&lt;/section&gt; &lt;/div&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</value>
+  </data>
+  <data name="NoteImportSuccess" xml:space="preserve">
+    <value>Import ghi chú thành công!</value>
+  </data>
+  <data name="StopProcess" xml:space="preserve">
+    <value>Bạn có chắc chắc dừng? Bạn sẽ phải xóa dữ liệu và Import lại!</value>
+  </data>
+  <data name="Processing" xml:space="preserve">
+    <value>Đang xử lý...</value>
+  </data>
+  <data name="ConfirmDelete" xml:space="preserve">
+    <value>Bạn có chắc chắn xóa dữ liệu?</value>
+  </data>
+  <data name="AppSetting_TimeForClean" xml:space="preserve">
+    <value>App_Time</value>
+  </data>
+  <data name="APCOldFiles" xml:space="preserve">
+    <value>AForge.Imaging.xml
+AForge.Math.xml
+AForge.Video.DirectShow.xml
+AForge.Video.xml
+AForge.xml
+Client.Business.dll
+Client.Domains.dll
+Client.Forms.dll
+Client.IServices.dll
+Client.Repositories.dll
+Client.Services.dll
+ClosedXML.dll
+Core.Client.dll
+Core.Database.dll
+Core.Server.dll
+Core.Share.dll
+Core.Wpf.dll
+Core.Wpf.pdb
+EntityFramework.dll
+EntityFramework.SqlServer.dll
+EntityFramework.SqlServerCompact.dll
+FileManager.Business.dll
+FileManager.Domains.dll
+FileManager.Forms.dll
+FileManager.Repositories.dll
+FileManager.Services.dll
+Info.Business.dll
+Info.Domains.dll
+Info.Forms.dll
+info.lundin.math.dll
+Info.Repositories.dll
+Info.Services.dll
+Main.Business.dll
+Main.Domains.dll
+Main.Forms.dll
+Main.Forms.dll.config
+Main.Repositories.dll
+Main.Services.dll
+Menu.Domains.dll
+Menu.Repositories.dll
+Menu.Services.dll
+Profile.Business.dll
+Profile.Domains.dll
+Profile.Forms.dll
+Profile.IServices.dll
+Profile.Repositories.dll
+Profile.Services.dll
+Template.Business.dll
+Template.Business.dll.config
+Template.Domains.dll
+Template.Forms.dll
+Template.Forms.dll.config
+Template.IServices.dll
+Template.Repositories.dll
+Template.Services.dll
+Update.Business.dll
+Update.Business.dll.config
+Update.Domains.dll
+Update.Forms.dll
+Update.Forms.dll.config
+Update.IEnterService.dll
+Update.Repositories.dll
+Update.Services.dll
+Update.Wpfs.dll
+Update.Wpfs.dll.config
+Update.Wpfs.pdb
+User.Business.dll
+User.Domains.dll
+User.Repositories.dll
+User.Services.dll
+Utility.Bussiness.dll
+Utility.Domains.dll
+Utility.Forms.dll
+Utility.Forms.dll.config
+Utility.IServices.dll
+Utility.Repositories.dll
+Utility.Services.dll
+zxing.xml</value>
+  </data>
+  <data name="ProfileImportSuccess" xml:space="preserve">
+    <value>Import hồ sơ thành công</value>
+  </data>
+  <data name="ConfirmImport" xml:space="preserve">
+    <value>Chức năng này sẽ xoá toàn bộ dữ liệu hiện đang có và thay thế bằng dữ liệu sắp được import vào. Bạn có muốn tiếp tục không?</value>
+  </data>
+  <data name="AppSetting_CheckUpdateTimer" xml:space="preserve">
+    <value>App_CheckUpdateTimer</value>
+  </data>
+  <data name="BranchImportSuccess" xml:space="preserve">
+    <value>Import chi nhánh thành công</value>
+  </data>
+  <data name="AppSetting_SetupFileName" xml:space="preserve">
+    <value>App_SetupFileName</value>
+  </data>
+  <data name="FolderNotExists" xml:space="preserve">
+    <value>Thư mục không tồn tại! Vui lòng chọn thư mục khác!</value>
+  </data>
+  <data name="ImportNotSuccess" xml:space="preserve">
+    <value>Import không thành công.</value>
+  </data>
+  <data name="AppSetting_HideMenuSync" xml:space="preserve">
+    <value>App_HideMenuSync</value>
+  </data>
+  <data name="ErrorTime" xml:space="preserve">
+    <value>Lỗi! Thời gian hệ thống bị thay đổi, vui lòng bấm "No" và kiểm tra lại ngày giờ của máy tính. Nếu ngày giờ của máy tính đã chính xác nhưng vẫn hiện thông báo này, hãy bấm "Yes"</value>
+  </data>
+  <data name="AppInfoNotFound" xml:space="preserve">
+    <value>Không tìm thấy thông tin AppInfo.dom!</value>
+  </data>
+  <data name="InvalidKey" xml:space="preserve">
+    <value>Key kích hoạt không đúng!</value>
+  </data>
+  <data name="UpdateQuestion" xml:space="preserve">
+    <value>Dữ liệu đã {0} ngày chưa sao lưu,
+bạn có muốn sao lưu ngay bây giờ?</value>
+  </data>
+  <data name="AppSetting_ProfileSize" xml:space="preserve">
+    <value>App_ProfileSize</value>
+  </data>
+  <data name="NotFoundFolder" xml:space="preserve">
+    <value>Không tìm thấy thư mục data</value>
+  </data>
+  <data name="StatusBarAppVersion" xml:space="preserve">
+    <value>App phiên bản: {0}</value>
+  </data>
+  <data name="AppSetting_SiteIdSelected" xml:space="preserve">
+    <value>App_SiteIdSelected</value>
+  </data>
+  <data name="CantConnect" xml:space="preserve">
+    <value>Lỗi kết nối!</value>
+  </data>
+  <data name="UploadFileSuccess" xml:space="preserve">
+    <value>Tải file dự án thành công.</value>
+  </data>
+  <data name="InValid" xml:space="preserve">
+    <value>Đã sẵn sàng để Import</value>
+  </data>
+  <data name="ConnectSuccess" xml:space="preserve">
+    <value>Kết nối thành công!</value>
+  </data>
+  <data name="RequireSelectDataDelete" xml:space="preserve">
+    <value>Vui lòng chọn dữ liệu cần xóa!</value>
+  </data>
+  <data name="AppSetting_AppTitle" xml:space="preserve">
+    <value>App_Title</value>
+  </data>
+  <data name="AppSetting_IsAutoPrint" xml:space="preserve">
+    <value>App_IsAutoPrint</value>
+  </data>
+  <data name="InvalidKeyTime" xml:space="preserve">
+    <value>KEY bị lỗi, vui lòng kiểm tra lại ngày giờ hệ thống!</value>
+  </data>
+  <data name="APCFolderAppdata" xml:space="preserve">
+    <value>APC</value>
+  </data>
+</root>

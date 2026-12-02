@@ -1,0 +1,641 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Forms;
+using CBase.Controls;
+using CBase.Forms;
+using Forms.Profile;
+using Forms.FileManager;
+using Ninject;
+using Ninject.Parameters;
+using Shared.Entities;
+using Shared.Helpers;
+using Shared.Interfaces.Menu;
+using Shared.Interfaces.Profile;
+using Shared.Models.Core;
+using Shared.Models.Menu;
+using Shared.Models.Profile;
+using Shared.ResourceFiles.Messages;
+
+namespace Forms.Client
+{
+    public partial class gd_client_searchHS : BaseForm
+    {
+        private IMenuService _menuService;
+        private UserModel _currentUser;
+        private Form _parentForm;
+        private new Timer _searchTimer;
+        
+        // Controls
+        private ApcTextBox txtSearch;
+        private ComboBox_5491 cbbModule;
+        private ComboBox_5491 cbbCategory;
+        private ComboBox_5491 cbbFolder;
+        private ApcGrid dgvResults;
+        private Button_5491 btnSearch;
+        private Button_5491 btnClose;
+        private Label lblSearch;
+        private Label lblModule;
+        private Label lblCategory;
+        private Label lblFolder;
+        
+        // Data
+        private List<MenuModel> _allMenus;
+
+        public gd_client_searchHS() : this(null)
+        {
+        }
+
+        public gd_client_searchHS(Form parentForm)
+        {
+            InitializeComponent();
+            SetupDataGridView();
+            _parentForm = parentForm;
+            _menuService = ApcIoc.Kernel.Get<IMenuService>(new IParameter[0]);
+            _currentUser = FormCore.User;
+            LoadData();
+            SetupEvents();
+            
+            // Thiết lập vị trí hiển thị ở giữa màn hình/parent form
+            SetupFormPosition();
+            
+            // Khởi tạo timer cho real-time search
+            SetupSearchTimer();
+        }
+
+        private void SetupFormPosition()
+        {
+            // Thiết lập vị trí form ở giữa màn hình hoặc parent form
+            if (_parentForm != null)
+            {
+                // Tính toán vị trí ở giữa parent form
+                this.StartPosition = FormStartPosition.Manual;
+                
+                // Đợi form load xong rồi mới set vị trí
+                this.Load += (s, e) => {
+                    CenterToParent();
+                };
+            }
+            else
+            {
+                this.StartPosition = FormStartPosition.CenterScreen;
+            }
+        }
+
+        private void CenterToParent()
+        {
+            if (_parentForm != null)
+            {
+                // Tính toán vị trí ở giữa parent form
+                int x = _parentForm.Location.X + (_parentForm.Width - this.Width) / 2;
+                int y = _parentForm.Location.Y + (_parentForm.Height - this.Height) / 2;
+                
+                // Đảm bảo form không bị ra ngoài màn hình
+                var screen = Screen.FromControl(_parentForm);
+                x = Math.Max(screen.WorkingArea.X, Math.Min(x, screen.WorkingArea.Right - this.Width));
+                y = Math.Max(screen.WorkingArea.Y, Math.Min(y, screen.WorkingArea.Bottom - this.Height));
+                
+                this.Location = new Point(x, y);
+            }
+        }
+
+        private void SetupSearchTimer()
+        {
+            // Khởi tạo timer với delay 500ms để tránh search quá nhiều khi user đang gõ
+            _searchTimer = new Timer();
+            _searchTimer.Interval = 500; // 500ms delay
+            _searchTimer.Tick += SearchTimer_Tick;
+        }
+
+        private void SearchTimer_Tick(object sender, EventArgs e)
+        {
+            // Dừng timer và thực hiện search
+            _searchTimer.Stop();
+            PerformSearch();
+        }
+
+        private void SetupDataGridView()
+        {
+            dgvResults.Columns.Clear();
+            
+            // Cột 1: Số thứ tự
+            var colSTT = new DataGridViewTextBoxColumn();
+            colSTT.Name = "STT";
+            colSTT.HeaderText = "STT";
+            colSTT.Width = 50;
+            colSTT.ReadOnly = true;
+            dgvResults.Columns.Add(colSTT);
+
+            // Cột 2: Tên Menu (Module Title)
+            var colMenuName = new DataGridViewTextBoxColumn();
+            colMenuName.Name = "MenuName";
+            colMenuName.HeaderText = "Tên Menu";
+            colMenuName.Width = 120;
+            colMenuName.ReadOnly = true;
+            dgvResults.Columns.Add(colMenuName);
+
+            // Cột 3: Tên nhóm hồ sơ (Category Title)
+            var colCategoryName = new DataGridViewTextBoxColumn();
+            colCategoryName.Name = "CategoryName";
+            colCategoryName.HeaderText = "Tên nhóm hồ sơ";
+            colCategoryName.Width = 220;
+            colCategoryName.ReadOnly = true;
+            dgvResults.Columns.Add(colCategoryName);
+
+            // Cột 4: Loại hồ sơ (Folder Title)
+            var colFolderName = new DataGridViewTextBoxColumn();
+            colFolderName.Name = "FolderName";
+            colFolderName.HeaderText = "Loại hồ sơ";
+            colFolderName.Width = 300;
+            colFolderName.ReadOnly = true;
+            dgvResults.Columns.Add(colFolderName);
+
+            // Cột 5: Icon (ImgMenu)
+            var colIcon = new DataGridViewTextBoxColumn();
+            colIcon.Name = "IconName";
+            colIcon.HeaderText = "Icon hồ sơ";
+            colIcon.Width = 100;
+            colIcon.ReadOnly = true;
+            dgvResults.Columns.Add(colIcon);
+
+            // Hidden columns for data
+            var colModuleId = new DataGridViewTextBoxColumn();
+            colModuleId.Name = "ModuleId";
+            colModuleId.Visible = false;
+            dgvResults.Columns.Add(colModuleId);
+
+            var colCategoryId = new DataGridViewTextBoxColumn();
+            colCategoryId.Name = "CategoryId";
+            colCategoryId.Visible = false;
+            dgvResults.Columns.Add(colCategoryId);
+
+            var colFolderId = new DataGridViewTextBoxColumn();
+            colFolderId.Name = "FolderId";
+            colFolderId.Visible = false;
+            dgvResults.Columns.Add(colFolderId);
+        }
+
+        private void LoadData()
+        {
+            try
+            {
+                // Load menu data
+                _allMenus = _menuService.GetMenus(_currentUser);
+                
+                // Load combobox data
+                LoadModuleComboBox();
+                LoadCategoryComboBox();
+                LoadFolderComboBox();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi khi tải dữ liệu: {ex.Message}", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+            }
+        }
+
+        private void LoadModuleComboBox()
+        {
+            cbbModule.DataSource = null;
+            var moduleList = new List<ComboBoxItem>();
+            moduleList.Add(new ComboBoxItem { Text = "-- Tất cả Menu --", Value = null });
+            
+            if (_allMenus != null)
+            {
+                foreach (var module in _allMenus)
+                {
+                    moduleList.Add(new ComboBoxItem { Text = module.Title, Value = module });
+                }
+            }
+            
+            cbbModule.DataSource = moduleList;
+            cbbModule.DisplayMember = "Text";
+            cbbModule.ValueMember = "Value";
+            cbbModule.SelectedIndex = 0;
+        }
+
+        private void LoadCategoryComboBox()
+        {
+            var selectedModule = GetSelectedModule();
+            
+            cbbCategory.DataSource = null;
+            var categoryList = new List<ComboBoxItem>();
+            categoryList.Add(new ComboBoxItem { Text = "-- Tất cả nhóm hồ sơ --", Value = null });
+            
+            if (selectedModule != null && selectedModule.SubMenus != null)
+            {
+                foreach (var category in selectedModule.SubMenus)
+                {
+                    categoryList.Add(new ComboBoxItem { Text = category.Title, Value = category });
+                }
+            }
+            else if (selectedModule == null && _allMenus != null)
+            {
+                // Show all categories from all modules
+                foreach (var module in _allMenus)
+                {
+                    if (module.SubMenus != null)
+                    {
+                        foreach (var category in module.SubMenus)
+                        {
+                            categoryList.Add(new ComboBoxItem { Text = category.Title, Value = category });
+                        }
+                    }
+                }
+            }
+            
+            cbbCategory.DataSource = categoryList;
+            cbbCategory.DisplayMember = "Text";
+            cbbCategory.ValueMember = "Value";
+            cbbCategory.SelectedIndex = 0;
+        }
+
+        private void LoadFolderComboBox()
+        {
+            var selectedCategory = GetSelectedCategory();
+            
+            cbbFolder.DataSource = null;
+            var folderList = new List<ComboBoxItem>();
+            folderList.Add(new ComboBoxItem { Text = "-- Tất cả loại hồ sơ --", Value = null });
+            
+            if (selectedCategory != null && selectedCategory.SubMenus != null)
+            {
+                foreach (var folder in selectedCategory.SubMenus)
+                {
+                    folderList.Add(new ComboBoxItem { Text = folder.Title, Value = folder });
+                }
+            }
+            else if (selectedCategory == null)
+            {
+                // Show all folders from all categories
+                if (_allMenus != null)
+                {
+                    foreach (var module in _allMenus)
+                    {
+                        if (module.SubMenus != null)
+                        {
+                            foreach (var category in module.SubMenus)
+                            {
+                                if (category.SubMenus != null)
+                                {
+                                    foreach (var folder in category.SubMenus)
+                                    {
+                                        folderList.Add(new ComboBoxItem { Text = folder.Title, Value = folder });
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            
+            cbbFolder.DataSource = folderList;
+            cbbFolder.DisplayMember = "Text";
+            cbbFolder.ValueMember = "Value";
+            cbbFolder.SelectedIndex = 0;
+        }
+
+        private void SetupEvents()
+        {
+            btnSearch.Click += BtnSearch_Click;
+            btnClose.Click += BtnClose_Click;
+            cbbModule.SelectedIndexChanged += CbbModule_SelectedIndexChanged;
+            cbbCategory.SelectedIndexChanged += CbbCategory_SelectedIndexChanged;
+            txtSearch.KeyDown += TxtSearch_KeyDown;
+            txtSearch.TextChanged += TxtSearch_TextChanged; // Real-time search
+            dgvResults.CellDoubleClick += DgvResults_CellDoubleClick;
+        }
+
+        private void CbbModule_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            LoadCategoryComboBox();
+            LoadFolderComboBox();
+            
+            // Trigger real-time search khi thay đổi module
+            TriggerRealTimeSearch();
+        }
+
+        private void CbbCategory_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            LoadFolderComboBox();
+            
+            // Trigger real-time search khi thay đổi category
+            TriggerRealTimeSearch();
+        }
+
+        private void TriggerRealTimeSearch()
+        {
+            // Chỉ search nếu có text hoặc đã chọn filter
+            if (!string.IsNullOrWhiteSpace(txtSearch.Text) || 
+                GetSelectedModule() != null || 
+                GetSelectedCategory() != null)
+            {
+                _searchTimer.Stop();
+                _searchTimer.Start();
+            }
+        }
+
+        private void TxtSearch_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                // Dừng timer và search ngay lập tức khi nhấn Enter
+                _searchTimer.Stop();
+                PerformSearch();
+            }
+        }
+
+        private void TxtSearch_TextChanged(object sender, EventArgs e)
+        {
+            // Reset timer mỗi khi text thay đổi
+            _searchTimer.Stop();
+            _searchTimer.Start();
+        }
+
+        private void BtnSearch_Click(object sender, EventArgs e)
+        {
+            PerformSearch();
+        }
+
+        private void BtnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void DisposeSearchTimer()
+        {
+            // Dispose timer khi form đóng
+            if (_searchTimer != null)
+            {
+                _searchTimer.Stop();
+                _searchTimer.Dispose();
+                _searchTimer = null;
+            }
+        }
+
+        private void DgvResults_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                try
+                {
+                    // Lấy thông tin từ row được chọn
+                    var row = dgvResults.Rows[e.RowIndex];
+                    var folderId = row.Cells["FolderId"].Value?.ToString();
+                    var folderTitle = row.Cells["FolderName"].Value?.ToString();
+                    
+                    if (!string.IsNullOrEmpty(folderId) && Guid.TryParse(folderId, out Guid folderGuid))
+                    {
+                        // Tạo MenuModel giống như trong sidebar
+                        var menuModel = new MenuModel
+                        {
+                            Tag = folderGuid,
+                            Title = folderTitle ?? "Hồ sơ",
+                            ShortcutKeyString = "000000" // Default shortcut
+                        };
+
+                        // Gọi logic mở tab giống như sidebar (form sẽ không tự động đóng)
+                        OpenProfileTab(menuModel);
+                    }
+                    else
+                    {
+                        MessageBox.Show("Không thể mở hồ sơ. Thông tin không hợp lệ.", "Lỗi", 
+                                      MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Lỗi khi mở hồ sơ: {ex.Message}", "Lỗi", 
+                                  MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void OpenProfileTab(MenuModel menuModel)
+        {
+            try
+            {
+                bool success = false;
+                
+                // Nếu có parent form và là F_Main_Main, gọi method HandleDatabaseMenuClick
+                if (_parentForm != null && _parentForm.GetType().Name == "F_Main_Main")
+                {
+                    // Sử dụng reflection để gọi private method HandleDatabaseMenuClick
+                    var method = _parentForm.GetType().GetMethod("HandleDatabaseMenuClick", 
+                        System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                    
+                    if (method != null)
+                    {
+                        method.Invoke(_parentForm, new object[] { menuModel });
+                        success = true;
+                    }
+                }
+
+                // Fallback: Tự implement logic mở tab
+                if (!success)
+                {
+                    success = OpenProfileTabDirect(menuModel);
+                }
+
+                // Không tự động đóng form - để user tự đóng khi muốn
+                if (success)
+                {
+                    // Form vẫn mở để user có thể tiếp tục tìm kiếm hoặc mở thêm tab khác
+                    // Có thể hiển thị thông báo thành công nếu cần
+                    // MessageBox.Show("Đã mở hồ sơ thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi khi mở tab hồ sơ: {ex.Message}", "Lỗi", 
+                              MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private bool OpenProfileTabDirect(MenuModel menuModel)
+        {
+            try
+            {
+                // Lấy các services cần thiết
+                var profileService = ApcIoc.Kernel.Get<IProfileService>(new IParameter[0]);
+                
+                // Kiểm tra asset showing
+                string assetShowingTitle = f_profile_profile_create.GetAssetShowingTitle();
+                if (assetShowingTitle != null)
+                {
+                    MessageBox.Show("Vui lòng đóng màn hình " + assetShowingTitle + " trước khi thực hiện thao tác này", 
+                                  "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return false;
+                }
+
+                // Mở form tạo profile theo logic gốc
+                Guid folderTemplateId = (Guid)menuModel.Tag;
+                var profileShowTypeModel = profileService.IsTemplateCategoryType(FormCore.User, folderTemplateId);
+                
+                if (profileShowTypeModel.IsShowCategoryType)
+                {
+                    var f_File_Profile = ApcIoc.Kernel.Get<F_File_Profile>(new IParameter[0]);
+                    f_File_Profile.Text = menuModel.Title;
+                    f_File_Profile.Code = "000000";
+                    f_File_Profile.SelectedFolderId = profileShowTypeModel.SelectedFolderId.GetValueOrDefault(Guid.Empty);
+                    f_File_Profile.Show();
+                }
+                else
+                {
+                    var f_profile_profile_create = ApcIoc.Kernel.Get<f_profile_profile_create>(new IParameter[0]);
+                    if (f_profile_profile_create.CheckVersion != 10)
+                    {
+                        throw new Exception("Lỗi chưa xác định (E001)!"); //Loi ban quyen
+                    }
+                    f_profile_profile_create.Text = menuModel.Title;
+                    f_profile_profile_create.FormCode = menuModel.ShortcutKeyString;
+                    f_profile_profile_create.Init(folderTemplateId, profileShowTypeModel?.SelectedFolderId, null, null);
+                    f_profile_profile_create.Show();
+                }
+                
+                return true; // Thành công
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi khi mở hồ sơ: {ex.Message}", "Lỗi", 
+                              MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false; // Thất bại
+            }
+        }
+
+        private void PerformSearch()
+        {
+            try
+            {
+                var searchText = txtSearch.Text.Trim().ToLower();
+                var selectedModule = GetSelectedModule();
+                var selectedCategory = GetSelectedCategory();
+                var selectedFolder = GetSelectedFolder();
+
+                var results = new List<SearchResultItem>();
+
+                if (_allMenus != null)
+                {
+                    foreach (var module in _allMenus)
+                    {
+                        // Filter by module if selected
+                        if (selectedModule != null && module != selectedModule)
+                            continue;
+
+                        if (module.SubMenus != null)
+                        {
+                            foreach (var category in module.SubMenus)
+                            {
+                                // Filter by category if selected
+                                if (selectedCategory != null && category != selectedCategory)
+                                    continue;
+
+                                if (category.SubMenus != null)
+                                {
+                                    foreach (var folder in category.SubMenus)
+                                    {
+                                        // Filter by folder if selected
+                                        if (selectedFolder != null && folder != selectedFolder)
+                                            continue;
+
+                                        // Apply text search filter
+                                        bool matchesSearch = string.IsNullOrEmpty(searchText) ||
+                                                           module.Title.ToLower().Contains(searchText) ||
+                                                           category.Title.ToLower().Contains(searchText) ||
+                                                           folder.Title.ToLower().Contains(searchText);
+
+                                        if (matchesSearch)
+                                        {
+                                            results.Add(new SearchResultItem
+                                            {
+                                                ModuleTitle = module.Title,
+                                                CategoryTitle = category.Title,
+                                                FolderTitle = folder.Title,
+                                                IconName = folder.ImgMenu,
+                                                FolderId = folder.Tag?.ToString()
+                                            });
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                DisplayResults(results);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi khi tìm kiếm: {ex.Message}", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void DisplayResults(List<SearchResultItem> results)
+        {
+            dgvResults.Rows.Clear();
+
+            for (int i = 0; i < results.Count; i++)
+            {
+                var result = results[i];
+                var rowIndex = dgvResults.Rows.Add();
+                var row = dgvResults.Rows[rowIndex];
+
+                row.Cells["STT"].Value = (i + 1).ToString();
+                row.Cells["MenuName"].Value = result.ModuleTitle;
+                row.Cells["CategoryName"].Value = result.CategoryTitle;
+                row.Cells["FolderName"].Value = result.FolderTitle;
+                row.Cells["IconName"].Value = result.IconName;
+                row.Cells["FolderId"].Value = result.FolderId;
+            }
+
+            // Update status
+            this.Text = $"Tìm kiếm hồ sơ mẫu biểu - Tìm thấy {results.Count} kết quả";
+        }
+
+        private MenuModel GetSelectedModule()
+        {
+            if (cbbModule.SelectedItem is ComboBoxItem item)
+                return item.Value as MenuModel;
+            return null;
+        }
+
+        private MenuModel GetSelectedCategory()
+        {
+            if (cbbCategory.SelectedItem is ComboBoxItem item)
+                return item.Value as MenuModel;
+            return null;
+        }
+
+        private MenuModel GetSelectedFolder()
+        {
+            if (cbbFolder.SelectedItem is ComboBoxItem item)
+                return item.Value as MenuModel;
+            return null;
+        }
+
+
+    }
+
+    // Helper classes
+    public class ComboBoxItem
+    {
+        public string Text { get; set; }
+        public object Value { get; set; }
+
+        public override string ToString()
+        {
+            return Text;
+        }
+    }
+
+    public class SearchResultItem
+    {
+        public string ModuleTitle { get; set; }
+        public string CategoryTitle { get; set; }
+        public string FolderTitle { get; set; }
+        public string IconName { get; set; }
+        public string FolderId { get; set; }
+    }
+}

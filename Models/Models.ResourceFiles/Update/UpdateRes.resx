@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="VersionInvalid" xml:space="preserve"><value>Version không đúng định dạng!</value></data>
+  <data name="UpdateDeny" xml:space="preserve"><value>Bạn không được quyền cập nhật nội bộ!</value></data>
+  <data name="UpdateToEnterConfirm" xml:space="preserve"><value>Các nhóm hồ sơ đã chọn sẽ được thêm sang bản APC Enter,
+ bạn có muốn tiếp tục?</value></data>
+  <data name="NewVersion" xml:space="preserve"><value>Tìm thấy phiên bản mới: {0}, vui lòng bấm nút "Cập nhật" để cập nhật chương trình mới!</value></data>
+  <data name="RequireRestart" xml:space="preserve"><value>Chương trình sẽ khởi động lại để tiếp tục quá trình cài đặt!</value></data>
+  <data name="UpdateContentRequire" xml:space="preserve"><value>Vui lòng nhập nội dung cập nhât!</value></data>
+  <data name="DeleteComplete" xml:space="preserve"><value>Xóa thành công!</value></data>
+  <data name="CurrentIsLastest" xml:space="preserve"><value>Không tìm thấy file đồng bộ mới nào!</value></data>
+  <data name="UpdateQRCode" xml:space="preserve"><value>Cấu hình QR code</value></data>
+  <data name="UpdateSuccess" xml:space="preserve"><value>Cập nhật thành công. Vui lòng khởi động lại chương trình!</value></data>
+  <data name="UpdateReport" xml:space="preserve"><value>Tiến trình thực hiện</value></data>
+  <data name="InvalidTime" xml:space="preserve"><value>Thời gian nhập không hợp lệ. Vui lòng thử lại!</value></data>
+  <data name="UpdateInternalSuccess" xml:space="preserve"><value>Đồng bộ thành công, vui lòng khởi động lại chương trình!</value></data>
+  <data name="UpdateImExport" xml:space="preserve"><value>Cấu hình Import-Export excel</value></data>
+  <data name="DeleteAll" xml:space="preserve"><value>Bạn có chắc chắn muốn xóa toàn bộ dữ liệu?</value></data>
+  <data name="UpdateBranch" xml:space="preserve"><value>Thông tin chung (Thuộc tính + dữ liệu)</value></data>
+  <data name="CreateUpdateConfirm" xml:space="preserve"><value>Bạn có chắc chắn muốn tạo bản cập nhật này?</value></data>
+  <data name="ConfirmImport" xml:space="preserve"><value>Chức năng này sẽ xoá toàn bộ dữ liệu hiện đang có và thay thế bằng dữ liệu sắp được import vào. Bạn có muốn tiếp tục không?</value></data>
+  <data name="UpdateFolderAndDoc" xml:space="preserve"><value>Hồ sơ mẫu biểu</value></data>
+  <data name="NeedUpdateFolderPath" xml:space="preserve"><value>Vui lòng chọn thư mục cập nhật!</value></data>
+  <data name="UpdateClipboard" xml:space="preserve"><value>Cấu hình Clipboard</value></data>
+  <data name="CurrentVersion" xml:space="preserve"><value>Phiên bản hiện tại: {0}</value></data>
+  <data name="App_LastUpdateTime" xml:space="preserve"><value>App_LastUpdateTime</value></data>
+  <data name="CantDeleteUpdateFolder" xml:space="preserve"><value>Không thể xóa thư mục update cũ, vui lòng kiểm tra lại, có thể bạn hoặc người khác đang mở xem thư mục này!</value></data>
+  <data name="NotFoundUpdateFolder" xml:space="preserve"><value>Không tìm thấy thư mục update, vui lòng kiểm tra lại!</value></data>
+  <data name="CreateUpdateSuccess" xml:space="preserve"><value>Tạo đồng bộ thành công!</value></data>
+  <data name="UpdateGeneral" xml:space="preserve"><value>Thông tin thông dụng (Thuộc tính + dữ liệu)</value></data>
+  <data name="CantConnectUpdate" xml:space="preserve"><value>Không kiểm tra được dữ liệu update, vui lòng liên hệ với quản trị viên!</value></data>
+  <data name="UpdatePersonal" xml:space="preserve"><value>Thông tin người dùng (Vẫn giữ lại dữ liệu đã có)</value></data>
+  <data name="UpdateAppSuccess" xml:space="preserve"><value>Chương trình sẽ tự khởi động lại để hoàn thành cập nhật!</value></data>
+  <data name="InternalUpdateFound" xml:space="preserve"><value>Tìm thấy cập nhật đồng bộ mới!</value></data>
+  </root>

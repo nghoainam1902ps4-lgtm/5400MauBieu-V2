@@ -1,0 +1,108 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+  <PropertyGroup>
+    <AssemblyName>GiaoDien</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net40</TargetFramework>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <LangVersion>12.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <RootNamespace />
+    <ApplicationIcon>Resources\logoagribank-1.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\logoagribank-1.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SunnyUI" Version="3.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BUS\BUS.csproj" />
+    <ProjectReference Include="..\Control\Control.csproj" />
+    <ProjectReference Include="..\Daos\Daos.csproj" />
+    <ProjectReference Include="..\MSeL\MSeL.csproj" />
+    <ProjectReference Include="..\Models\Models.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="AForge.Imaging">
+      <HintPath>..\Lib\AForge.Imaging.dll</HintPath>
+    </Reference>
+    <Reference Include="AForge.Video">
+      <HintPath>..\Lib\AForge.Video.dll</HintPath>
+    </Reference>
+    <Reference Include="AForge.Video.DirectShow">
+      <HintPath>..\Lib\AForge.Video.DirectShow.dll</HintPath>
+    </Reference>
+    <Reference Include="DocxLibrary">
+      <HintPath>..\Lib\DocxLibrary.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>..\Lib\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\Lib\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Ninject">
+      <HintPath>..\Lib\Ninject.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="zxing">
+      <HintPath>..\Lib\zxing.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+	<!-- ======================= NEST *.Designer.cs & *.resx THEO THƯ MỤC ======================= -->
+	<ItemGroup>
+		<!-- Tự lồng mọi Designer dưới file .cs cùng tên trong tất cả thư mục GD.* -->
+		<Compile Update="GD.*\**\*.Designer.cs">
+			<DependentUpon>%(Filename).cs</DependentUpon>
+			<DesignTime>True</DesignTime>
+			<AutoGen>True</AutoGen>
+		</Compile>
+
+		<!-- Form .resx gắn dưới .cs; KHÔNG sinh lớp tài nguyên -->
+		<EmbeddedResource Update="GD.*\**\*.resx">
+			<DependentUpon>%(Filename).cs</DependentUpon>
+		</EmbeddedResource>
+
+		<!-- RESX bản địa hoá (Form.xx.resx) thì KHÔNG gắn vào .cs -->
+		<EmbeddedResource Update="GD.*\**\*.*.resx">
+			<DependentUpon></DependentUpon>
+		</EmbeddedResource>
+
+		<!-- Nếu có form trong Menu.Forms -->
+
+		<!-- Nếu có form trong Task.Forms -->
+		<Compile Update="GD.QuanlyTask\**\*.Designer.cs">
+			<DependentUpon>%(Filename).cs</DependentUpon>
+			<DesignTime>True</DesignTime>
+			<AutoGen>True</AutoGen>
+		</Compile>
+		<EmbeddedResource Update="GD.QuanlyTask\**\*.resx">
+			<DependentUpon>%(Filename).cs</DependentUpon>
+		</EmbeddedResource>
+		<EmbeddedResource Update="GD.QuanlyTask\**\*.*.resx">
+			<DependentUpon></DependentUpon>
+		</EmbeddedResource>
+
+		<!-- Hai form bạn đã set SubType=Form: giữ nguyên -->
+		<Compile Update="GD.Template\gd_template_Dichvu.cs">
+			<SubType>Form</SubType>
+		</Compile>
+		<Compile Update="GD.Template\gd_template_Img_Menu.cs">
+			<SubType>Form</SubType>
+		</Compile>
+	</ItemGroup>
+	<!-- ========================================================================================= -->
+
+</Project>

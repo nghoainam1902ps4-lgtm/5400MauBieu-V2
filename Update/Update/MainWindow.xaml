@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="Update.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" FontSize="13" SizeToContent="Height" Title="5491MauBieu - Update" Width="400" WindowStartupLocation="CenterScreen" xmlns:update="clr-namespace:Update;assembly=Update" Loaded="Window_Loaded">
+  <Grid Margin="20">
+    <StackPanel>
+      <Label>Đang trong quá trình cập nhật, vui lòng đợi trong giây lát...</Label>
+      <Label Name="_lb_report" Height="30" Content="Đang chờ đóng ứng dụng..." />
+    </StackPanel>
+  </Grid>
+</Window>

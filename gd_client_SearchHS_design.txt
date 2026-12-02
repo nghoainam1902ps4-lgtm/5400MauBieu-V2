@@ -1,0 +1,282 @@
+using System.Windows.Forms;
+
+namespace Forms.Client
+{
+    partial class gd_client_searchHS
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            
+            // Dispose custom timer
+            DisposeSearchTimer();
+            
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
+            this.txtSearch = new CBase.Controls.ApcTextBox();
+            this.cbbModule = new CBase.Controls.ComboBox_5491();
+            this.cbbCategory = new CBase.Controls.ComboBox_5491();
+            this.cbbFolder = new CBase.Controls.ComboBox_5491();
+            this.dgvResults = new CBase.Controls.ApcGrid();
+            this.btnSearch = new CBase.Controls.Button_5491();
+            this.btnClose = new CBase.Controls.Button_5491();
+            this.lblSearch = new System.Windows.Forms.Label();
+            this.lblModule = new System.Windows.Forms.Label();
+            this.lblCategory = new System.Windows.Forms.Label();
+            this.lblFolder = new System.Windows.Forms.Label();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvResults)).BeginInit();
+            this.SuspendLayout();
+            // 
+            // txtSearch
+            // 
+            this.txtSearch.Location = new System.Drawing.Point(500, 35);
+            this.txtSearch.Name = "txtSearch";
+            this.txtSearch.Size = new System.Drawing.Size(250, 30);
+            this.txtSearch.TabIndex = 0;
+            this.txtSearch.Anchor = AnchorStyles.Left | AnchorStyles.Top;
+            // 
+            // cbbModule
+            // 
+            this.cbbModule.DataSource = null;
+            this.cbbModule.DisplayMember = "";
+            this.cbbModule.IsUserChange = false;
+            this.cbbModule.Location = new System.Drawing.Point(100, 35);
+            this.cbbModule.Name = "cbbModule";
+            this.cbbModule.Optional = "-- Tất cả Menu --";
+            this.cbbModule.SelectedIndex = -1;
+            this.cbbModule.SelectedItem = null;
+            this.cbbModule.SelectedValue = null;
+            this.cbbModule.Size = new System.Drawing.Size(250, 21);
+            this.cbbModule.TabIndex = 1;
+            this.cbbModule.ValueMember = "";
+            this.cbbModule.Watermark = "Chọn một mục";
+            this.cbbModule.Anchor = AnchorStyles.Left | AnchorStyles.Top;
+            // 
+            // cbbCategory
+            // 
+            this.cbbCategory.DataSource = null;
+            this.cbbCategory.DisplayMember = "";
+            this.cbbCategory.IsUserChange = false;
+            this.cbbCategory.Location = new System.Drawing.Point(100, 60);
+            this.cbbCategory.Name = "cbbCategory";
+            this.cbbCategory.Optional = "-- Tất cả nhóm hồ sơ --";
+            this.cbbCategory.SelectedIndex = -1;
+            this.cbbCategory.SelectedItem = null;
+            this.cbbCategory.SelectedValue = null;
+            this.cbbCategory.Size = new System.Drawing.Size(250, 21);
+            this.cbbCategory.TabIndex = 2;
+            this.cbbCategory.ValueMember = "";
+            this.cbbCategory.Watermark = "Chọn một mục";
+            this.cbbCategory.Anchor = AnchorStyles.Left | AnchorStyles.Top;
+            // 
+            // cbbFolder
+            // 
+            this.cbbFolder.DataSource = null;
+            this.cbbFolder.DisplayMember = "";
+            this.cbbFolder.IsUserChange = false;
+            this.cbbFolder.Location = new System.Drawing.Point(100, 85);
+            this.cbbFolder.Name = "cbbFolder";
+            this.cbbFolder.Optional = "-- Tất cả loại hồ sơ --";
+            this.cbbFolder.SelectedIndex = -1;
+            this.cbbFolder.SelectedItem = null;
+            this.cbbFolder.SelectedValue = null;
+            this.cbbFolder.Size = new System.Drawing.Size(250, 21);
+            this.cbbFolder.TabIndex = 3;
+            this.cbbFolder.ValueMember = "";
+            this.cbbFolder.Watermark = "Chọn một mục";
+            this.cbbFolder.Anchor = AnchorStyles.Left | AnchorStyles.Top;
+            // 
+            // dgvResults
+            // 
+            this.dgvResults.AllowUserToAddRows = false;
+            this.dgvResults.AllowUserToDeleteRows = false;
+            dataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
+            this.dgvResults.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle6;
+            this.dgvResults.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
+            this.dgvResults.BackgroundColor = System.Drawing.Color.White;
+            this.dgvResults.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle7.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvResults.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
+            this.dgvResults.ColumnHeadersHeight = 32;
+            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle8.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            dataGridViewCellStyle8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvResults.DefaultCellStyle = dataGridViewCellStyle8;
+            this.dgvResults.EnableHeadersVisualStyles = false;
+            this.dgvResults.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.dgvResults.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(160)))), ((int)(((byte)(255)))));
+           
+            this.dgvResults.Name = "dgvResults";
+            this.dgvResults.ReadOnly = true;
+            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle9.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            dataGridViewCellStyle9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(160)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvResults.RowHeadersDefaultCellStyle = dataGridViewCellStyle9;
+            dataGridViewCellStyle10.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dgvResults.RowsDefaultCellStyle = dataGridViewCellStyle10;
+            // 
+            // btnSearch
+            // 
+            this.dgvResults.Location = new System.Drawing.Point(12, 110);
+            this.dgvResults.SelectedIndex = -1;
+            this.dgvResults.Size = new System.Drawing.Size(876, 440);
+            this.dgvResults.StripeEvenColor = System.Drawing.Color.Empty;
+            this.dgvResults.StripeOddColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
+            this.dgvResults.TabIndex = 6;
+            // 
+            // btnSearch
+            // 
+            this.btnSearch.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnSearch.ButtonType = CBase.Controls.ButtonType.Search;
+            this.btnSearch.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSearch.Location = new System.Drawing.Point(770, 35);
+            this.btnSearch.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btnSearch.Name = "btnSearch";
+            this.btnSearch.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
+            this.btnSearch.Radius = 10;
+            this.btnSearch.Size = new System.Drawing.Size(105, 30);
+            this.btnSearch.Style = Sunny.UI.UIStyle.Custom;
+            this.btnSearch.Symbol = 162443;
+            this.btnSearch.SymbolHoverColor = System.Drawing.Color.Brown;
+            this.btnSearch.TabIndex = 4;
+            this.btnSearch.Text = "Tìm kiếm";
+            this.btnSearch.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            // 
+            // btnClose
+            // 
+            this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnClose.ButtonType = CBase.Controls.ButtonType.Close;
+            this.btnClose.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnClose.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.btnClose.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.btnClose.FillHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(115)))), ((int)(((byte)(115)))));
+            this.btnClose.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(184)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.btnClose.FillSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(184)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btnClose.LightColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(243)))), ((int)(((byte)(243)))));
+            this.btnClose.Location = new System.Drawing.Point(770, 550);
+            this.btnClose.MinimumSize = new System.Drawing.Size(1, 1);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
+            this.btnClose.Radius = 10;
+            this.btnClose.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.btnClose.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(115)))), ((int)(((byte)(115)))));
+            this.btnClose.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(184)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.btnClose.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(184)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.btnClose.Size = new System.Drawing.Size(89, 32);
+            this.btnClose.Style = Sunny.UI.UIStyle.Custom;
+            this.btnClose.Symbol = 361453;
+            this.btnClose.TabIndex = 5;
+            this.btnClose.Text = "Đóng";
+            this.btnClose.TipsFont = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            // 
+            // lblSearch
+            // 
+            this.lblSearch.AutoSize = true;
+            this.lblSearch.Location = new System.Drawing.Point(380, 40);
+            this.lblSearch.Name = "lblSearch";
+            this.lblSearch.Size = new System.Drawing.Size(104, 15);
+            this.lblSearch.TabIndex = 7;
+            this.lblSearch.Text = "Từ khóa tìm kiếm:";
+            this.lblSearch.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            // 
+            // lblModule
+            // 
+            this.lblModule.AutoSize = true;
+            this.lblModule.Location = new System.Drawing.Point(12, 37);
+            this.lblModule.Name = "lblModule";
+            this.lblModule.Size = new System.Drawing.Size(52, 15);
+            this.lblModule.TabIndex = 8;
+            this.lblModule.Text = "Menu hồ sơ:";
+            this.lblModule.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            // 
+            // lblCategory
+            // 
+            this.lblCategory.AutoSize = true;
+            this.lblCategory.Location = new System.Drawing.Point(12, 61);
+            this.lblCategory.Name = "lblCategory";
+            this.lblCategory.Size = new System.Drawing.Size(77, 15);
+            this.lblCategory.TabIndex = 9;
+            this.lblCategory.Text = "Nhóm hồ sơ:";
+            this.lblCategory.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            // 
+            // lblFolder
+            // 
+            this.lblFolder.AutoSize = true;
+            this.lblFolder.Location = new System.Drawing.Point(12, 85);
+            this.lblFolder.Name = "lblFolder";
+            this.lblFolder.Size = new System.Drawing.Size(67, 15);
+            this.lblFolder.TabIndex = 10;
+            this.lblFolder.Text = "Loại hồ sơ:";
+            // 
+            // gd_client_searchHS
+            // 
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            this.ClientSize = new System.Drawing.Size(900, 600);
+            this.Controls.Add(this.lblFolder);
+            this.Controls.Add(this.lblCategory);
+            this.Controls.Add(this.lblModule);
+            this.Controls.Add(this.lblSearch);
+            this.Controls.Add(this.dgvResults);
+            this.Controls.Add(this.btnClose);
+            this.Controls.Add(this.btnSearch);
+            this.Controls.Add(this.cbbFolder);
+            this.Controls.Add(this.cbbCategory);
+            this.Controls.Add(this.cbbModule);
+            this.Controls.Add(this.txtSearch);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
+            this.Name = "gd_client_searchHS";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Tìm kiếm hồ sơ mẫu biểu";
+            this.ZoomScaleRect = new System.Drawing.Rectangle(15, 15, 900, 600);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvResults)).EndInit();
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
+        }
+
+        #endregion
+    }
+}

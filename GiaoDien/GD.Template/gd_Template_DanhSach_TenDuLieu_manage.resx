@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="_btSave.Image" mimetype="application/x-microsoft.net.object.binary.base64"><value>AAEAAAD/////AQAAAAAAAAAMAgAAAFFTeXN0ZW0uRHJhd2luZywgVmVyc2lvbj00LjAuMC4wLCBD
+dWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWIwM2Y1ZjdmMTFkNTBhM2EFAQAAABVTeXN0
+ZW0uRHJhd2luZy5CaXRtYXABAAAABERhdGEHAgIAAAAJAwAAAA8DAAAAFgEAAAKJUE5HDQoaCgAA
+AA1JSERSAAAAGAAAABgIBgAAAOB3PfgAAAAEZ0FNQQAAsY8L/GEFAAAACXBIWXMAAAsMAAALDAE/
+QCLIAAAAuElEQVRIS7XNuw3CQBCEYSc0Q+pKeASUQxu0QIkQrGekBe3hEb5bluCTfGP7v8nM/kqO
+leRYSY6V5FhJjlnzbd5/bs3hF4if4QnXuDcfZYW4lV/wLU7NYdRWnFZDr544yXFLb5yaAz7ewR0O
+cY/wrjtOzQE/XPzHBxzjO38/FKfVwB89wND7EjwPx0mODHiIwROk4iRHYsiDDKfiJMcXBj2cipMc
+I78kFSc5VpJjJTlWkmMlOdaxaQHds2GG43slkgAAAABJRU5ErkJgggs=</value></data><data name="_btCopyAsset.Image" mimetype="application/x-microsoft.net.object.binary.base64"><value>AAEAAAD/////AQAAAAAAAAAMAgAAAFFTeXN0ZW0uRHJhd2luZywgVmVyc2lvbj00LjAuMC4wLCBD
+dWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWIwM2Y1ZjdmMTFkNTBhM2EFAQAAABVTeXN0
+ZW0uRHJhd2luZy5CaXRtYXABAAAABERhdGEHAgIAAAAJAwAAAA8DAAAAEAEAAAKJUE5HDQoaCgAA
+AA1JSERSAAAAGAAAABgIBgAAAOB3PfgAAAAEZ0FNQQAAsY8L/GEFAAAACXBIWXMAAAsMAAALDAE/
+QCLIAAAAsklEQVRIS+2VwQmEUAxE7ck6FrE8O1SbiPkL+SQwY4zsevLwIDLzkoOgg4j8lT6Myzgr
+myIVzGf0Qcvl5Q3zGX24KlTpw+MHdL7zTnZlsh2NswO33omy2Y7G2YHwfAXk0BCVM5BDQ1TOQA4N
+UTkDOTRE5Qzk0BCVM5BDQ1TOQA4NUTkDOTRE5Qzk0BCVM5ATCp73gBEKnicOtG/7Vyiy+j1hqUeL
+k1L9J6zKx+8JS3+PDAeoTQn9lmvhNwAAAABJRU5ErkJgggs=</value></data><data name="_btDelete.Image" mimetype="application/x-microsoft.net.object.binary.base64"><value>AAEAAAD/////AQAAAAAAAAAMAgAAAFFTeXN0ZW0uRHJhd2luZywgVmVyc2lvbj00LjAuMC4wLCBD
+dWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWIwM2Y1ZjdmMTFkNTBhM2EFAQAAABVTeXN0
+ZW0uRHJhd2luZy5CaXRtYXABAAAABERhdGEHAgIAAAAJAwAAAA8DAAAAEgEAAAKJUE5HDQoaCgAA
+AA1JSERSAAAAGAAAABgIBgAAAOB3PfgAAAAEZ0FNQQAAsY8L/GEFAAAACXBIWXMAAAsMAAALDAE/
+QCLIAAAAtElEQVRIS7XOsQ3DQAxD0RvFCwVZPEOktLPERSwEGPQP4eJSvOYDIjTmnH+FcSWMK2E8
+e42xlXeZRm2jmzOMNnSb78glCB3f4TtyCathFPow8fuGUWgk8fuGUWgk8fuGUWgk8fuGUWgk8fuG
+UWgk8fuGUWgk8fuGUWgk8fuGUWgk8fuGUWgk8fuGUWgk8fuGUWgk8fuGUero4yPBThuCUeroWY7T
+yC97edCGYFwJ40oY15njC/Npwf1yaa2KAAAAAElFTkSuQmCCCw==</value></data><data name="_btAdd.Image" mimetype="application/x-microsoft.net.object.binary.base64"><value>AAEAAAD/////AQAAAAAAAAAMAgAAAFFTeXN0ZW0uRHJhd2luZywgVmVyc2lvbj00LjAuMC4wLCBD
+dWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWIwM2Y1ZjdmMTFkNTBhM2EFAQAAABVTeXN0
+ZW0uRHJhd2luZy5CaXRtYXABAAAABERhdGEHAgIAAAAJAwAAAA8DAAAAvwAAAAKJUE5HDQoaCgAA
+AA1JSERSAAAAGAAAABgIBgAAAOB3PfgAAAAEZ0FNQQAAsY8L/GEFAAAACXBIWXMAAAsMAAALDAE/
+QCLIAAAAYUlEQVRIS+3NMQ7AMAgEQf/Jr81riSjS4AUn1qWw5GKalTiamf0KoxJGJYxKGJUwZvrV
+zcVewZg5D6b2efAMfRV33BAcHb8Rd9wQKtVQBmPmPJja/8EKjEoYlTAqYdSxdgNsr4XPnDi4SAAA
+AABJRU5ErkJgggs=</value></data><data name="_btClose.Image" mimetype="application/x-microsoft.net.object.binary.base64"><value>AAEAAAD/////AQAAAAAAAAAMAgAAAFFTeXN0ZW0uRHJhd2luZywgVmVyc2lvbj00LjAuMC4wLCBD
+dWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWIwM2Y1ZjdmMTFkNTBhM2EFAQAAABVTeXN0
+ZW0uRHJhd2luZy5CaXRtYXABAAAABERhdGEHAgIAAAAJAwAAAA8DAAAAPgEAAAKJUE5HDQoaCgAA
+AA1JSERSAAAAGAAAABgIBgAAAOB3PfgAAAAEZ0FNQQAAsY8L/GEFAAAACXBIWXMAAAsMAAALDAE/
+QCLIAAAA4ElEQVRIS7WUSw6DMAxEc4n2EP3cfwUnYNXPedIZKUGWPUGpZBZPoGd7jCCi1FpPRcpM
+pMxEykykzETKrZQnWMBF1S3ouYIV3FU9CNIGKniD4RLUGP5tvYvqCYIwFDB8uATOhr9UDwmiwwHw
+aQG87gG4nwonUnY4COwSBk+HEyktLdAumQ4nUnoQZJ96OpxI6UHYeQsQ5N/54enySNlBQPigjekl
+UhIMhnBTGx5hj5QYGIabnnCEfQ8JgqC5/yoOPyZDQV+yqp4gCJof4N+f3U3Vg8hGykykzETKTKTM
+o5YfNA/+QU200LIAAAAASUVORK5CYIIL</value></data><data name="_btEdit.Image" mimetype="application/x-microsoft.net.object.binary.base64"><value>AAEAAAD/////AQAAAAAAAAAMAgAAAFFTeXN0ZW0uRHJhd2luZywgVmVyc2lvbj00LjAuMC4wLCBD
+dWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWIwM2Y1ZjdmMTFkNTBhM2EFAQAAABVTeXN0
+ZW0uRHJhd2luZy5CaXRtYXABAAAABERhdGEHAgIAAAAJAwAAAA8DAAAAQgEAAAKJUE5HDQoaCgAA
+AA1JSERSAAAAGAAAABgIBgAAAOB3PfgAAAAEZ0FNQQAAsY8L/GEFAAAACXBIWXMAAAsMAAALDAE/
+QCLIAAAA5ElEQVRIS7WQOw4CMQxE9057Bv5ngHNQcAcKqj0kHQIaFMYokexk2E1YUzwJD54XcBdC
++Cs09ISGntCwhX7od+AGzuz7Imghyp8gRC75jhlagfCo5AnzT0yhFkjkl+/j51MUJ6561xRrgCCd
+5QUOMUuP3MFC75vyFChvgb65fkTOZeSCGcZAOZfrRz7nYtAwB4JvcqE4i4aGGpQ34Ce5QMMEymPy
+BxiVCzQUUJ4tF2iIsotcKAKU18BFLpgB5Sn5Uu/XYAYIXOWCGTLpbLlghkyc5Cu904oZvOUCDT2h
+oSc09CN0b4efGsGoem7nAAAAAElFTkSuQmCCCw==</value></data></root>

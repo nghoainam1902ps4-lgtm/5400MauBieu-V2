@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="btnRefresh.Image" mimetype="application/x-microsoft.net.object.binary.base64"><value>AAEAAAD/////AQAAAAAAAAAMAgAAAFFTeXN0ZW0uRHJhd2luZywgVmVyc2lvbj00LjAuMC4wLCBD
+dWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWIwM2Y1ZjdmMTFkNTBhM2EFAQAAABVTeXN0
+ZW0uRHJhd2luZy5CaXRtYXABAAAABERhdGEHAgIAAAAJAwAAAA8DAAAApAEAAAKJUE5HDQoaCgAA
+AA1JSERSAAAAGAAAABgIBgAAAOB3PfgAAAAEZ0FNQQAAsY8L/GEFAAAACXBIWXMAAAsSAAALEgHS
+3X78AAABRklEQVRIS7XUwUrDQBSF4a4sgvgILtxKUVt8PxeCq25sRQWfxYUPUURciOAzWBGM/5GJ
+zNychhTGxQfNnXNvJsnQUdM0/8oWa7LFmmyxJlvMze5mp7jFMz7xlX7f4Nj15GxRaN7FPZoeL9hz
+/S1bpEnDH9OQD8wxxRg70FNd4MD152yRxnbnbzhymaE6BQZqd+3OBw8ney6xXlwIIX1Q3WAe1zZJ
+w9UjxU2KoBDQCVFwGtccDUz53N9NXIOOokLjuBZpUMo6vzcZHOxDRqdO2XVcy0O9j9qH3FnKr+Ja
+caGBKTh4uJC9Sj2LuFZciAZvOfwE+m7fmMT14mJbafg7tPuly3QKEY2HuMQM+qvQB9U712tpT9wD
+7KnrFHI07eM1DXH0WpbYeKRtMUfzBNd4gna8xgoLdN55ZIs12WJNtliTLdbTjH4AtTcJEPRFiDsA
+AAAASUVORK5CYIIL</value></data><data name="btnClose.Image" mimetype="application/x-microsoft.net.object.binary.base64"><value>AAEAAAD/////AQAAAAAAAAAMAgAAAFFTeXN0ZW0uRHJhd2luZywgVmVyc2lvbj00LjAuMC4wLCBD
+dWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWIwM2Y1ZjdmMTFkNTBhM2EFAQAAABVTeXN0
+ZW0uRHJhd2luZy5CaXRtYXABAAAABERhdGEHAgIAAAAJAwAAAA8DAAAAPgEAAAKJUE5HDQoaCgAA
+AA1JSERSAAAAGAAAABgIBgAAAOB3PfgAAAAEZ0FNQQAAsY8L/GEFAAAACXBIWXMAAAsSAAALEgHS
+3X78AAAA4ElEQVRIS7WUSw6DMAxEc4n2EP3cfwUnYNXPedIZKUGWPUGpZBZPoGd7jCCi1FpPRcpM
+pMxEykykzETKrZQnWMBF1S3ouYIV3FU9CNIGKniD4RLUGP5tvYvqCYIwFDB8uATOhr9UDwmiwwHw
+aQG87gG4nwonUnY4COwSBk+HEyktLdAumQ4nUnoQZJ96OpxI6UHYeQsQ5N/54enySNlBQPigjekl
+UhIMhnBTGx5hj5QYGIabnnCEfQ8JgqC5/yoOPyZDQV+yqp4gCJof4N+f3U3Vg8hGykykzETKTKTM
+o5YfNA/+QU200LIAAAAASUVORK5CYIIL</value></data><data name="btnStart.Image" mimetype="application/x-microsoft.net.object.binary.base64"><value>AAEAAAD/////AQAAAAAAAAAMAgAAAFFTeXN0ZW0uRHJhd2luZywgVmVyc2lvbj00LjAuMC4wLCBD
+dWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWIwM2Y1ZjdmMTFkNTBhM2EFAQAAABVTeXN0
+ZW0uRHJhd2luZy5CaXRtYXABAAAABERhdGEHAgIAAAAJAwAAAA8DAAAAEgEAAAKJUE5HDQoaCgAA
+AA1JSERSAAAAGAAAABgIBgAAAOB3PfgAAAAEZ0FNQQAAsY8L/GEFAAAACXBIWXMAAAsSAAALEgHS
+3X78AAAAtElEQVRIS7XOsQ3DQAxD0RvFCwVZPEOktLPERSwEGPQP4eJSvOYDIjTmnH+FcSWMK2E8
+e42xlXeZRm2jmzOMNnSb78glCB3f4TtyCathFPow8fuGUWgk8fuGUWgk8fuGUWgk8fuGUWgk8fuG
+UWgk8fuGUWgk8fuGUWgk8fuGUWgk8fuGUWgk8fuGUWgk8fuGUWgk8fuGUero4yPBThuCUeroWY7T
+yC97edCGYFwJ40oY15njC/Npwf1yaa2KAAAAAElFTkSuQmCCCw==</value></data></root>

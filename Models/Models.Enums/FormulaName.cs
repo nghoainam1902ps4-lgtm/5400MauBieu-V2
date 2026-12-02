@@ -1,0 +1,36 @@
+namespace Models.Enums;
+
+public enum FormulaName
+{
+	DocSo,
+	DocNgayThangNam,
+	InHoa26,
+	In26,
+	InHoa,
+	NgayHomNay,
+	LayNgay,
+	LayThang,
+	LayNam,
+	CongNgay,
+	CongThang,
+	CongNam,
+	TongNgay,
+	TongThang,
+	TongNam,
+	TongThoiGian,
+	LamTronXuong,
+	LamTronLen,
+	LamTron,
+	LamTronThapPhan1,
+	LamTronThapPhan2,
+	LamTronThapPhan3,
+	LamTronThapPhan4,
+	TronTram,
+	TronNghin,
+	TronTrieu,
+	TinhToanPhucTap,
+	TinhToanDonGian,
+	XuLyChuoi,
+	IfExcel,
+	IFElse
+}

@@ -760,7 +760,9 @@ public class gd_Template_DanhSach_TenDuLieu_manage : BaseForm
             // f_template_asset_list
             // 
             this.AcceptButton = this._btAdd;
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            // Scale theo DPI màn hình (trước đây None: không scale). Ở 100% hệ số = 1, không đổi gì.
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.CancelButton = this._btClose;
             this.ClientSize = new System.Drawing.Size(954, 588);
             this.Controls.Add(this.btnColorAndFont);

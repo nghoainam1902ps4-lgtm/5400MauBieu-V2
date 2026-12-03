@@ -20,6 +20,7 @@ using Models.Models.Utility;
 using Models.ResourceFiles.Messages;
 using Models.ResourceFiles.Utility;
 using Sunny.UI;
+using Dpi = Controls.Helpers.DpiHelper;
 
 namespace GD.Tienich;
 
@@ -69,6 +70,38 @@ public class GD_Tienich_Letter : BaseForm
     {
         InitializeComponent();
         _business = business;
+        _guideFont = _label2.Font;
+        FitGuideLabel();
+        _btSelectFileExcel.LocationChanged += (s, e) => FitGuideLabel();
+    }
+
+    private Font _guideFont;
+
+    // Dòng "Có thể tự chọn riêng file word và excel..." chỉ hở nút "Chọn file excel" 3px ở 100%;
+    // khi phóng to (150%) chữ rộng hơn tỉ lệ nên bị nút che. Không đủ chỗ thì thu nhỏ chữ cho vừa.
+    private void FitGuideLabel()
+    {
+        int available = _btSelectFileExcel.Left - _label2.Left - Dpi.Scale(4);
+        if (_guideFont == null || available <= 0)
+        {
+            return;
+        }
+        float size = _guideFont.Size;
+        while (size > 8f)
+        {
+            using (Font probe = new Font(_guideFont.FontFamily, size, _guideFont.Style))
+            {
+                if (TextRenderer.MeasureText(_label2.Text, probe).Width <= available)
+                {
+                    break;
+                }
+            }
+            size -= 0.25f;
+        }
+        if (Math.Abs(size - _label2.Font.Size) > 0.01f)
+        {
+            _label2.Font = size == _guideFont.Size ? _guideFont : new Font(_guideFont.FontFamily, size, _guideFont.Style);
+        }
     }
 
     private void F_Utility_Letter_Load(object sender, EventArgs e)
@@ -165,13 +198,13 @@ public class GD_Tienich_Letter : BaseForm
             };
             if (letter.Count > 6)
             {
-                label.Size = new Size(467, 32);
-                label.MaximumSize = new Size(469, 32);
+                label.Size = new Size(Dpi.Scale(467), Dpi.Scale(32));
+                label.MaximumSize = new Size(Dpi.Scale(469), Dpi.Scale(32));
             }
             else
             {
-                label.Size = new Size(485, 32);
-                label.MaximumSize = new Size(487, 32);
+                label.Size = new Size(Dpi.Scale(485), Dpi.Scale(32));
+                label.MaximumSize = new Size(Dpi.Scale(487), Dpi.Scale(32));
             }
             if (!string.IsNullOrEmpty(letterButtonModel.Note))
             {
@@ -180,8 +213,8 @@ public class GD_Tienich_Letter : BaseForm
             Button_5491HS button = new Button_5491HS
             {
                 Name = "select_" + i,
-                Size = new Size(70, 32),
-                MaximumSize = new Size(75, 32),
+                Size = new Size(Dpi.Scale(70), Dpi.Scale(32)),
+                MaximumSize = new Size(Dpi.Scale(75), Dpi.Scale(32)),
                 Text = "Chọn",
                 Margin = new Padding(0, 0, 0, 2),
                 Font = new Font("Microsoft Sans Serif", 11f, FontStyle.Regular, GraphicsUnit.Point, 0)
@@ -189,8 +222,8 @@ public class GD_Tienich_Letter : BaseForm
             Button_5491HS button2 = new Button_5491HS
             {
                 Name = "button_" + i,
-                Size = new Size(235, 32),
-                MaximumSize = new Size(240, 32),
+                Size = new Size(Dpi.Scale(235), Dpi.Scale(32)),
+                MaximumSize = new Size(Dpi.Scale(240), Dpi.Scale(32)),
                 Text = letterButtonModel.Title,
                 Tag = letterButtonModel,
                 Margin = new Padding(0, 0, 4, 2),
@@ -787,7 +820,9 @@ public class GD_Tienich_Letter : BaseForm
             // 
             // F_Utility_Letter
             // 
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            // Scale theo DPI màn hình (trước đây None: không scale). Ở 100% hệ số = 1, không đổi gì.
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.ClientSize = new System.Drawing.Size(832, 576);
             this.Controls.Add(this.tableLayoutPanel1);
             this.Controls.Add(this._btSetting);

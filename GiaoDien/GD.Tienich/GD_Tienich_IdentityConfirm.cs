@@ -99,8 +99,8 @@ public class GD_Tienich_IdentityConfirm : BaseForm
 		this.txtIdentity.Size = new System.Drawing.Size(301, 26);
 		this.txtIdentity.TabIndex = 0;
 		base.AcceptButton = this.btnConfirm;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(325, 96);
 		base.ControlBox = false;
 		base.Controls.Add(this.txtIdentity);

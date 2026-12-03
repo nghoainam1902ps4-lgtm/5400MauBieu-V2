@@ -63,12 +63,12 @@ public class gd_Tienich_formular_help : BaseForm, IFormularHelpForm
 		this.txtContent.Size = new System.Drawing.Size(791, 440);
 		this.txtContent.TabIndex = 0;
 		this.txtContent.Text = "";
-		base.AutoScaleDimensions = new System.Drawing.SizeF(8f, 18f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(797, 524);
 		base.Controls.Add(this.txtContent);
 		base.Controls.Add(this._btnClose);
-		this.Font = new System.Drawing.Font("Tahoma", 11.25f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+		this.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
 		base.Margin = new System.Windows.Forms.Padding(4);
 		base.Name = "f_utility_formular_help";
 		this.Text = "Hướng dẫn sử dụng các hàm dựng sẵn";

@@ -29,13 +29,13 @@ public class GD_Template_Info_TTThongDung_Add : BaseForm
 
 	private Button_5491 _btClose;
 
-	private Text5491Old _txtTitle;
+	private TextBox_5491 _txtTitle;
 
-	private Text5491Old _txtPosition;
+	private TextBox_5491 _txtPosition;
 
 	private RichText_MB _txtDefault;
 
-	private Text5491Old txtNote;
+	private TextBox_5491 txtNote;
 
 	private Label btnFormulaHelp;
 
@@ -111,10 +111,10 @@ public class GD_Template_Info_TTThongDung_Add : BaseForm
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GD.Template.GD_Template_Info_TTThongDung_Add));
 		this._btSave = new Controls.Controls.Button_5491();
 		this._btClose = new Controls.Controls.Button_5491();
-		this._txtTitle = new Controls.Controls.Text5491Old();
-		this._txtPosition = new Controls.Controls.Text5491Old();
+		this._txtTitle = new Controls.Controls.TextBox_5491();
+		this._txtPosition = new Controls.Controls.TextBox_5491();
 		this._txtDefault = new Controls.Controls.RichText_MB();
-		this.txtNote = new Controls.Controls.Text5491Old();
+		this.txtNote = new Controls.Controls.TextBox_5491();
 		this.btnFormulaHelp = new System.Windows.Forms.Label();
 		base.SuspendLayout();
 		this._btSave.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
@@ -179,7 +179,8 @@ public class GD_Template_Info_TTThongDung_Add : BaseForm
 		this.txtNote.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.None;
 		this.txtNote.HideLabel = false;
 		this.txtNote.Label = "Note";
-		this.txtNote.Location = new System.Drawing.Point(13, 315);
+		// Cao 60: kết thúc ở 371, đúng chỗ ô "Vị trí hiển thị" bắt đầu (trước đây 315 => đè nhau 4px)
+		this.txtNote.Location = new System.Drawing.Point(13, 311);
 		this.txtNote.Margin = new System.Windows.Forms.Padding(4);
 		this.txtNote.Name = "txtNote";
 		this.txtNote.ReadOnly = false;
@@ -199,8 +200,8 @@ public class GD_Template_Info_TTThongDung_Add : BaseForm
 		this.btnFormulaHelp.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 		this.btnFormulaHelp.Click += new System.EventHandler(btnFormulaHelp_Click);
 		base.AcceptButton = this._btSave;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this._btClose;
 		base.ClientSize = new System.Drawing.Size(664, 481);
 		base.Controls.Add(this.btnFormulaHelp);

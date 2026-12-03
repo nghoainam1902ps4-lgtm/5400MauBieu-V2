@@ -125,8 +125,8 @@ public class GD_QLTep_ThuMuc_Add : BaseForm
 		//this._bt_Close.UseVisualStyleBackColor = true;
 		this._bt_Close.Click += new System.EventHandler(_bt_Close_Click);
 		base.AcceptButton = this._btnThem;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this._bt_Close;
 		base.ClientSize = new System.Drawing.Size(437, 105);
 		base.Controls.Add(this._bt_Close);

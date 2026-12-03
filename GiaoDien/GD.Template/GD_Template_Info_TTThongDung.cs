@@ -544,8 +544,8 @@ public class GD_Template_Info_TTThongDung : BaseForm, IFormOwner
 		this.btnSave.Text = "&Lưu";
 		this.btnSave.Visible = false;
 		this.btnSave.Click += new System.EventHandler(btnSave_Click);
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this._btClose;
 		base.ClientSize = new System.Drawing.Size(884, 475);
 		base.Controls.Add(this.btnSave);

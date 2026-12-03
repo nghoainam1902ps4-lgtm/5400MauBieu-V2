@@ -517,8 +517,8 @@ public class gd_Template_NhomHoSo_manage : BaseForm
 		this._btImport.Text = "&Nhập";
 		this._btImport.Click += new System.EventHandler(_btImport_Click);
 		base.AcceptButton = this._btAdd;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this._btClose;
 		base.ClientSize = new System.Drawing.Size(774, 423);
 		base.Controls.Add(this._btExport);

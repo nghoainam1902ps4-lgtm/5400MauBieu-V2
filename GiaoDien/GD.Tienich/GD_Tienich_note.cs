@@ -153,8 +153,8 @@ public class GD_Tienich_note : BaseForm
 		this.lbStatus.Name = "lbStatus";
 		this.lbStatus.Size = new System.Drawing.Size(0, 16);
 		this.lbStatus.TabIndex = 6;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this._btnClose;
 		base.ClientSize = new System.Drawing.Size(835, 611);
 		base.Controls.Add(this.lbStatus);

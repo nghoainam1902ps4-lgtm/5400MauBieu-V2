@@ -554,8 +554,8 @@ public class gd_Template_FileMauBieu_manage : BaseForm
 		this.btnCheckError.Text = "Check lỗi";
 		this.btnCheckError.Click += new System.EventHandler(btnCheckError_Click);
 		base.AcceptButton = this._btAdd;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this._btClose;
 		base.ClientSize = new System.Drawing.Size(981, 530);
 		base.Controls.Add(this.btnCheckError);

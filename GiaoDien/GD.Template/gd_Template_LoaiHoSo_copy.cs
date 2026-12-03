@@ -318,8 +318,8 @@ public class gd_Template_LoaiHoSo_copy : BaseForm
 		this.cbSelectAll.Label = "Chọn tất cả";
 		//this.cbSelectAll.UseVisualStyleBackColor = true;
 		this.cbSelectAll.CheckedChanged += new System.EventHandler(cbSelectAll_CheckedChanged);
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this._btClose;
 		base.ClientSize = new System.Drawing.Size(506, 511);
 		base.Controls.Add(this.cbSelectAll);

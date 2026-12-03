@@ -766,7 +766,9 @@ public class gd_Template_DanhSach_TenDuLieu_copy : BaseForm
             // f_template_asset_copy
             // 
             this.AcceptButton = this._btCopy;
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            // Scale theo DPI màn hình (trước đây None: không scale). Ở 100% hệ số = 1, không đổi gì.
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.CancelButton = this._btClose;
             this.ClientSize = new System.Drawing.Size(670, 572);
             this.Controls.Add(this.cbCheckAll);

@@ -102,6 +102,12 @@
 		<Compile Update="GD.Template\gd_template_Img_Menu.cs">
 			<SubType>Form</SubType>
 		</Compile>
+
+		<!-- Form chính tách thành nhiều file partial: lồng dưới GD_Homes_Main.cs, mở bằng trình soạn code (không phải designer) -->
+		<Compile Update="GD.Homes\GD_Homes_Main.Sidebar.cs;GD.Homes\GD_Homes_Main.Tabs.cs">
+			<DependentUpon>GD_Homes_Main.cs</DependentUpon>
+			<SubType>Code</SubType>
+		</Compile>
 	</ItemGroup>
 	<!-- ========================================================================================= -->
 

@@ -243,8 +243,8 @@ public class GD_Tienich_ClipboardConfig : BaseForm
 		this.colClipboardData.Name = "colClipboardData";
 		this.colSettingData.HeaderText = "Dữ liệu cấu hình";
 		this.colSettingData.Name = "colSettingData";
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(634, 361);
 		base.Controls.Add(this.btnReload);
 		base.Controls.Add(this.cbbClipboardGroup);

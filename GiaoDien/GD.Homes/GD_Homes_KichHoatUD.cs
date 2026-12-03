@@ -35,9 +35,9 @@ public class GD_Homes_KichHoatUD : BaseForm, IFormOwner, IActiveForm
 
 	private LinkLabel _link_apc;
 
-	private Button5491Old _bt_Close;
+	private Button_5491 _bt_Close;
 
-	private Button5491Old _bt_Active;
+	private Button_5491 _bt_Active;
 
 	private Label label5;
 
@@ -47,9 +47,9 @@ public class GD_Homes_KichHoatUD : BaseForm, IFormOwner, IActiveForm
 
 	private Label label3;
 
-	private Button5491Old btnRestoreKey;
+	private Button_5491 btnRestoreKey;
 
-	private Button5491Old btnCopyAPCCode;
+	private Button_5491 btnCopyAPCCode;
 
 	private Label label8;
 
@@ -149,8 +149,8 @@ public class GD_Homes_KichHoatUD : BaseForm, IFormOwner, IActiveForm
 	private void InitializeComponent()
 	{
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GD.Homes.GD_Homes_KichHoatUD));
-		this._bt_Active = new Controls.Controls.Button5491Old();
-		this._bt_Close = new Controls.Controls.Button5491Old();
+		this._bt_Active = new Controls.Controls.Button_5491();
+		this._bt_Close = new Controls.Controls.Button_5491();
 		this._link_apc = new System.Windows.Forms.LinkLabel();
 		this._txt_Key = new Controls.Controls.TextBox_MB();
 		this.label2 = new System.Windows.Forms.Label();
@@ -161,40 +161,30 @@ public class GD_Homes_KichHoatUD : BaseForm, IFormOwner, IActiveForm
 		this.label6 = new System.Windows.Forms.Label();
 		this.label7 = new System.Windows.Forms.Label();
 		this.label3 = new System.Windows.Forms.Label();
-		this.btnRestoreKey = new Controls.Controls.Button5491Old();
-		this.btnCopyAPCCode = new Controls.Controls.Button5491Old();
+		this.btnRestoreKey = new Controls.Controls.Button_5491();
+		this.btnCopyAPCCode = new Controls.Controls.Button_5491();
 		this.label8 = new System.Windows.Forms.Label();
 		this.label11 = new System.Windows.Forms.Label();
 		base.SuspendLayout();
 		this._bt_Active.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
 		this._bt_Active.ButtonType = global::Controls.Controls.ButtonType.Done;
 		this._bt_Active.Font = new System.Drawing.Font("Microsoft Sans Serif", 11f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-		this._bt_Active.Image = (System.Drawing.Image)resources.GetObject("_bt_Active.Image");
-		this._bt_Active.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
 		this._bt_Active.Location = new System.Drawing.Point(413, 381);
 		this._bt_Active.Name = "_bt_Active";
-		this._bt_Active.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
 		this._bt_Active.Size = new System.Drawing.Size(118, 32);
 		this._bt_Active.TabIndex = 3;
 		this._bt_Active.Text = "&Kích hoạt";
-		this._bt_Active.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-		this._bt_Active.UseVisualStyleBackColor = true;
 		this._bt_Active.Click += new System.EventHandler(_bt_Active_Click);
 		this._bt_Active.Visible = false;
 		this._bt_Close.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
 		this._bt_Close.ButtonType = global::Controls.Controls.ButtonType.Close;
 		this._bt_Close.DialogResult = System.Windows.Forms.DialogResult.Cancel;
 		this._bt_Close.Font = new System.Drawing.Font("Microsoft Sans Serif", 11f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-		this._bt_Close.Image = (System.Drawing.Image)resources.GetObject("_bt_Close.Image");
-		this._bt_Close.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
 		this._bt_Close.Location = new System.Drawing.Point(538, 381);
 		this._bt_Close.Name = "_bt_Close";
-		this._bt_Close.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
 		this._bt_Close.Size = new System.Drawing.Size(86, 32);
 		this._bt_Close.TabIndex = 3;
 		this._bt_Close.Text = "&Thoát";
-		this._bt_Close.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-		this._bt_Close.UseVisualStyleBackColor = true;
 		this._bt_Close.Click += new System.EventHandler(_bt_Close_Click);
 		this._bt_Close.Visible = false;
 		this._link_apc.AutoSize = true;
@@ -226,7 +216,7 @@ public class GD_Homes_KichHoatUD : BaseForm, IFormOwner, IActiveForm
 		this.label2.TabIndex = 0;
 		//this.label2.Text = "Key kích hoạt:";
 		this._txt_AppId.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-		this._txt_AppId.Font = new System.Drawing.Font("Tahoma", 12f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+		this._txt_AppId.Font = new System.Drawing.Font("Microsoft Sans Serif", 12f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
 		this._txt_AppId.Label = null;
 		this._txt_AppId.Location = new System.Drawing.Point(23, 163);
 		this._txt_AppId.Name = "_txt_AppId";
@@ -283,27 +273,22 @@ public class GD_Homes_KichHoatUD : BaseForm, IFormOwner, IActiveForm
 		this.btnRestoreKey.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
 		this.btnRestoreKey.ButtonType = global::Controls.Controls.ButtonType.Check;
 		this.btnRestoreKey.Font = new System.Drawing.Font("Microsoft Sans Serif", 11f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-		this.btnRestoreKey.Image = (System.Drawing.Image)resources.GetObject("btnRestoreKey.Image");
-		this.btnRestoreKey.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
 		this.btnRestoreKey.Location = new System.Drawing.Point(22, 379);
 		this.btnRestoreKey.Name = "btnRestoreKey";
-		this.btnRestoreKey.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
 		this.btnRestoreKey.Size = new System.Drawing.Size(164, 32);
 		this.btnRestoreKey.TabIndex = 12;
 		this.btnRestoreKey.Text = "Khôi phục lại Key";
-		this.btnRestoreKey.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-		this.btnRestoreKey.UseVisualStyleBackColor = true;
 		this.btnRestoreKey.Click += new System.EventHandler(btnRestoreKey_Click);
 		this.btnRestoreKey.Visible = false;
 		this.btnCopyAPCCode.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
 		this.btnCopyAPCCode.ButtonType = global::Controls.Controls.ButtonType.None;
+		this.btnCopyAPCCode.Symbol = 0;
 		this.btnCopyAPCCode.Font = new System.Drawing.Font("Microsoft Sans Serif", 11f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
 		this.btnCopyAPCCode.Location = new System.Drawing.Point(507, 163);
 		this.btnCopyAPCCode.Name = "btnCopyAPCCode";
 		this.btnCopyAPCCode.Size = new System.Drawing.Size(118, 28);
 		this.btnCopyAPCCode.TabIndex = 13;
 		this.btnCopyAPCCode.Text = "Copy mã máy";
-		this.btnCopyAPCCode.UseVisualStyleBackColor = true;
 		this.btnCopyAPCCode.Visible = false;
 		this.btnCopyAPCCode.Click += new System.EventHandler(btnCopyAPCCode_Click);
 		this.label8.AutoSize = true;
@@ -322,8 +307,8 @@ public class GD_Homes_KichHoatUD : BaseForm, IFormOwner, IActiveForm
 		//this.label11.Text = "Mã máy của mỗi máy tính sẽ khác nhau tùy thuộc vào thông số kỹ thuật của máy.";
 		this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 		base.AcceptButton = this._bt_Active;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this._bt_Close;
 		base.ClientSize = new System.Drawing.Size(644, 425);
 		base.ControlBox = false;

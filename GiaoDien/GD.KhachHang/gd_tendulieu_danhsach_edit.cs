@@ -25,7 +25,7 @@ public class gd_tendulieu_danhsach_edit : BaseForm
 
 	private IContainer components;
 
-	private Text5491Old _txtTitle;
+	private TextBox_5491 _txtTitle;
 
 	private Button_5491 _btClose;
 
@@ -84,7 +84,7 @@ public class gd_tendulieu_danhsach_edit : BaseForm
 	private void InitializeComponent()
 	{
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GD.KhachHang.gd_tendulieu_danhsach_edit));
-		this._txtTitle = new Controls.Controls.Text5491Old();
+		this._txtTitle = new Controls.Controls.TextBox_5491();
 		this._btClose = new Controls.Controls.Button_5491();
 		this._btSave = new Controls.Controls.Button_5491();
 		base.SuspendLayout();
@@ -116,8 +116,8 @@ public class gd_tendulieu_danhsach_edit : BaseForm
 		this._btSave.Size = new System.Drawing.Size(74, 32);
 		this._btSave.TabIndex = 4;
 		this._btSave.Click += new System.EventHandler(_btSave_Click);
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(403, 136);
 		base.Controls.Add(this._btSave);
 		base.Controls.Add(this._btClose);

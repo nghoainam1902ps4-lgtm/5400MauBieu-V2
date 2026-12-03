@@ -181,8 +181,8 @@ public class GD_KhachHang_TenDuLieu_Search_Edit : BaseForm
 		this.apcLabel1.Size = new System.Drawing.Size(110, 20);
 		this.apcLabel1.TabIndex = 9;
 		this.apcLabel1.Text = "Tên dữ liệu";
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(479, 180);
 		base.Controls.Add(this._cbxIsShow);
 		base.Controls.Add(this._btClose);

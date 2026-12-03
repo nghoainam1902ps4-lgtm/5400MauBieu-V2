@@ -234,8 +234,8 @@ public class GD_Tienich_QRCodeConfig : BaseForm
 		this.btnSetting.TabIndex = 23;
 		this.btnSetting.Text = "Chỉnh sửa";
 		this.btnSetting.Click += new System.EventHandler(btnSetting_Click);
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(634, 361);
 		base.Controls.Add(this.btnSetting);
 		base.Controls.Add(this.btnReload);

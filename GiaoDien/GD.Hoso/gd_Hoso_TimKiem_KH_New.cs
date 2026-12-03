@@ -20,6 +20,7 @@ using Models.ResourceFiles.Profile;
 using Sunny.UI;
 using Models.Helpers;
 using GD.KhachHang;
+using Dpi = Controls.Helpers.DpiHelper;
 
 namespace GD.Hoso;
 
@@ -114,7 +115,7 @@ public class gd_Hoso_TimKiem_KH_New : BaseForm, ISearchClient
         _grid.DefaultCellStyle.WrapMode = DataGridViewTriState.False;
         _grid.DefaultCellStyle.Font = new Font("Microsoft Sans Serif", 9F);
         _grid.RowTemplate.DefaultCellStyle.Padding = new Padding(0, 1, 0, 1);
-        _grid.RowTemplate.Height = 22;
+        _grid.RowTemplate.Height = Dpi.Scale(22);
         _grid.AllowUserToAddRows = false;
         _grid.AllowUserToDeleteRows = false;
         _grid.ReadOnly = true;
@@ -205,7 +206,7 @@ public class gd_Hoso_TimKiem_KH_New : BaseForm, ISearchClient
         _col_Checkbox = new DataGridViewCheckBoxColumn();
         _col_Checkbox.Name = "Checkbox";
         _col_Checkbox.HeaderText = "";
-        _col_Checkbox.Width = 30;
+        _col_Checkbox.Width = Dpi.Scale(30);
         _col_Checkbox.ReadOnly = false;
         _col_Checkbox.Visible = false; // Hidden by default like original
         _grid.Columns.Add(_col_Checkbox);
@@ -214,7 +215,7 @@ public class gd_Hoso_TimKiem_KH_New : BaseForm, ISearchClient
         _col_Time_Edit = new DataGridViewTextBoxColumn();
         _col_Time_Edit.Name = "TimeEdit";
         _col_Time_Edit.HeaderText = "Thời gian chỉnh sửa";
-        _col_Time_Edit.Width = 150;
+        _col_Time_Edit.Width = Dpi.Scale(150);
         _col_Time_Edit.ReadOnly = true;
         _grid.Columns.Add(_col_Time_Edit);
 
@@ -226,7 +227,7 @@ public class gd_Hoso_TimKiem_KH_New : BaseForm, ISearchClient
                 var col = new DataGridViewTextBoxColumn();
                 col.Name = condition.Id.ToString();
                 col.HeaderText = condition.Title;
-                col.Width = 200;
+                col.Width = Dpi.Scale(200);
                 col.ReadOnly = true;
                 _grid.Columns.Add(col);
             }
@@ -697,8 +698,8 @@ public class gd_Hoso_TimKiem_KH_New : BaseForm, ISearchClient
         this.SuspendLayout();
 
         // Form properties (matching original form)
-        this.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-        this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+        this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+        this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
         this.BackColor = Color.FromArgb(243, 249, 255);
         this.CancelButton = this._btClose;
         this.ClientSize = new System.Drawing.Size(957, 600);
@@ -735,7 +736,8 @@ public class gd_Hoso_TimKiem_KH_New : BaseForm, ISearchClient
         this._btSetting.Font = new System.Drawing.Font("Microsoft Sans Serif", 11f);
         this._btSetting.Location = new System.Drawing.Point(12, 35);
         this._btSetting.Name = "_btSetting";
-        this._btSetting.Size = new System.Drawing.Size(105, 28);
+        // 28x28: kích thước thực tế đang hiển thị (trước đây do setter ButtonType.Setting ép, nay đặt tường minh)
+        this._btSetting.Size = new System.Drawing.Size(28, 28);
         this._btSetting.ButtonType = ButtonType.Setting;
         this._btSetting.TabIndex = 3;
         //this._btSetting.Text = "Cài đặt";

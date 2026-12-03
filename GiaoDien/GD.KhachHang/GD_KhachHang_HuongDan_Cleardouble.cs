@@ -71,8 +71,8 @@ public class GD_KhachHang_HuongDan_Cleardouble : BaseForm
         this._btClose.TabIndex = 1;
         //this._btClose.UseVisualStyleBackColor = true;
         this._btClose.Click += new System.EventHandler(_btClose_Click);
-        base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-        base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+        base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+        base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
         base.ClientSize = new System.Drawing.Size(744, 445);
         base.Controls.Add(this._btClose);
         base.Controls.Add(this._rtb);

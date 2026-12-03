@@ -360,8 +360,8 @@ public class GD_CapNhat_Create : BaseForm
 		this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30f));
 		this.tableLayoutPanel1.Size = new System.Drawing.Size(693, 90);
 		this.tableLayoutPanel1.TabIndex = 29;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(719, 376);
 		base.Controls.Add(this.tableLayoutPanel1);
 		base.Controls.Add(this.lbUpdateReport);

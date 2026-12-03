@@ -21,7 +21,7 @@ public class GD_QLTep_ChangeName : BaseForm
 
 	private IContainer components;
 
-	private Text5491Old _txtTitle;
+	private TextBox_5491 _txtTitle;
 
 	private Button_5491 _btSave;
 
@@ -81,7 +81,7 @@ public class GD_QLTep_ChangeName : BaseForm
 	private void InitializeComponent()
 	{
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GD.QLTep.GD_QLTep_ChangeName));
-		this._txtTitle = new Controls.Controls.Text5491Old();
+		this._txtTitle = new Controls.Controls.TextBox_5491();
 		this._btSave = new Controls.Controls.Button_5491();
 		this._btClose = new Controls.Controls.Button_5491();
 		base.SuspendLayout();
@@ -114,8 +114,8 @@ public class GD_QLTep_ChangeName : BaseForm
 		this._btClose.Text = "Đóng";
 		this._btClose.Click += new System.EventHandler(_btClose_Click);
 		base.AcceptButton = this._btSave;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this._btClose;
 		base.ClientSize = new System.Drawing.Size(437, 141);
 		base.Controls.Add(this._btClose);

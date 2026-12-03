@@ -181,8 +181,8 @@ public class gd_column_export_managemet_add : BaseForm
 		this._btCheckAll.TabIndex = 6;
 		//this._btCheckAll.UseVisualStyleBackColor = true;
 		this._btCheckAll.Click += new System.EventHandler(_btCheckAll_Click);
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(564, 432);
 		base.Controls.Add(this._btCheckAll);
 		base.Controls.Add(this._btSave);

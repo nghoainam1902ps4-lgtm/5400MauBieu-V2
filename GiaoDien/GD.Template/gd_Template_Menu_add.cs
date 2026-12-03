@@ -32,11 +32,11 @@ public class gd_Template_Menu_add : BaseForm
 
     private Button_5491 _btClose;
 
-	private Text5491Old _txtTitle;
+	private TextBox_5491 _txtTitle;
 
 	private Btn_Switch _cbIsShow;
 
-	private Text5491Old _txtPosition;
+	private TextBox_5491 _txtPosition;
 	private UIImageButton _imgMenu;
 
 	public EventHandler SuccessCallBack { get; set; }
@@ -110,10 +110,10 @@ public class gd_Template_Menu_add : BaseForm
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GD.Template.gd_Template_Menu_add));
 		this._btSave = new Controls.Controls.Button_5491();
 		this._btClose = new Controls.Controls.Button_5491();
-		this._txtTitle = new Controls.Controls.Text5491Old();
+		this._txtTitle = new Controls.Controls.TextBox_5491();
 		this._cbIsShow = new Controls.Controls.Btn_Switch();
 		this._imgMenu = new Sunny.UI.UIImageButton();
-        this._txtPosition = new Controls.Controls.Text5491Old();
+        this._txtPosition = new Controls.Controls.TextBox_5491();
 		this._label1 = new Controls.Controls.LabelMB();
         base.SuspendLayout();
 		this._btSave.Anchor = (System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right);
@@ -187,8 +187,8 @@ public class gd_Template_Menu_add : BaseForm
 		this._label1.Size = new System.Drawing.Size(180, 30);
         //
         base.AcceptButton = this._btSave;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this._btClose;
 		base.ClientSize = new System.Drawing.Size(403, 251);
 		base.Controls.Add(this._txtPosition);

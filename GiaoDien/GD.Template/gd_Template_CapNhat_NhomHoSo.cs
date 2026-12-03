@@ -219,8 +219,8 @@ public class gd_Template_CapNhat_NhomHoSo : BaseForm
 		this._cbGroups.TabIndex = 9;
 		this.openFileMain.Filter = "NhomHS file (*.NhomHS)|*.NhomHS";
 		this.openFileMain.FileOk += new System.ComponentModel.CancelEventHandler(openFileMain_FileOk);
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(588, 284);
 		base.Controls.Add(this._bt_Import);
 		base.Controls.Add(this._btClose);

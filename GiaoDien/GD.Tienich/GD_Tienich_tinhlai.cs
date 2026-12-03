@@ -728,8 +728,8 @@ public class GD_Tienich_tinhlai : BaseForm
         this.label15.Size = new System.Drawing.Size(218, 20);
         this.label15.TabIndex = 15;
         this.label15.Text = "Chênh lệch Tiền gửi - Tiền vay";
-        base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-        base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+        base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+        base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
         base.ClientSize = new System.Drawing.Size(723, 388);
         base.Controls.Add(this.txtChenhLenh);
         base.Controls.Add(this.groupBox1);

@@ -261,8 +261,8 @@ public class GD_KhachHang_Export_DuLieuDanhSach : BaseForm
 		//this._btDone.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
 		//this._btDone.UseVisualStyleBackColor = true;
 		this._btDone.Click += new System.EventHandler(_btDone_Click);
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(541, 556);
 		base.Controls.Add(this._btDone);
 		base.Controls.Add(this._btDelete);

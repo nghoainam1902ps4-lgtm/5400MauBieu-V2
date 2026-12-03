@@ -619,8 +619,8 @@ public class GD_Template_Info_NguoiDung : BaseForm, IFormOwner
 		this._col_Position.Name = "_col_Position";
 		this._col_Position.Resizable = System.Windows.Forms.DataGridViewTriState.False;
 		this._col_Position.Width = 70;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this._btClose;
 		base.ClientSize = new System.Drawing.Size(884, 475);
 		base.Controls.Add(this.btnSave);

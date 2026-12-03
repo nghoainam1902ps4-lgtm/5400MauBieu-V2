@@ -252,8 +252,8 @@ public class gd_Hoso_search_KH : BaseForm1, ISearchClient
 		this._clientGrid.ShowCheckBox = false;
 		this._clientGrid.Size = new System.Drawing.Size(931, 470);
 		this._clientGrid.TabIndex = 58;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.BackColor = Color.FromArgb(243,249,255);
 		base.CancelButton = this._btCLose;
 		base.ClientSize = new System.Drawing.Size(957, 557);

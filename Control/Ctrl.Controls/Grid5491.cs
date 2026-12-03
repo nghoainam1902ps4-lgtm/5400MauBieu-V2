@@ -50,10 +50,107 @@ public class Grid5491 : UIDataGridView
             Padding = new Padding(12, 8, 12, 8)
         };
 
+        // Trước ApplyModernStyle: phần tô nền dưới thanh cuộn phải vẽ TRƯỚC viền bo tròn (Grid5491_Paint)
+        KeepScrollBarsInsideBorder();
         ApplyModernStyle();
 
         base.DataError += ApcGrid_DataError;
         base.Resize += apcGrid_Resize;
+    }
+
+    // Viền bo tròn (Grid5491_Paint) vẽ trên mặt lưới, nhưng SunnyUI đặt thanh cuộn của nó (VBar/HBar, là control con
+    // của lưới) sát mép phải/dưới, đè lên viền và góc bo; bên dưới còn thanh cuộn gốc của DataGridView.
+    // Lùi thanh cuộn SunnyUI vào trong viền và ẩn thanh cuộn gốc (chỉ dùng để giữ giá trị cuộn) để viền hiện đủ.
+    private const int ScrollBarInset = 2;
+
+    private Control _vBar;
+    private Control _hBar;
+    private bool _placingBars;
+
+    private void KeepScrollBarsInsideBorder()
+    {
+        System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+        _vBar = typeof(UIDataGridView).GetField("VBar", flags)?.GetValue(this) as Control;
+        _hBar = typeof(UIDataGridView).GetField("HBar", flags)?.GetValue(this) as Control;
+        if (_vBar == null || _hBar == null)
+        {
+            return;
+        }
+        // SunnyUI đặt lại vị trí thanh cuộn ở nhiều chỗ (đổi cỡ, thêm/xoá dòng/cột): đặt lại theo sau mỗi lần
+        _vBar.LocationChanged += ScrollBar_BoundsChanged;
+        _vBar.SizeChanged += ScrollBar_BoundsChanged;
+        _vBar.VisibleChanged += ScrollBar_BoundsChanged;
+        _hBar.LocationChanged += ScrollBar_BoundsChanged;
+        _hBar.SizeChanged += ScrollBar_BoundsChanged;
+        _hBar.VisibleChanged += ScrollBar_BoundsChanged;
+        HideNativeScrollBar(base.VerticalScrollBar);
+        HideNativeScrollBar(base.HorizontalScrollBar);
+        base.Paint += FillUnderNativeScrollBars;
+        PlaceScrollBars();
+    }
+
+    /// <summary>
+    /// Tô bằng màu nền lưới: vùng dưới thanh cuộn gốc (DataGridView không tự tô vì thanh cuộn gốc che) và khe giữa
+    /// thanh cuộn SunnyUI với viền (nếu không, lộ ra một chấm/gạch của ô tiêu đề hoặc vạch kẻ cột).
+    /// </summary>
+    private void FillUnderNativeScrollBars(object sender, PaintEventArgs e)
+    {
+        using SolidBrush brush = new SolidBrush(base.BackgroundColor);
+        foreach (ScrollBar bar in new ScrollBar[] { base.VerticalScrollBar, base.HorizontalScrollBar })
+        {
+            if (bar != null && bar.Visible)
+            {
+                e.Graphics.FillRectangle(brush, bar.Bounds);
+            }
+        }
+        if (_vBar != null && _vBar.Visible)
+        {
+            e.Graphics.FillRectangle(brush, _vBar.Left, 0, base.Width - _vBar.Left, base.Height);
+        }
+        if (_hBar != null && _hBar.Visible)
+        {
+            e.Graphics.FillRectangle(brush, 0, _hBar.Top, base.Width, base.Height - _hBar.Top);
+        }
+    }
+
+    private static void HideNativeScrollBar(ScrollBar bar)
+    {
+        if (bar != null)
+        {
+            // Region rỗng: không vẽ, không nhận chuột (giá trị cuộn vẫn dùng bình thường)
+            bar.Region = new Region(Rectangle.Empty);
+        }
+    }
+
+    private void ScrollBar_BoundsChanged(object sender, EventArgs e)
+    {
+        PlaceScrollBars();
+    }
+
+    private void PlaceScrollBars()
+    {
+        if (_placingBars || base.IsDisposed || base.Disposing || _vBar == null || _hBar == null)
+        {
+            return;
+        }
+        _placingBars = true;
+        try
+        {
+            int inset = ScrollBarInset;
+            if (_vBar.Visible)
+            {
+                _vBar.Bounds = new Rectangle(base.Width - _vBar.Width - inset, inset, _vBar.Width, Math.Max(0, base.Height - inset * 2));
+            }
+            if (_hBar.Visible)
+            {
+                int right = _vBar.Visible ? _vBar.Left : base.Width - inset;
+                _hBar.Bounds = new Rectangle(inset, base.Height - _hBar.Height - inset, Math.Max(0, right - inset), _hBar.Height);
+            }
+        }
+        finally
+        {
+            _placingBars = false;
+        }
     }
 
     // DataGridView.Dispose() gán thanh cuộn = null; SunnyUI vẫn gọi SetScrollInfo() khi thêm/xoá
@@ -94,6 +191,36 @@ public class Grid5491 : UIDataGridView
     protected override void OnSizeChanged(EventArgs e)
     {
         if (!IsGone) base.OnSizeChanged(e);
+    }
+
+    // Khi form tự scale theo DPI (125%, 150%...), WinForms trên .NET 4 chỉ scale khung lưới,
+    // KHÔNG scale độ rộng cột / chiều cao tiêu đề => cột hẹp, chữ bị cắt. Bù phần đó ở đây,
+    // cùng hệ số với khung lưới. Ở màn hình 100% bỏ qua để giữ nguyên giao diện cũ.
+    protected override void ScaleControl(SizeF factor, BoundsSpecified specified)
+    {
+        base.ScaleControl(factor, specified);
+        if (IsGone || Math.Abs(DpiHelper.Factor - 1f) < 0.001f)
+        {
+            return;
+        }
+        if (factor.Width != 1f)
+        {
+            foreach (DataGridViewColumn column in base.Columns)
+            {
+                if (column.InheritedAutoSizeMode == DataGridViewAutoSizeColumnMode.None)
+                {
+                    column.Width = (int)Math.Round(column.Width * factor.Width);
+                }
+            }
+        }
+        if (factor.Height != 1f)
+        {
+            if (base.ColumnHeadersHeightSizeMode != DataGridViewColumnHeadersHeightSizeMode.AutoSize)
+            {
+                base.ColumnHeadersHeight = (int)Math.Round(base.ColumnHeadersHeight * factor.Height);
+            }
+            base.RowTemplate.Height = (int)Math.Round(base.RowTemplate.Height * factor.Height);
+        }
     }
 
     public void ApplyModernStyle()

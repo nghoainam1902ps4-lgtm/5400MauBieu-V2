@@ -98,9 +98,10 @@ public class GD_KhachHang_ThayDoiTenDuLieu_Import : BaseForm
 		this._listBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
 		this._listBox.FormattingEnabled = true;
 		this._listBox.ItemHeight = 20;
-		this._listBox.Location = new System.Drawing.Point(12, 12);
+		// Dưới thanh tiêu đề (35px). Đặt y = 12 thì SunnyUI tự đẩy xuống 35 và danh sách che mất 2 nút ở đáy.
+		this._listBox.Location = new System.Drawing.Point(12, 40);
 		this._listBox.Name = "_listBox";
-		this._listBox.Size = new System.Drawing.Size(508, 464);
+		this._listBox.Size = new System.Drawing.Size(508, 432);
 		this._listBox.TabIndex = 0;
 		this._listBox.DoubleClick += new System.EventHandler(_listBox_DoubleClick);
 		this._btClose.ButtonType = global::Controls.Controls.ButtonType.Close;
@@ -124,8 +125,8 @@ public class GD_KhachHang_ThayDoiTenDuLieu_Import : BaseForm
 		//this._btSelect.UseVisualStyleBackColor = true;
 		this._btSelect.Click += new System.EventHandler(_btSelect_Click);
 		base.AcceptButton = this._btSelect;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this._btClose;
 		base.ClientSize = new System.Drawing.Size(532, 524);
 		base.Controls.Add(this._btSelect);

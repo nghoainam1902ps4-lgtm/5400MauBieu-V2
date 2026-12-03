@@ -367,8 +367,8 @@ public class GD_QLTep_HoSo : BaseForm
 		this.panel1.Size = new System.Drawing.Size(766, 530);
 		this.panel1.TabIndex = 6;
 		base.AllowShowTitle = false;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(8f, 16f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this._btCancel;
 		base.ClientSize = new System.Drawing.Size(766, 530);
 		base.Controls.Add(this.panel1);

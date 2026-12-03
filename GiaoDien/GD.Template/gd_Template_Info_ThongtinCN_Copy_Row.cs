@@ -296,8 +296,8 @@ public class gd_Template_Info_ThongtinCN_Copy_Row : BaseForm
 		this.txtSiteTo.Name = "txtSiteTo";
 		this.txtSiteTo.Size = new System.Drawing.Size(318, 26);
 		this.txtSiteTo.TabIndex = 14;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(864, 530);
 		base.Controls.Add(this.txtSiteTo);
 		base.Controls.Add(this.btnCancel);

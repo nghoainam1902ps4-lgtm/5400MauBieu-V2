@@ -15,6 +15,7 @@ using Models.Models.Client;
 using Models.Models.Core;
 using Models.ResourceFiles.Messages;
 using Sunny.UI;
+using Dpi = Controls.Helpers.DpiHelper;
 
 namespace GD.KhachHang;
 
@@ -69,7 +70,7 @@ public class GD_KhachHang_ClearDouble : BaseForm1
 
 	private void F_Client_ClearDouble_Load(object sender, EventArgs e)
 	{
-		base.Location = new Point(base.Location.X, base.Location.Y + 20);
+		base.Location = new Point(base.Location.X, base.Location.Y + Dpi.Scale(20));
 		List<ConditionItemModel> allSearchConditions = _clientService.GetAllSearchConditions(FormCore1.User);
 		allSearchConditions = (allConditions = (from q in allSearchConditions
 			orderby q.Checked descending, q.UsedCount descending
@@ -560,8 +561,8 @@ public class GD_KhachHang_ClearDouble : BaseForm1
 		this.lbStatus.Name = "lbStatus";
 		this.lbStatus.Size = new System.Drawing.Size(422, 20);
 		this.lbStatus.TabIndex = 79;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(957, 611);
 		base.BackColor = Color.FromArgb(243, 249, 255);
         base.Controls.Add(this.lbStatus);

@@ -13,6 +13,7 @@ using Models.Interfaces.Profile;
 using Models.Models.Profile;
 using Models.ResourceFiles.Messages;
 using Sunny.UI;
+using Dpi = Controls.Helpers.DpiHelper;
 
 namespace GD.Hoso;
 
@@ -81,7 +82,7 @@ public class gd_Hoso_Danhsach_Copy : BaseForm
 			_grid.Columns[k].ReadOnly = true;
 		}
 		_grid.Columns["Checked"].ReadOnly = false;
-		_grid.Columns["Checked"].Width = 80;
+		_grid.Columns["Checked"].Width = Dpi.Scale(80);
 	}
 
 	private void btnCancel_Click(object sender, EventArgs e)
@@ -215,8 +216,8 @@ public class gd_Hoso_Danhsach_Copy : BaseForm
 		this.cbbSearchConditions.TabIndex = 6;
 		this.cbbSearchConditions.ValueMember = "Id";
 		base.AcceptButton = this.btnSearch;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(857, 557);
 		base.Controls.Add(this.cbbSearchConditions);
 		base.Controls.Add(this.btnCancel);

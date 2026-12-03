@@ -27,6 +27,7 @@ using ZXing.QrCode;
 using Sunny.UI;
 using Models.ResourceFiles.Messages;
 using Models.ResourceFiles.Client;
+using Dpi = Controls.Helpers.DpiHelper;
 
 namespace GD.Tienich;
 
@@ -140,7 +141,7 @@ public class GD_Tienich_QRCodeScan : BaseForm
 
     private TextBox_MB txtDescription;
 
-    private Button5491Old btnSaveAllPicture;
+    private Button_5491 btnSaveAllPicture;
 
     private PictureBox picQRCodeCreate;
 
@@ -181,6 +182,8 @@ public class GD_Tienich_QRCodeScan : BaseForm
     public GD_Tienich_QRCodeScan()
     {
         InitializeComponent();
+        // ItemSize (kích thước tiêu đề tab) không được WinForms scale theo DPI => chữ "QR Code" bị cắt ở 125%.
+        tabClient.ItemSize = Dpi.Scale(110, 28);
         tabClientAvatar.Paint += TabClientAvatar_Paint;
         tabClientQRCode.Paint += TabClientQRCode_Paint;
     }
@@ -530,7 +533,7 @@ public class GD_Tienich_QRCodeScan : BaseForm
             if (!setupModel.ImageLoaded)
             {
                 picWebcam.Size = new Size((int)Math.Round(baseHeight * num3, 0, MidpointRounding.AwayFromZero), (int)baseHeight);
-                picWebcam.Location = new Point((int)(baseWidth - (decimal)picWebcam.Width) / 2 + 28, picWebcam.Location.Y);
+                picWebcam.Location = new Point((int)(baseWidth - (decimal)picWebcam.Width) / 2 + Dpi.Scale(28), picWebcam.Location.Y);
             }
             _ = setupModel.QRCodeLoaded;
         }
@@ -1314,9 +1317,9 @@ public class GD_Tienich_QRCodeScan : BaseForm
         GD_Tienich_IdentityConfirm f_Utility_IdentityConfirm = new GD_Tienich_IdentityConfirm();
         f_Utility_IdentityConfirm.Text = "Nhập nội dung bổ sung";
         f_Utility_IdentityConfirm.BtnConfirm.Text = "Lưu";
-        f_Utility_IdentityConfirm.BtnConfirm.Width = 80;
+        f_Utility_IdentityConfirm.BtnConfirm.Width = Dpi.Scale(80);
         f_Utility_IdentityConfirm.Result = txtDescription.Text;
-        f_Utility_IdentityConfirm.BtnConfirm.Location = new Point(f_Utility_IdentityConfirm.BtnConfirm.Location.X + 30, f_Utility_IdentityConfirm.BtnConfirm.Location.Y);
+        f_Utility_IdentityConfirm.BtnConfirm.Location = new Point(f_Utility_IdentityConfirm.BtnConfirm.Location.X + Dpi.Scale(30), f_Utility_IdentityConfirm.BtnConfirm.Location.Y);
         f_Utility_IdentityConfirm.ShowDialog();
         if (f_Utility_IdentityConfirm.IsConfirm)
         {
@@ -1454,7 +1457,7 @@ public class GD_Tienich_QRCodeScan : BaseForm
         this.label6 = new System.Windows.Forms.Label();
         this.dateCreateDate = new Sunny.UI.UIDatePicker();
         this.txtDescription = new Controls.Controls.TextBox_MB();
-        this.btnSaveAllPicture = new Controls.Controls.Button5491Old();
+        this.btnSaveAllPicture = new Controls.Controls.Button_5491();
         this.openFileImage = new System.Windows.Forms.OpenFileDialog();
         this.printPreviewDialogMain = new System.Windows.Forms.PrintPreviewDialog();
         this.printDocumentMain = new System.Drawing.Printing.PrintDocument();
@@ -1869,6 +1872,7 @@ public class GD_Tienich_QRCodeScan : BaseForm
         this.txtDescription.Text = "ĐÃ ĐỐI CHIẾU BẢN GỐC";
         this.btnSaveAllPicture.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
         this.btnSaveAllPicture.ButtonType = global::Controls.Controls.ButtonType.None;
+        this.btnSaveAllPicture.Symbol = 0;
         this.btnSaveAllPicture.Font = new System.Drawing.Font("Microsoft Sans Serif", 11f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
         this.btnSaveAllPicture.Location = new System.Drawing.Point(1124, 714);
         this.btnSaveAllPicture.Margin = new System.Windows.Forms.Padding(6);
@@ -1876,7 +1880,6 @@ public class GD_Tienich_QRCodeScan : BaseForm
         this.btnSaveAllPicture.Size = new System.Drawing.Size(176, 44);
         this.btnSaveAllPicture.TabIndex = 19;
         this.btnSaveAllPicture.Text = "Lưu tất cả ảnh";
-        this.btnSaveAllPicture.UseVisualStyleBackColor = true;
         this.openFileImage.Filter = "|*.png;*.jpg";
         this.openFileImage.FileOk += new System.ComponentModel.CancelEventHandler(openFileImage_FileOk);
         this.printPreviewDialogMain.AutoScrollMargin = new System.Drawing.Size(0, 0);
@@ -1923,8 +1926,8 @@ public class GD_Tienich_QRCodeScan : BaseForm
         this.cbAutoConnect.TabIndex = 28;
         this.cbAutoConnect.Label = "Tự động kết nối webcam";
         this.cbAutoConnect.CheckedChanged += new System.EventHandler(cbAutoConnect_CheckedChanged);
-        base.AutoScaleDimensions = new System.Drawing.SizeF(9f, 18f);
-        base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+        base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+        base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
         base.ClientSize = new System.Drawing.Size(808, 534);
         base.Controls.Add(this.cbAutoConnect);
         base.Controls.Add(this.label6);

@@ -35,21 +35,21 @@ public class gd_Template_FileMauBieu_add : BaseForm
 
     private Button_5491 _btClose;
 
-    private Text5491Old _txtAttributeName;
+    private TextBox_5491 _txtAttributeName;
 
     private Btn_Switch _cbIsShow;
 
-    private Text5491Old _txtFileName;
+    private TextBox_5491 _txtFileName;
 
     private Button_5491 _btSelectFile;
 
-    private Text5491Old _txtPosition;
+    private TextBox_5491 _txtPosition;
 
     private Btn_Switch _cbViewPdf;
 
     private ComboBox_5491 _cbSelectList;
 
-    private Text5491Old _txtColor;
+    private TextBox_5491 _txtColor;
 
     private Button_5491 _btColor;
 
@@ -243,15 +243,15 @@ public class gd_Template_FileMauBieu_add : BaseForm
     {
         System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GD.Template.gd_Template_FileMauBieu_add));
         this._cbIsShow = new Controls.Controls.Btn_Switch();
-        this._txtFileName = new Controls.Controls.Text5491Old();
-        this._txtAttributeName = new Controls.Controls.Text5491Old();
+        this._txtFileName = new Controls.Controls.TextBox_5491();
+        this._txtAttributeName = new Controls.Controls.TextBox_5491();
         this._btClose = new Controls.Controls.Button_5491();
         this._btSave = new Controls.Controls.Button_5491();
         this._btSelectFile = new Controls.Controls.Button_5491();
-        this._txtPosition = new Controls.Controls.Text5491Old();
+        this._txtPosition = new Controls.Controls.TextBox_5491();
         this._cbViewPdf = new Controls.Controls.Btn_Switch();
         this._cbSelectList = new Controls.Controls.ComboBox_5491();
-        this._txtColor = new Controls.Controls.Text5491Old();
+        this._txtColor = new Controls.Controls.TextBox_5491();
         this._btColor = new Controls.Controls.Button_5491();
         this._label1 = new Controls.Controls.LabelMB();
         this._txt_Note = new Controls.Controls.TextBox_MB();
@@ -417,8 +417,8 @@ public class gd_Template_FileMauBieu_add : BaseForm
         this.cbbMultiPrintAssetCode.ValueMember = "Id";
         this.cbbMultiPrintAssetCode.Visible = false;
         base.AcceptButton = this._btSave;
-        base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-        base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+        base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+        base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
         base.CancelButton = this._btClose;
         base.ClientSize = new System.Drawing.Size(619, 496);
         base.Controls.Add(this.cbbMultiPrintAssetCode);

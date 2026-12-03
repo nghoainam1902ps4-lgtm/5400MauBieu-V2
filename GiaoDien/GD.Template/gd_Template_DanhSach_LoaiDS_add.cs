@@ -25,11 +25,11 @@ public class gd_Template_DanhSach_LoaiDS_add : BaseForm
 
 	private Button_5491 _btClose;
 
-	private Text5491Old _txtTitle;
+	private TextBox_5491 _txtTitle;
 
-	private Text5491Old _txtCode;
+	private TextBox_5491 _txtCode;
 
-	private Text5491Old _txtPosition;
+	private TextBox_5491 _txtPosition;
 
 	public EventHandler SuccessCallBack { get; set; }
 
@@ -84,9 +84,9 @@ public class gd_Template_DanhSach_LoaiDS_add : BaseForm
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GD.Template.gd_Template_DanhSach_LoaiDS_add));
 		this._btSave = new Controls.Controls.Button_5491();
 		this._btClose = new Controls.Controls.Button_5491();
-		this._txtPosition = new Controls.Controls.Text5491Old();
-		this._txtCode = new Controls.Controls.Text5491Old();
-		this._txtTitle = new Controls.Controls.Text5491Old();
+		this._txtPosition = new Controls.Controls.TextBox_5491();
+		this._txtCode = new Controls.Controls.TextBox_5491();
+		this._txtTitle = new Controls.Controls.TextBox_5491();
 		base.SuspendLayout();
 		this._btSave.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
         this._btSave.ButtonType = global::Controls.Controls.ButtonType.Done;
@@ -142,8 +142,8 @@ public class gd_Template_DanhSach_LoaiDS_add : BaseForm
 		this._txtTitle.TabIndex = 0;
 		this._txtTitle.UseSystemPasswordChar = false;
 		base.AcceptButton = this._btSave;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this._btClose;
 		base.ClientSize = new System.Drawing.Size(533, 262);
 		base.Controls.Add(this._txtPosition);

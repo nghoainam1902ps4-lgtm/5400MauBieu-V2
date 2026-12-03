@@ -206,8 +206,8 @@ public class GD_Template_Info_ThongtinCN_Select : BaseForm, IFormOwner
 		this._label1.Size = new System.Drawing.Size(156, 18);
 		this._label1.TabIndex = 12;
 		this._label1.Text = "Chọn chi nhánh, PGD:";
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(784, 459);
 		base.Controls.Add(this._label1);
 		base.Controls.Add(this.cbbSite);

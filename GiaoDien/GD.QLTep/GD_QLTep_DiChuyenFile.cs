@@ -198,8 +198,8 @@ public class GD_QLTep_DiChuyenFile : BaseForm
 		this.txtFileName.TabIndex = 8;
 		this.txtFileName.Text = "";
 		base.AcceptButton = this._btSave;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this._btClose;
 		base.ClientSize = new System.Drawing.Size(468, 361);
 		base.Controls.Add(this.txtFileName);

@@ -37,13 +37,13 @@ public class gd_Template_LoaiHoSo_edit : BaseForm
 
 	private Btn_Switch _cbHide;
 
-	private Text5491Old _txtTitle;
+	private TextBox_5491 _txtTitle;
 
 	//private Button_5491 _btClose;
 
 	private Button_5491 _btSave;
 
-	private Text5491Old _txtPosition;
+	private TextBox_5491 _txtPosition;
 
 	private Btn_Switch _cb_ShowFolderAttributes;
 
@@ -212,10 +212,10 @@ public class gd_Template_LoaiHoSo_edit : BaseForm
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GD.Template.gd_Template_LoaiHoSo_edit));
 		this._cbShowProject = new Controls.Controls.Btn_Switch();
 		this._cbHide = new Controls.Controls.Btn_Switch();
-		this._txtTitle = new Controls.Controls.Text5491Old();
+		this._txtTitle = new Controls.Controls.TextBox_5491();
 		//this._btClose = new CBase.Controls.Button_5491();
 		this._btSave = new Controls.Controls.Button_5491();
-		this._txtPosition = new Controls.Controls.Text5491Old();
+		this._txtPosition = new Controls.Controls.TextBox_5491();
 		this._cb_ShowFolderAttributes = new Controls.Controls.Btn_Switch();
 		this._cb_ShowPersonalAttributes = new Controls.Controls.Btn_Switch();
 		this._cb_ShowBranchAttributes = new Controls.Controls.Btn_Switch();
@@ -280,27 +280,28 @@ public class gd_Template_LoaiHoSo_edit : BaseForm
 		this._txtPosition.Size = new System.Drawing.Size(262, 50);
 		this._txtPosition.TabIndex = 1;
 		this._txtPosition.UseSystemPasswordChar = false;
+		// Cột công tắc bên phải: x = 350, rộng 240 để nhãn dài nhất ("Ẩn thông tin người dùng?") không bị mép form cắt
 		this._cb_ShowFolderAttributes.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
 		this._cb_ShowFolderAttributes.Checked = false;
 		this._cb_ShowFolderAttributes.Label = "Ẩn thông tin hồ sơ?";
-		this._cb_ShowFolderAttributes.Location = new System.Drawing.Point(380, 338);
+		this._cb_ShowFolderAttributes.Location = new System.Drawing.Point(350, 338);
 		this._cb_ShowFolderAttributes.Name = "_cb_ShowFolderAttributes";
-		this._cb_ShowFolderAttributes.Size = new System.Drawing.Size(217, 28);
+		this._cb_ShowFolderAttributes.Size = new System.Drawing.Size(240, 28);
 		this._cb_ShowFolderAttributes.TabIndex = 7;
 		this._cb_ShowPersonalAttributes.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
 		this._cb_ShowPersonalAttributes.Checked = false;
 		this._cb_ShowPersonalAttributes.Label = "Ẩn thông tin người dùng?";
-		this._cb_ShowPersonalAttributes.Location = new System.Drawing.Point(380, 306);
+		this._cb_ShowPersonalAttributes.Location = new System.Drawing.Point(350, 306);
 		this._cb_ShowPersonalAttributes.Name = "_cb_ShowPersonalAttributes";
-		this._cb_ShowPersonalAttributes.Size = new System.Drawing.Size(217, 28);
+		this._cb_ShowPersonalAttributes.Size = new System.Drawing.Size(240, 28);
 		this._cb_ShowPersonalAttributes.TabIndex = 8;
 		this._cb_ShowBranchAttributes.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
 		this._cb_ShowBranchAttributes.Checked = false;
 		this._cb_ShowBranchAttributes.Label = "Ẩn thông tin chung?";
-		this._cb_ShowBranchAttributes.Location = new System.Drawing.Point(380, 274);
+		this._cb_ShowBranchAttributes.Location = new System.Drawing.Point(350, 274);
 		this._cb_ShowBranchAttributes.Margin = new System.Windows.Forms.Padding(4);
 		this._cb_ShowBranchAttributes.Name = "_cb_ShowBranchAttributes";
-		this._cb_ShowBranchAttributes.Size = new System.Drawing.Size(217, 28);
+		this._cb_ShowBranchAttributes.Size = new System.Drawing.Size(240, 28);
 		this._cb_ShowBranchAttributes.TabIndex = 9;
 		this.btnClose.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
 		this.btnClose.ButtonType = global::Controls.Controls.ButtonType.Close;
@@ -388,8 +389,8 @@ public class gd_Template_LoaiHoSo_edit : BaseForm
         this.ImgMenu.Click += new System.EventHandler(_btImage_Click);
         //
         base.AcceptButton = this._btSave;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this.btnClose;
 		base.ClientSize = new System.Drawing.Size(610, 450);
 		base.Controls.Add(this.cbAddBreackLine);

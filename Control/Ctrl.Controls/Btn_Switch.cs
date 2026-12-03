@@ -2,6 +2,7 @@ using System;
 using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
+using Controls.Helpers;
 using Controls.Interfaces;
 using Sunny.UI;
 
@@ -32,6 +33,7 @@ namespace Controls.Controls
                 // Không hiển thị chữ bên trong công tắc
                 _switch.ActiveText = string.Empty;
                 _switch.InActiveText = string.Empty;
+                LayoutChildren();
             }
         }
 
@@ -108,8 +110,12 @@ namespace Controls.Controls
             _label.Text = string.Empty;
 
             // Btn_Switch (UserControl)
-            AutoScaleDimensions = new SizeF(6f, 13f);
-            AutoScaleMode = AutoScaleMode.Font;
+            // Inherit: chỉ scale cùng form cha (một lần). Trước đây Font => khi màn hình phóng to (150%)
+            // control tự scale thêm theo font lần nữa, to gấp đôi và đè lên viền khung chứa.
+            AutoScaleMode = AutoScaleMode.Inherit;
+            // Khi form đặt AutoSize = true: ôm sát công tắc + nhãn. Mặc định GrowOnly chỉ to ra, nên kích thước
+            // thiết kế bị nhân theo DPI cộng phần nở theo chữ => cao hơn khung chứa, che mất viền dưới.
+            AutoSizeMode = AutoSizeMode.GrowAndShrink;
             Controls.Add(_label);
             Controls.Add(_switch);
             Name = "Btn_Switch";
@@ -122,18 +128,20 @@ namespace Controls.Controls
         {
             try
             {
-                // Giữ kích thước switch nhỏ và cố định
-                _switch.Size = new Size(36, 18);
-                _switch.Location = new Point(2, Math.Max(0, (Height - _switch.Height) / 2));
+                // Giữ kích thước switch nhỏ và cố định (36x18 ở 100%, phóng theo DPI màn hình)
+                _switch.Size = DpiHelper.Scale(36, 18);
+                _switch.Location = new Point(DpiHelper.Scale(2), Math.Max(0, (Height - _switch.Height) / 2));
 
                 // Căn giữa nhãn theo chiều dọc và đặt sau công tắc với khoảng cách lớn hơn
                 int labelY = Math.Max(0, (Height - _label.Height) / 2);
-                _label.Location = new Point(_switch.Right + _spacing, labelY);
+                _label.Location = new Point(_switch.Right + DpiHelper.Scale(_spacing), labelY);
 
-                // Đảm bảo nhãn không bị tràn ra ngoài
-                if (_label.Right > Width)
+                // Nhãn dài hơn bề rộng đặt trong designer (vd. "Hiển thị form ở dạng thư mục"): nới control cho vừa nhãn.
+                // Trước đây nhãn bị thu lại nên chữ bị cắt cụt. Đổi Width sẽ gọi lại hàm này qua Resize.
+                int needed = _label.Left + _label.PreferredWidth + DpiHelper.Scale(2);
+                if (!AutoSize && _label.Text.Length > 0 && needed > Width)
                 {
-                    _label.Width = Math.Max(50, Width - _label.Left - 5);
+                    Width = needed;
                 }
             }
             catch { }

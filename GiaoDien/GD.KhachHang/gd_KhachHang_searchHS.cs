@@ -143,6 +143,9 @@ namespace GD.KhachHang
             this.Controls.Add(cbbCategory);
             this.Controls.Add(cbbModule);
             this.Controls.Add(txtSearch);
+
+            // Toạ độ ở trên thiết kế cho 96 DPI: scale một lần theo DPI màn hình (100% => không đổi)
+            global::Controls.Helpers.DpiHelper.ScaleControl(this);
         }
 
         private void BuildDesignPreviewUI()

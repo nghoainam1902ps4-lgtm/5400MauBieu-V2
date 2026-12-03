@@ -9,6 +9,8 @@ internal static class Program
 	[STAThread]
 	private static void Main(string[] args)
 	{
+		// Phải chạy trước khi tạo bất kỳ cửa sổ nào. Tắt bằng <add key="DpiAware" value="false"/> trong app.config.
+		Controls.Helpers.DpiHelper.EnableIfConfigured();
 		Application.EnableVisualStyles();
 		Application.SetCompatibleTextRenderingDefault(defaultValue: false);
 		Application.ThreadException += Application_ThreadException;

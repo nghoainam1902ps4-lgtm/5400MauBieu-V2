@@ -116,6 +116,10 @@ public class GD_Homes_PhucHoiDuLieu : BaseForm
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pnMain.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            // Một cột + thanh cuộn dọc: trước đây WrapContents (mặc định true) đẩy bản sao lưu thứ 8 trở đi
+            // sang cột thứ hai nằm ngoài khung nên bị che, không chọn được.
+            this.pnMain.WrapContents = false;
+            this.pnMain.AutoScroll = true;
             this.pnMain.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.pnMain.Location = new System.Drawing.Point(12, 74);
             this.pnMain.Name = "pnMain";
@@ -152,7 +156,9 @@ public class GD_Homes_PhucHoiDuLieu : BaseForm
             // 
             // F_Main_RestoreData
             // 
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            // Scale theo DPI màn hình (trước đây None: không scale). Ở 100% hệ số = 1, không đổi gì.
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.ClientSize = new System.Drawing.Size(300, 297);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.btnConfirm);

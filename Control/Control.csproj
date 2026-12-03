@@ -21,6 +21,7 @@
       <HintPath>..\Lib\Ninject.dll</HintPath>
     </Reference>
     <Reference Include="System.Core" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.ServiceModel" />
     <Reference Include="System.IdentityModel" />
     <Reference Include="System.ComponentModel.DataAnnotations" />

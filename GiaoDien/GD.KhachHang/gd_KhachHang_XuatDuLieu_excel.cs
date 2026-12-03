@@ -212,8 +212,8 @@ public class gd_KhachHang_XuatDuLieu_excel : BaseForm1
 		this.progressBarLoad.TabIndex = 60;
 		this.progressBarLoad.Visible = false;
         this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(249)))), ((int)(((byte)(255)))));
-        base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(954, 557);
 		base.Controls.Add(this.progressBarLoad);
 		base.Controls.Add(this._exportAll);

@@ -27,14 +27,14 @@ public class gd_Template_NhomHoSo_add : BaseForm
 
 	private Button_5491 _btClose;
 
-	private Text5491Old _txtTitle;
+	private TextBox_5491 _txtTitle;
     private LabelMB _label1;
 
     private Btn_Switch _cbIsShow;
 
-	private DropDownList_Old _cbGroups;
+	private DropDownList_5491 _cbGroups;
 
-	private Text5491Old _txtPosition;
+	private TextBox_5491 _txtPosition;
 
     private UIImageButton ImgMenu;
 
@@ -113,10 +113,10 @@ public class gd_Template_NhomHoSo_add : BaseForm
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GD.Template.gd_Template_NhomHoSo_add));
 		this._btSave = new Controls.Controls.Button_5491();
 		this._btClose = new Controls.Controls.Button_5491();
-		this._txtTitle = new Controls.Controls.Text5491Old();
+		this._txtTitle = new Controls.Controls.TextBox_5491();
 		this._cbIsShow = new Controls.Controls.Btn_Switch();
-		this._cbGroups = new Controls.Controls.DropDownList_Old();
-		this._txtPosition = new Controls.Controls.Text5491Old();
+		this._cbGroups = new Controls.Controls.DropDownList_5491();
+		this._txtPosition = new Controls.Controls.TextBox_5491();
 		this.cbAddBreackLine = new Controls.Controls.Btn_Switch();
         this.ImgMenu = new Sunny.UI.UIImageButton();
         this._label1 = new Controls.Controls.LabelMB();
@@ -208,8 +208,8 @@ public class gd_Template_NhomHoSo_add : BaseForm
         this.ImgMenu.Click += new System.EventHandler(_btImage_Click);
         //
         base.AcceptButton = this._btSave;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this._btClose;
 		base.ClientSize = new System.Drawing.Size(486, 296);
 		base.Controls.Add(this.cbAddBreackLine);

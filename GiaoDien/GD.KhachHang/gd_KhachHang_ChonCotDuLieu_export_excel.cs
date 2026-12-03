@@ -263,8 +263,8 @@ public class gd_KhachHang_ChonCotDuLieu_export_excel : BaseForm
 		this.menuClientAssetsToolStripMenuItem.Text = "Chọn dữ liệu từ danh sách";
 		this.menuClientAssetsToolStripMenuItem.Image = IconsMenu.ic_view_list;
         this.menuClientAssetsToolStripMenuItem.Click += new System.EventHandler(_menuClientAssetsToolStripMenuItem_Click);
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(686, 542);
 		base.Controls.Add(this._btSetting);
 		base.Controls.Add(this._cbColumnExport);

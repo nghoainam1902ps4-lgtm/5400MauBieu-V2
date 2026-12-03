@@ -85,9 +85,81 @@ public class RichText_MB : UserControl, IApcControl
 		}
 	}
 
+	// Các thành viên dưới đây gộp từ RichText_5491 (form Nhập công thức cần chọn/chèn chữ tại con trỏ).
+	public bool DetectUrls
+	{
+		get { return _txtProperty.DetectUrls; }
+		set { _txtProperty.DetectUrls = value; }
+	}
+
+	public new Font Font
+	{
+		get { return _txtProperty.Font; }
+		set { _txtProperty.Font = value; }
+	}
+
+	[Browsable(false)]
+	[DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+	public int SelectionStart
+	{
+		get { return _txtProperty.SelectionStart; }
+		set { _txtProperty.SelectionStart = value; }
+	}
+
+	[Browsable(false)]
+	[DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+	public int SelectionLength
+	{
+		get { return _txtProperty.SelectionLength; }
+		set { _txtProperty.SelectionLength = value; }
+	}
+
+	[Browsable(false)]
+	[DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+	public string SelectedText
+	{
+		get { return _txtProperty.SelectedText; }
+		set { _txtProperty.SelectedText = value; }
+	}
+
+	[Browsable(false)]
+	[DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+	public Color SelectionColor
+	{
+		get { return _txtProperty.SelectionColor; }
+		set { _txtProperty.SelectionColor = value; }
+	}
+
+	[Browsable(false)]
+	[DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+	public Font SelectionFont
+	{
+		get { return _txtProperty.SelectionFont; }
+		set { _txtProperty.SelectionFont = value; }
+	}
+
+	[Browsable(false)]
+	public UIRichTextBox Inner => _txtProperty;
+
+	public void AppendText(string text) => _txtProperty.AppendText(text);
+
+	public void Clear() => _txtProperty.Clear();
+
+	public void Select(int start, int length) => _txtProperty.Select(start, length);
+
+	public void SelectAll() => _txtProperty.SelectAll();
+
+	public void Copy() => _txtProperty.Copy();
+
+	public void Cut() => _txtProperty.Cut();
+
+	public void Paste() => _txtProperty.Paste();
+
 	public RichText_MB()
 	{
 		InitializeComponent();
+		// Báo TextChanged của ô nhập ra ngoài (người dùng gõ vào ô bên trong, không phải UserControl).
+		_txtProperty.TextChanged += (s, e) => OnTextChanged(e);
 	}
 
 	private void _txtProperty_MouseDoubleClick(object sender, MouseEventArgs e)

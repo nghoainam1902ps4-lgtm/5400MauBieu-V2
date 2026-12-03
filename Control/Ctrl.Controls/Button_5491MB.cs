@@ -7,49 +7,19 @@ using Sunny.UI;
 
 namespace Controls.Controls
 {
+    /// <summary>
+    /// Nút mẫu biểu ở form Tạo hồ sơ: giống Button_5491HS (cùng màu, font, bo góc) nhưng tự vẽ chữ,
+    /// đổi màu chữ khi rê chuột.
+    /// </summary>
     [DefaultEvent("Click")]
-    public class Button_5491MB : UIButton, IButtonControl
+    public class Button_5491MB : Button_5491HS
     {
-        private IContainer components;
-        private Color hoverTextColor; // Màu văn bản khi hover
+        private readonly Color hoverTextColor = Color.FromArgb(64, 128, 204); // Màu văn bản khi hover
         private bool isHovered; // Trạng thái hover
 
         public Button_5491MB()
         {
-            InitializeComponent();
-            hoverTextColor = System.Drawing.Color.FromArgb(64, 128, 204); // Màu văn bản khi hover (có thể thay đổi theo nhu cầu)
-            isHovered = false; // Khởi tạo trạng thái không hover
-        }
-
-        protected override void Dispose(bool disposing)
-        {
-            if (disposing && components != null)
-            {
-                components.Dispose();
-            }
-            base.Dispose(disposing);
-        }
-
-        private void InitializeComponent()
-        {
-            base.SuspendLayout();
-            base.Name = "Button_5491MB";
-            base.Size = new System.Drawing.Size(149, 32);
-            this.Font = new System.Drawing.Font("Microsoft Sans Serif", 11f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            base.Radius = 10;
-            base.Cursor = System.Windows.Forms.Cursors.Hand;
-            base.FillColor = System.Drawing.Color.Transparent;
-            base.FillHoverColor = System.Drawing.Color.Blue;
-            base.FillDisableColor = System.Drawing.Color.FromArgb(64, 128, 204);
-            base.ForeDisableColor = System.Drawing.Color.FromArgb(80, 160, 255);
-            base.RectDisableColor = System.Drawing.Color.FromArgb(114, 177, 252);
-            base.ForeColor = System.Drawing.Color.Black;
-            base.ForeHoverColor = System.Drawing.Color.FromArgb(64, 128, 204);
-            base.ForePressColor = System.Drawing.Color.FromArgb(64, 128, 204);
-            base.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            base.Style = Sunny.UI.UIStyle.Custom;
-            base.StyleCustomMode = true;
-            base.ResumeLayout(false);
+            Name = "Button_5491MB";
         }
 
         protected override void OnPaintBackground(PaintEventArgs pevent)

@@ -1291,8 +1291,8 @@ public class GD_QLTep_Manager : BaseForm, IDocViewer
 		this.splitContainer1.Size = new System.Drawing.Size(857, 486);
 		this.splitContainer1.SplitterDistance = 230;
 		this.splitContainer1.TabIndex = 14;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this._btCancel;
 		base.ClientSize = new System.Drawing.Size(864, 571);
 		base.Controls.Add(this.splitContainer1);

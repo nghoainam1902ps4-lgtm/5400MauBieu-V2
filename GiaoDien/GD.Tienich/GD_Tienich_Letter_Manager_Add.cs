@@ -22,13 +22,13 @@ public class GD_Tienich_Letter_Manager_Add : BaseForm
 
 	private IContainer components;
 
-	private Text5491Old _txtNote;
+	private TextBox_5491 _txtNote;
 
 	private Btn_Switch _cbIsShow;
 
-	private Text5491Old _txtFilePath;
+	private TextBox_5491 _txtFilePath;
 
-	private Text5491Old _txtLetterName;
+	private TextBox_5491 _txtLetterName;
 
 	private Button_5491 _btClose;
 
@@ -36,7 +36,7 @@ public class GD_Tienich_Letter_Manager_Add : BaseForm
 
 	private Button_5491 _btSave;
 
-	private Text5491Old _txtPosition;
+	private TextBox_5491 _txtPosition;
 
 	public GD_Tienich_Letter_Manager_Add(IUtilityLetterBusiness business)
 	{
@@ -100,14 +100,14 @@ public class GD_Tienich_Letter_Manager_Add : BaseForm
 	private void InitializeComponent()
 	{
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GD.Tienich.GD_Tienich_Letter_Manager_Add));
-		this._txtNote = new Controls.Controls.Text5491Old();
+		this._txtNote = new Controls.Controls.TextBox_5491();
 		this._cbIsShow = new Controls.Controls.Btn_Switch();
-        this._txtFilePath = new Controls.Controls.Text5491Old();
-		this._txtLetterName = new Controls.Controls.Text5491Old();
+        this._txtFilePath = new Controls.Controls.TextBox_5491();
+		this._txtLetterName = new Controls.Controls.TextBox_5491();
 		this._btClose = new Controls.Controls.Button_5491();
 		this._btSelectFile = new Controls.Controls.Button_5491();
 		this._btSave = new Controls.Controls.Button_5491();
-		this._txtPosition = new Controls.Controls.Text5491Old();
+		this._txtPosition = new Controls.Controls.TextBox_5491();
 		base.SuspendLayout();
 		this._txtNote.HideLabel = false;
 		this._txtNote.Label = "Ghi chú";
@@ -119,7 +119,7 @@ public class GD_Tienich_Letter_Manager_Add : BaseForm
 		this._txtNote.TabIndex = 14;
 		this._txtNote.UseSystemPasswordChar = false;
 		this._cbIsShow.Checked = false;
-		this._cbIsShow.Text = "Hiển thị?";
+		this._cbIsShow.Label = "Hiển thị?";
 		this._cbIsShow.Location = new System.Drawing.Point(13, 332);
 		this._cbIsShow.Margin = new System.Windows.Forms.Padding(4);
 		this._cbIsShow.Name = "_cbIsShow";
@@ -182,8 +182,8 @@ public class GD_Tienich_Letter_Manager_Add : BaseForm
 		this._txtPosition.Size = new System.Drawing.Size(510, 60);
 		this._txtPosition.TabIndex = 18;
 		this._txtPosition.UseSystemPasswordChar = false;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(523, 351);
 		base.Controls.Add(this._txtPosition);
 		base.Controls.Add(this._txtNote);

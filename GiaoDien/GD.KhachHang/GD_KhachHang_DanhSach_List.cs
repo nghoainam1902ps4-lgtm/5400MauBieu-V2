@@ -12,6 +12,7 @@ using Models.Models.Client;
 using Models.ResourceFiles.Client;
 using Models.ResourceFiles.Messages;
 using Sunny.UI;
+using Dpi = Controls.Helpers.DpiHelper;
 
 namespace GD.KhachHang
 {
@@ -113,10 +114,10 @@ namespace GD.KhachHang
                 BackgroundColor = Color.White,
                 BorderStyle = BorderStyle.FixedSingle,
                 Dock = DockStyle.Fill,
-                Location = new Point(0, 5),
+                Location = new Point(0, Dpi.Scale(5)),
                 Name = "uiDataGridView",
                 RowTemplate = { Height = 22 },
-                Size = new Size(924, 471),
+                Size = new Size(Dpi.Scale(924), Dpi.Scale(471)),
                 TabIndex = 0,
                 AllowUserToOrderColumns = false,
                 AllowUserToDeleteRows = false,
@@ -330,8 +331,8 @@ namespace GD.KhachHang
             this._bt_Close.Size = new System.Drawing.Size(93, 32);
             this._bt_Close.TabIndex = 4;
             this._bt_Close.Click += new System.EventHandler(_bt_Close_Click);
-            base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-            base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             base.CancelButton = this._bt_Close;
             base.ClientSize = new System.Drawing.Size(959, 604);
             base.Controls.Add(this._tabControl);

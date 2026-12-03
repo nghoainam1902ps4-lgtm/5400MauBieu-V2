@@ -17,6 +17,7 @@ using Models.ResourceFiles.Client;
 using Models.ResourceFiles.Messages;
 using Sunny.UI;
 using Models.Helpers;
+using Dpi = Controls.Helpers.DpiHelper;
 
 namespace GD.KhachHang;
 
@@ -97,7 +98,7 @@ public class gd_KhachHang_XuatDuLieu_excel_new : BaseForm
 		_grid.DefaultCellStyle.WrapMode = DataGridViewTriState.False;
 		_grid.DefaultCellStyle.Font = new Font("Microsoft Sans Serif", 9F);
 		_grid.RowTemplate.DefaultCellStyle.Padding = new Padding(0,1,0,1);
-		_grid.RowTemplate.Height = 22;
+		_grid.RowTemplate.Height = Dpi.Scale(22);
         _grid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
     }
 
@@ -355,6 +356,7 @@ private void UpdateNavButtons()
 
 	private void InitializeComponent()
 	{
+		SuspendLayout();
 		_btClose = new Button_5491();
 		_btExportExcel = new Button_5491();
 		_btExportBk = new Button_5491();
@@ -513,6 +515,9 @@ private void UpdateNavButtons()
 		Name = "gd_KhachHang_XuatDuLieu_excel_new";
 		Text = "Xuất file dữ liệu khách hàng";
 		Load += form_Load;
+		AutoScaleMode = AutoScaleMode.Dpi;
+		AutoScaleDimensions = new SizeF(96F, 96F);
+		ResumeLayout(false);
 	}
 
 	private void _btClose_Click(object sender, EventArgs e)

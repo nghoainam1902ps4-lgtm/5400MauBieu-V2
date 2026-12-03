@@ -212,8 +212,8 @@ public class GD_Tienich_QRCodeGroupConfig : BaseForm
 		this.btnDelete.TabIndex = 27;
 		this.btnDelete.Text = "Xóa";
 		this.btnDelete.Click += new System.EventHandler(btnDelete_Click);
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(580, 306);
 		base.Controls.Add(this.btnDelete);
 		base.Controls.Add(this.btnAdd);

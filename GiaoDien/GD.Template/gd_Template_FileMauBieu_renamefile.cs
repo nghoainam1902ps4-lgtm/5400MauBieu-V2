@@ -20,7 +20,7 @@ public class gd_Template_FileMauBieu_renamefile : BaseForm
 
 	private IContainer components;
 
-	private Text5491Old _txtAttributeName;
+	private TextBox_5491 _txtAttributeName;
 
 	private Button_5491 _btClose;
 
@@ -80,7 +80,7 @@ public class gd_Template_FileMauBieu_renamefile : BaseForm
 	private void InitializeComponent()
 	{
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GD.Template.gd_Template_FileMauBieu_renamefile));
-		this._txtAttributeName = new Controls.Controls.Text5491Old();
+		this._txtAttributeName = new Controls.Controls.TextBox_5491();
 		this._btClose = new Controls.Controls.Button_5491();
 		this._btSave = new Controls.Controls.Button_5491();
 		base.SuspendLayout();
@@ -118,8 +118,8 @@ public class gd_Template_FileMauBieu_renamefile : BaseForm
 		this._btSave.Text = "&Lưu";
 		this._btSave.Click += new System.EventHandler(_btSave_Click);
 		base.AcceptButton = this._btSave;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this._btClose;
 		base.ClientSize = new System.Drawing.Size(534, 144);
 		base.Controls.Add(this._btClose);

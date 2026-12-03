@@ -9,6 +9,7 @@ using Controls.Helpers;
 using Models.Helpers;
 using Models.Models.Core;
 using Sunny.UI;
+using Dpi = Controls.Helpers.DpiHelper;
 
 namespace GD.Template;
 
@@ -18,7 +19,7 @@ public class gd_Template_Import_formula : BaseForm
 
 	private TableLayoutPanel tableMain;
 
-	private RichText_5491 txtText;
+	private RichText_MB txtText;
 
 	private Button_5491 btnOK;
 
@@ -77,7 +78,7 @@ public class gd_Template_Import_formula : BaseForm
 		{
 			Button_5491HS button5491Old = new Button_5491HS();
 			button5491Old.Text = availableFormula.Title;
-			button5491Old.Width = 115;
+			button5491Old.Width = Dpi.Scale(115);
 			button5491Old.Tag = availableFormula;
 			button5491Old.Margin = new Padding(0);
 			button5491Old.Padding = new Padding(0);
@@ -128,7 +129,7 @@ public class gd_Template_Import_formula : BaseForm
         this._label1 = new Controls.Controls.LabelMB();
         this.btnOK = new Controls.Controls.Button_5491();
         //this.txtText = new System.Windows.Forms.RichTextBox();
-        this.txtText = new Controls.Controls.RichText_5491();
+        this.txtText = new Controls.Controls.RichText_MB();
         this.pnFormulas = new System.Windows.Forms.FlowLayoutPanel();
         this.lbFormula = new Controls.Controls.LabelMB();
         this.gridAttrs = new Controls.Controls.Grid5491();
@@ -257,8 +258,8 @@ public class gd_Template_Import_formula : BaseForm
 
         // Cài đặt cho form
         base.AcceptButton = this.btnOK;
-        base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-        base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+        base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+        base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
         base.ClientSize = new System.Drawing.Size(884, 461);
         base.Controls.Add(this.tableMain);
         base.MaximizeBox = false;

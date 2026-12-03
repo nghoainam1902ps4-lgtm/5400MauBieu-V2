@@ -35,11 +35,11 @@ public class gd_Template_TenDuLieu_edit : BaseForm
 
 	private IContainer components;
 
-	private DropDownList_Old _cbDataType;
+	private DropDownList_5491 _cbDataType;
 
 	private Btn_Switch _cbIsShow;
 
-	private Text5491Old _txtColor;
+	private TextBox_5491 _txtColor;
 
 	private RichText_MB _txtFormular;
 
@@ -53,25 +53,25 @@ public class gd_Template_TenDuLieu_edit : BaseForm
 
 	private LabelMB _label1;
 
-	private Text5491Old _txtPosition;
+	private TextBox_5491 _txtPosition;
 
 	private Button_5491 _formFormular;
 
 	private Btn_Switch _cbIsPrimary;
 
-	private Text5491Old txtFontColor;
+	private TextBox_5491 txtFontColor;
 
 	private Button_5491 btnFontColor;
 
-	private DropDownList_Old _txtAutoFormular;
+	private DropDownList_5491 _txtAutoFormular;
 
-	private DropDownList_Old _txtReference;
+	private DropDownList_5491 _txtReference;
 
 	private ToolTip toolTipMain;
 
 	private TableLayoutPanel tableLayoutPanel1;
 
-	private Text5491Old _txtAttributeName;
+	private TextBox_5491 _txtAttributeName;
 
 	private Panel panel1;
 
@@ -251,23 +251,23 @@ public class gd_Template_TenDuLieu_edit : BaseForm
 	{
 		this.components = new System.ComponentModel.Container();
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GD.Template.gd_Template_TenDuLieu_edit));
-		this._cbDataType = new Controls.Controls.DropDownList_Old();
+		this._cbDataType = new Controls.Controls.DropDownList_5491();
 		this._cbIsShow = new Controls.Controls.Btn_Switch();
-		this._txtColor = new Controls.Controls.Text5491Old();
+		this._txtColor = new Controls.Controls.TextBox_5491();
 		this._txtFormular = new Controls.Controls.RichText_MB();
 		this._btClose = new Controls.Controls.Button_5491();
 		this._btColor = new Controls.Controls.Button_5491();
 		this._btSave = new Controls.Controls.Button_5491();
 		this._IsSearch = new Controls.Controls.Btn_Switch();
-		this._txtAttributeName = new Controls.Controls.Text5491Old();
+		this._txtAttributeName = new Controls.Controls.TextBox_5491();
 		this._label1 = new Controls.Controls.LabelMB();
-		this._txtPosition = new Controls.Controls.Text5491Old();
+		this._txtPosition = new Controls.Controls.TextBox_5491();
 		this._formFormular = new Controls.Controls.Button_5491();
 		this._cbIsPrimary = new Controls.Controls.Btn_Switch();
-		this.txtFontColor = new Controls.Controls.Text5491Old();
+		this.txtFontColor = new Controls.Controls.TextBox_5491();
 		this.btnFontColor = new Controls.Controls.Button_5491();
-		this._txtAutoFormular = new Controls.Controls.DropDownList_Old();
-		this._txtReference = new Controls.Controls.DropDownList_Old();
+		this._txtAutoFormular = new Controls.Controls.DropDownList_5491();
+		this._txtReference = new Controls.Controls.DropDownList_5491();
 		this.toolTipMain = new System.Windows.Forms.ToolTip(this.components);
 		this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
 		this.panel1 = new System.Windows.Forms.Panel();
@@ -541,8 +541,8 @@ public class gd_Template_TenDuLieu_edit : BaseForm
 		this.btnFormulaHelp.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 		this.btnFormulaHelp.Click += new System.EventHandler(btnFormulaHelp_Click);
 		base.AcceptButton = this._btSave;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this._btClose;
 		base.ClientSize = new System.Drawing.Size(784, 511);
 		base.Controls.Add(this.tableLayoutPanel1);

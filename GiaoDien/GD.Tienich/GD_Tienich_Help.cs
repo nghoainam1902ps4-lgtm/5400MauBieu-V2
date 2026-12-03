@@ -157,8 +157,8 @@ public class GD_Tienich_Help : BaseForm
 		this._col_FileName.HeaderText = "File hướng dẫn ";
 		this._col_FileName.Name = "_col_FileName";
 		this._col_FileName.ReadOnly = true;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(542, 393);
 		base.Controls.Add(this._grid);
 		base.Controls.Add(this._btClose);

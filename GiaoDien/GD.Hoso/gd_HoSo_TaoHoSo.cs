@@ -35,6 +35,7 @@ using Models.Models.Profile;
 using Models.ResourceFiles.Messages;
 using Models.ResourceFiles.Profile;
 using Sunny.UI;
+using Dpi = Controls.Helpers.DpiHelper;
 
 namespace GD.Hoso;
 
@@ -49,13 +50,15 @@ public class gd_HoSo_TaoHoSo : BaseForm, IFormTracking
 
     private bool _saveCustomer;
 
-    private int RightWithDefault = 209;
+    // Độ rộng thiết kế ở 96 DPI, nhân theo DPI màn hình (nút bên phải đã to theo DPI; để nguyên số cũ
+    // thì ở 150% cột nút thứ hai bị cắt).
+    private int RightWithDefault = Dpi.Scale(209);
 
-    private int LeftWithDefault = 540;
+    private int LeftWithDefault = Dpi.Scale(540);
 
-    private int FixWith = 33;
+    private int FixWith = Dpi.Scale(33);
 
-    private int FixNoneStyle = 16;
+    private int FixNoneStyle = Dpi.Scale(16);
 
     private bool _isAutoPrint;
 
@@ -213,7 +216,7 @@ public class gd_HoSo_TaoHoSo : BaseForm, IFormTracking
 
     private int CalculateLeftWith(int RightColumnCount)
     {
-        if (base.Width < 766)
+        if (base.Width < Dpi.Scale(766))
         {
             return LeftWithDefault;
         }
@@ -481,7 +484,7 @@ public class gd_HoSo_TaoHoSo : BaseForm, IFormTracking
                 int linesFilled = 0;
                 using (Graphics graphics = apcButton.CreateGraphics())
                 {
-                    apcButton.Size = new Size((int)graphics.MeasureString(apcButton.Text, assetPanel.Font, new SizeF(assetPanel.Width, 133f), StringFormat.GenericDefault, out charactersFitted, out linesFilled).Width + 12, 30 + (linesFilled - 1) * 20);
+                    apcButton.Size = new Size((int)graphics.MeasureString(apcButton.Text, assetPanel.Font, new SizeF(assetPanel.Width, 133f), StringFormat.GenericDefault, out charactersFitted, out linesFilled).Width + Dpi.Scale(12), Dpi.Scale(30 + (linesFilled - 1) * 20));
                 }
                 apcButton.Padding = new Padding(0);
                 apcButton.Font = new Font("Microsoft Sans Serif", 11f);
@@ -495,7 +498,7 @@ public class gd_HoSo_TaoHoSo : BaseForm, IFormTracking
             }
             if (assetPanel.Controls.Cast<Control>().Sum((Control q) => q.Width) > panelButton.Width)
             {
-                panelButton.Height = 74;
+                panelButton.Height = Dpi.Scale(74);
             }
             CreateButtons(_profileFolderTemplate);
             AddRows(_profileFolderTemplate, _generalInfo, _personalInfo, _branchInfo, _clientInfo);
@@ -514,7 +517,7 @@ public class gd_HoSo_TaoHoSo : BaseForm, IFormTracking
                 Text = "Dịch vụ",
                 Margin = new Padding(0, 3, 1, 1),
                 //ButtonType = ButtonType.Done,
-                Size = new Size(82, 32),
+                Size = new Size(Dpi.Scale(82), Dpi.Scale(32)),
                 //Symbol = 559366,
                 //SymbolHoverColor = Color.IndianRed,
                 Visible = false,
@@ -523,7 +526,7 @@ public class gd_HoSo_TaoHoSo : BaseForm, IFormTracking
             int linesFilled2 = 0;
             using (Graphics graphics = apcButton3.CreateGraphics())
             {
-                apcButton3.Size = new Size((int)graphics.MeasureString(apcButton3.Text, assetPanel.Font, new SizeF(assetPanel.Width, 133f), StringFormat.GenericDefault, out charactersFitted2, out linesFilled2).Width + 12, 30 + (linesFilled2 - 1) * 20);
+                apcButton3.Size = new Size((int)graphics.MeasureString(apcButton3.Text, assetPanel.Font, new SizeF(assetPanel.Width, 133f), StringFormat.GenericDefault, out charactersFitted2, out linesFilled2).Width + Dpi.Scale(12), Dpi.Scale(30 + (linesFilled2 - 1) * 20));
             }
             apcButton3.Padding = new Padding(0);
             apcButton3.Font = new Font("Microsoft Sans Serif", 11f);
@@ -537,7 +540,7 @@ public class gd_HoSo_TaoHoSo : BaseForm, IFormTracking
                 Text = string.Empty,
                 Margin = new Padding(0, 3, 1, 1),
                 ButtonType = ButtonType.Circle,
-                Size = new Size(32, 32),
+                Size = new Size(Dpi.Scale(32), Dpi.Scale(32)),
                 Symbol = 559366,
                 SymbolHoverColor = Color.IndianRed,
                 RectColor = Color.Transparent,
@@ -962,11 +965,11 @@ public class gd_HoSo_TaoHoSo : BaseForm, IFormTracking
             splitContainerMain.SplitterDistance = CalculateLeftWith(rightColumnCount);
             if (assetPanel.Controls.Cast<Control>().Sum((Control q) => q.Width + 6) > panelButton.Width)
             {
-                panelButton.Height = 74;
+                panelButton.Height = Dpi.Scale(74);
             }
             else
             {
-                panelButton.Height = 36;
+                panelButton.Height = Dpi.Scale(36);
             }
             if (!FormCore.AppSetting.IsShowTab && isLoaded)
             {
@@ -1025,9 +1028,9 @@ public class gd_HoSo_TaoHoSo : BaseForm, IFormTracking
             int linesFilled = 0;
             using (Graphics graphics = button.CreateGraphics())
             {
-                graphics.MeasureString(button.Text, button.Font, new SizeF(199f, 133f), StringFormat.GenericDefault, out charactersFitted, out linesFilled);
+                graphics.MeasureString(button.Text, button.Font, new SizeF(Dpi.Scale(199), 133f), StringFormat.GenericDefault, out charactersFitted, out linesFilled);
             }
-            button.Size = new Size(205, 33 + (linesFilled - 1) * 20);
+            button.Size = new Size(Dpi.Scale(205), Dpi.Scale(33 + (linesFilled - 1) * 20));
             if (!string.IsNullOrEmpty(profileTemplateButtonModel.Note))
             {
                 new ToolTip().SetToolTip(button, profileTemplateButtonModel.Note);
@@ -1054,7 +1057,7 @@ public class gd_HoSo_TaoHoSo : BaseForm, IFormTracking
         {
             Button button2 = new Button
             {
-                Size = new Size(205, 33),
+                Size = new Size(Dpi.Scale(205), Dpi.Scale(33)),
                 UseVisualStyleBackColor = true,
                 ForeColor = Color.OrangeRed,
                 Text = "Mẫu biểu chung",
@@ -1079,7 +1082,7 @@ public class gd_HoSo_TaoHoSo : BaseForm, IFormTracking
         {
             Label = "In trực tiếp mẫu biểu",
             Checked = _isAutoPrint,
-            Size = new Size(205, 33)
+            Size = new Size(Dpi.Scale(205), Dpi.Scale(33))
         };
         switchButton.CheckedChanged += delegate
         {
@@ -3048,7 +3051,9 @@ public class gd_HoSo_TaoHoSo : BaseForm, IFormTracking
         this.pnMain.Name = "pnMain";
         this.pnMain.Size = new System.Drawing.Size(976, 530);
         this.pnMain.TabIndex = 21;
-        base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+        // Scale theo DPI màn hình (trước đây None: không scale). Ở 100% hệ số = 1, không đổi gì.
+        base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+        base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
         this.AllowShowTitle = false;
         base.ClientSize = new System.Drawing.Size(981, 570);
         base.Controls.Add(this.pnMain);

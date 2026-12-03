@@ -67,10 +67,10 @@ namespace Controls.Controls
             this._checkBox.TabIndex = 0;
             //this._checkBox.UseVisualStyleBackColor = true;
 
-            base.AutoScaleDimensions = new SizeF(6f, 13f);
-            base.AutoScaleMode = AutoScaleMode.Font;
+            // Inherit: chỉ scale cùng form cha một lần (Font => scale thêm lần nữa khi màn hình phóng to).
+            base.AutoScaleMode = AutoScaleMode.Inherit;
             base.Controls.Add(this._checkBox);
-            base.Name = "CheckBox_Old";
+            base.Name = "CheckBox_5491";
             base.Size = new Size(138, 24);
             base.ResumeLayout(false);
         }

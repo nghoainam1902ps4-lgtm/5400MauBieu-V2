@@ -15,6 +15,7 @@ using Models.Models.Core;
 using Models.ResourceFiles.Client;
 using Models.ResourceFiles.Messages;
 using Sunny.UI;
+using Dpi = Controls.Helpers.DpiHelper;
 
 namespace GD.KhachHang;
 
@@ -172,7 +173,7 @@ public class GD_KhachHang_ThongTinKH_Search_New : BaseForm
 		_grid.DefaultCellStyle.Padding = new System.Windows.Forms.Padding(0, 1, 0, 1);
 		_grid.DefaultCellStyle.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
 		_grid.RowTemplate.DefaultCellStyle.Padding = new System.Windows.Forms.Padding(0, 1, 0, 1);
-		_grid.RowTemplate.Height = 22;
+		_grid.RowTemplate.Height = Dpi.Scale(22);
         _grid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
     }
 
@@ -814,8 +815,8 @@ public class GD_KhachHang_ThongTinKH_Search_New : BaseForm
 		this.colCount.Visible = false;
 		this.colCount.Width = 50;
 		// Form
-		this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
-		this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		this.BackColor = System.Drawing.Color.FromArgb(243, 249, 255);
 		this.CancelButton = this._btClose;
 		this.ClientSize = new System.Drawing.Size(954, 557);

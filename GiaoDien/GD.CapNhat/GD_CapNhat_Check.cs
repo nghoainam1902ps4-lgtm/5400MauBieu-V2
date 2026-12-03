@@ -40,7 +40,7 @@ public class GD_CapNhat_Check : BaseForm
 
 	private IContainer components;
 
-	private Text5491Old txtUpdateTime;
+	private TextBox_5491 txtUpdateTime;
 
 	private Button_5491 btnUpdateTime;
 
@@ -297,7 +297,7 @@ public class GD_CapNhat_Check : BaseForm
 	private void InitializeComponent()
 	{
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GD.CapNhat.GD_CapNhat_Check));
-		this.txtUpdateTime = new Controls.Controls.Text5491Old();
+		this.txtUpdateTime = new Controls.Controls.TextBox_5491();
 		this.btnUpdateTime = new Controls.Controls.Button_5491();
 		this.btnSelectFolder = new Controls.Controls.Button_5491();
 		this.btnCheck = new Controls.Controls.Button_5491();
@@ -502,8 +502,8 @@ public class GD_CapNhat_Check : BaseForm
 		this.cbImExport.TabIndex = 20;
 		this.cbImExport.Label = "Cấu hình import/export";
 		//this.cbImExport.UseVisualStyleBackColor = true;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(719, 406);
 		base.Controls.Add(this._labelConfig);
 		base.Controls.Add(this.tableLayoutPanel1);

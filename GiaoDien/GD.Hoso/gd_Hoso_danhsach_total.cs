@@ -154,8 +154,8 @@ public class gd_Hoso_danhsach_total : BaseForm
 		this._lbAssetCount.Size = new System.Drawing.Size(169, 20);
 		this._lbAssetCount.TabIndex = 13;
 		this._lbAssetCount.Text = "Danh sách đang chọn:";
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this._btClose;
 		base.ClientSize = new System.Drawing.Size(803, 390);
 		base.Controls.Add(this._lbAssetCount);

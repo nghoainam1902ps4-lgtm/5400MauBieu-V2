@@ -13,11 +13,11 @@ public class gd_template_font_and_color : BaseForm
 {
 	private IContainer components;
 
-	private Text5491Old txtFontColor;
+	private TextBox_5491 txtFontColor;
 
 	private Button_5491 btnFontColor;
 
-	private Text5491Old _txtColor;
+	private TextBox_5491 _txtColor;
 
 	private Button_5491 _btColor;
 
@@ -79,9 +79,9 @@ public class gd_template_font_and_color : BaseForm
 	private void InitializeComponent()
 	{
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GD.Template.gd_template_font_and_color));
-		this.txtFontColor = new Controls.Controls.Text5491Old();
+		this.txtFontColor = new Controls.Controls.TextBox_5491();
 		this.btnFontColor = new Controls.Controls.Button_5491();
-		this._txtColor = new Controls.Controls.Text5491Old();
+		this._txtColor = new Controls.Controls.TextBox_5491();
 		this._btColor = new Controls.Controls.Button_5491();
 		this._btClose = new Controls.Controls.Button_5491();
 		this._btSave = new Controls.Controls.Button_5491();
@@ -160,8 +160,8 @@ public class gd_template_font_and_color : BaseForm
 		this._label1.Size = new System.Drawing.Size(363, 18);
 		this._label1.TabIndex = 30;
 		this._label1.Text = "Nếu để trống màu nền, chữ thì sẽ trở về màu mặc định";
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(614, 162);
 		base.Controls.Add(this._label1);
 		base.Controls.Add(this._btClose);

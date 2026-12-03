@@ -21,6 +21,7 @@ using Models.ResourceFiles.Messages;
 using Sunny.UI;
 using ZXing;
 using ZXing.Common;
+using Dpi = Controls.Helpers.DpiHelper;
 
 namespace GD.Tienich;
 
@@ -56,7 +57,7 @@ public class GD_Tienich_QRCodeScanMini : BaseForm
 
     private OpenFileDialog openFileQRCode;
 
-    private Button5491Old btnSaveAllPicture;
+    private Button_5491 btnSaveAllPicture;
 
     private Label label7;
 
@@ -91,6 +92,17 @@ public class GD_Tienich_QRCodeScanMini : BaseForm
     public GD_Tienich_QRCodeScanMini()
     {
         InitializeComponent();
+        // Công tắc "Tự động kết nối webcam" tự co giãn theo chữ (AutoSize, neo phải) nên có thể lấn sang trái
+        // (nhất là khi phóng to 125%): luôn xếp nút Kết nối ngay bên trái công tắc, ô chọn webcam co lại cho vừa.
+        LayoutTopBar();
+        cbAutoConnect.SizeChanged += (s, e) => LayoutTopBar();
+    }
+
+    private void LayoutTopBar()
+    {
+        int gap = Dpi.Scale(8);
+        btnCameraConnect.Left = cbAutoConnect.Left - gap - btnCameraConnect.Width;
+        cbbCamera.Width = Math.Max(Dpi.Scale(150), btnCameraConnect.Left - gap - cbbCamera.Left);
     }
 
     public void Init(List<QRCodeConfigModel> qRCodeConfigs)
@@ -591,16 +603,16 @@ public class GD_Tienich_QRCodeScanMini : BaseForm
         checkBox.Dock = DockStyle.Top;
         checkBox.Location = new Point(0, 0);
         checkBox.Name = "cb";
-        checkBox.Size = new Size(250, 22);
+        checkBox.Size = new Size(Dpi.Scale(250), Dpi.Scale(22));
         checkBox.TabIndex = 0;
         checkBox.Label = $"[{groupConfig.First().GroupId}] {groupConfig.First().GroupName}";
         //checkBox.UseVisualStyleBackColor = true;
         checkBox.CheckedChanged += cb_CheckedChanged;
         comboBox.Dock = DockStyle.Top;
         //comboBox.FormattingEnabled = true;
-        comboBox.Location = new Point(0, 22);
+        comboBox.Location = new Point(0, Dpi.Scale(22));
         comboBox.Name = "cbb";
-        comboBox.Size = new Size(250, 26);
+        comboBox.Size = new Size(Dpi.Scale(250), Dpi.Scale(26));
         comboBox.DisplayMember = "ImageName";
         comboBox.ValueMember = "ImageData";
         //comboBox.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -618,9 +630,9 @@ public class GD_Tienich_QRCodeScanMini : BaseForm
         comboBox.DataSource = dataSource;
         panel.Controls.Add(comboBox);
         panel.Controls.Add(checkBox);
-        panel.Location = new Point(3, 3);
+        panel.Location = new Point(Dpi.Scale(3), Dpi.Scale(3));
         panel.Name = "pn";
-        panel.Size = new Size(250, 50);
+        panel.Size = new Size(Dpi.Scale(250), Dpi.Scale(50));
         panel.TabIndex = 0;
         panel.Tag = groupConfig;
         return panel;
@@ -666,7 +678,7 @@ public class GD_Tienich_QRCodeScanMini : BaseForm
         this.picQRCode = new System.Windows.Forms.PictureBox();
         this.timerMain = new System.Windows.Forms.Timer(this.components);
         this.openFileQRCode = new System.Windows.Forms.OpenFileDialog();
-        this.btnSaveAllPicture = new Controls.Controls.Button5491Old();
+        this.btnSaveAllPicture = new Controls.Controls.Button_5491();
         this.btnConfirm = new Controls.Controls.Button_5491();
         this.grbQRCode = new System.Windows.Forms.GroupBox();
         this.lbQrCodeScanFor = new Controls.Controls.LabelMB();
@@ -743,6 +755,7 @@ public class GD_Tienich_QRCodeScanMini : BaseForm
         this.openFileQRCode.FileOk += new System.ComponentModel.CancelEventHandler(openFileQRCode_FileOk);
         this.btnSaveAllPicture.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
         this.btnSaveAllPicture.ButtonType = global::Controls.Controls.ButtonType.None;
+        this.btnSaveAllPicture.Symbol = 0;
         this.btnSaveAllPicture.Font = new System.Drawing.Font("Microsoft Sans Serif", 11f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
         this.btnSaveAllPicture.Location = new System.Drawing.Point(1200, 714);
         this.btnSaveAllPicture.Margin = new System.Windows.Forms.Padding(6);
@@ -750,7 +763,6 @@ public class GD_Tienich_QRCodeScanMini : BaseForm
         this.btnSaveAllPicture.Size = new System.Drawing.Size(176, 44);
         this.btnSaveAllPicture.TabIndex = 19;
         this.btnSaveAllPicture.Text = "Lưu tất cả ảnh";
-        this.btnSaveAllPicture.UseVisualStyleBackColor = true;
         this.btnConfirm.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
         this.btnConfirm.ButtonType = global::Controls.Controls.ButtonType.Done;
         this.btnConfirm.Font = new System.Drawing.Font("Microsoft Sans Serif", 11f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
@@ -848,13 +860,13 @@ public class GD_Tienich_QRCodeScanMini : BaseForm
         this.btnStop.Click += new System.EventHandler(btnStop_Click);
         this.label1.AutoSize = true;
         this.label1.ForeColor = System.Drawing.Color.Blue;
-        this.label1.Location = new System.Drawing.Point(31, 57);
+        this.label1.Location = new System.Drawing.Point(16, 57); // thẳng mép trái khung ảnh, tránh tràn sang lưới khi phóng to
         this.label1.Name = "label1";
         this.label1.Size = new System.Drawing.Size(275, 18);
         this.label1.TabIndex = 33;
         this.label1.Text = "(Có thể chọn cùng lúc nhiều ảnh, file pdf)";
-        base.AutoScaleDimensions = new System.Drawing.SizeF(9f, 18f);
-        base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+        base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+        base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
         base.ClientSize = new System.Drawing.Size(884, 511);
         base.Controls.Add(this.btnStop);
         base.Controls.Add(this.cbAutoConnect);

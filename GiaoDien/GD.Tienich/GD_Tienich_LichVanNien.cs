@@ -128,6 +128,20 @@ public class GD_Tienich_LichVanNien : Form
 		InitializeComponent();
 	}
 
+	// Hỗ trợ màn hình phóng to (125%...): phần lịch được vẽ tay bằng toạ độ thiết kế ở 96 DPI.
+	// Trong hàm vẽ: ScaleTransform(DpiF), kích thước khung dùng LW/LH (đổi về 96 DPI), font dùng PxFont
+	// (đơn vị pixel ở 96 DPI) để chữ chỉ được phóng một lần bởi ScaleTransform. Ở 100% DpiF = 1: như cũ.
+	private static float DpiF => global::Controls.Helpers.DpiHelper.Factor;
+
+	private static int LW(Control c) => (int)Math.Round(c.Width / DpiF);
+
+	private static int LH(Control c) => (int)Math.Round(c.Height / DpiF);
+
+	private static Font PxFont(string name, float sizeInPoints, FontStyle style = FontStyle.Regular)
+	{
+		return new Font(name, sizeInPoints * 96f / 72f, style, GraphicsUnit.Pixel);
+	}
+
 	private void LichVanNien_Load(object sender, EventArgs e)
 	{
 		dt = DateTime.Today;
@@ -473,64 +487,65 @@ public class GD_Tienich_LichVanNien : Form
 	private void pictureBox1_Paint(object sender, PaintEventArgs e)
 	{
 		e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-		e.Graphics.FillRectangle(new SolidBrush(Color.FromArgb(150, Color.White)), new Rectangle(0, 0, pictureBox1.Width, pictureBox1.Height));
-		e.Graphics.FillRectangle(new SolidBrush(Color.FromArgb(250, 247, 202)), new Rectangle(0, 356, pictureBox1.Width - 1, pictureBox1.Height - 356));
-		e.Graphics.DrawString(dt.Year.ToString(), new Font(Font.Name, 18f, FontStyle.Bold), new SolidBrush(Color.Brown), new PointF(((float)pictureBox1.Width - GetSizeOfText(e.Graphics, dt.Year.ToString(), new Font(Font.Name, 18f, FontStyle.Bold)).Width) / 2f, 20f));
-		e.Graphics.DrawRectangle(Pens.DarkGray, new Rectangle(0, 0, pictureBox1.Width - 1, pictureBox1.Height - 1));
-		e.Graphics.DrawString(thangNam, new Font(Font.Name, 14f, FontStyle.Bold), new SolidBrush(cthangNam), new PointF(((float)pictureBox1.Width - GetSizeOfText(e.Graphics, thangNam, new Font(Font.Name, 14f, FontStyle.Bold)).Width) / 2f, 50f));
-		e.Graphics.DrawString(ngay, new Font("Arial", 100f, FontStyle.Bold), new SolidBrush(cNgay), new PointF(((float)pictureBox1.Width - GetSizeOfText(e.Graphics, ngay, new Font("Arial", 100f)).Width) / 2f, 100f));
-		e.Graphics.DrawString(thu, new Font("Arial", 18f, FontStyle.Bold), new SolidBrush(cThu), new PointF(((float)pictureBox1.Width - GetSizeOfText(e.Graphics, thu, new Font("Arial", 18f, FontStyle.Bold)).Width) / 2f, 266f));
+		e.Graphics.ScaleTransform(DpiF, DpiF); // vẽ theo toạ độ thiết kế 96 DPI, phóng theo DPI màn hình
+		e.Graphics.FillRectangle(new SolidBrush(Color.FromArgb(150, Color.White)), new Rectangle(0, 0, LW(pictureBox1), LH(pictureBox1)));
+		e.Graphics.FillRectangle(new SolidBrush(Color.FromArgb(250, 247, 202)), new Rectangle(0, 356, LW(pictureBox1) - 1, LH(pictureBox1) - 356));
+		e.Graphics.DrawString(dt.Year.ToString(), PxFont(Font.Name, 18f, FontStyle.Bold), new SolidBrush(Color.Brown), new PointF(((float)LW(pictureBox1) - GetSizeOfText(e.Graphics, dt.Year.ToString(), PxFont(Font.Name, 18f, FontStyle.Bold)).Width) / 2f, 20f));
+		e.Graphics.DrawRectangle(Pens.DarkGray, new Rectangle(0, 0, LW(pictureBox1) - 1, LH(pictureBox1) - 1));
+		e.Graphics.DrawString(thangNam, PxFont(Font.Name, 14f, FontStyle.Bold), new SolidBrush(cthangNam), new PointF(((float)LW(pictureBox1) - GetSizeOfText(e.Graphics, thangNam, PxFont(Font.Name, 14f, FontStyle.Bold)).Width) / 2f, 50f));
+		e.Graphics.DrawString(ngay, PxFont("Arial", 100f, FontStyle.Bold), new SolidBrush(cNgay), new PointF(((float)LW(pictureBox1) - GetSizeOfText(e.Graphics, ngay, PxFont("Arial", 100f)).Width) / 2f, 100f));
+		e.Graphics.DrawString(thu, PxFont("Arial", 18f, FontStyle.Bold), new SolidBrush(cThu), new PointF(((float)LW(pictureBox1) - GetSizeOfText(e.Graphics, thu, PxFont("Arial", 18f, FontStyle.Bold)).Width) / 2f, 266f));
 		sukien = sukien.Trim();
 		if (sukien == "")
 		{
 			for (int i = 0; i <= danhngon.Count - 1; i++)
 			{
-				e.Graphics.DrawString(danhngon[i], new Font(Font.Name, 10f, FontStyle.Italic), new SolidBrush(Color.Blue), new PointF(((float)pictureBox1.Width - GetSizeOfText(e.Graphics, danhngon[i], new Font(Font.Name, 10f, FontStyle.Italic)).Width) / 2f, 316f + (float)i * GetSizeOfText(e.Graphics, danhngon[i], new Font(Font.Name, 10f, FontStyle.Italic)).Height));
+				e.Graphics.DrawString(danhngon[i], PxFont(Font.Name, 10f, FontStyle.Italic), new SolidBrush(Color.Blue), new PointF(((float)LW(pictureBox1) - GetSizeOfText(e.Graphics, danhngon[i], PxFont(Font.Name, 10f, FontStyle.Italic)).Width) / 2f, 316f + (float)i * GetSizeOfText(e.Graphics, danhngon[i], PxFont(Font.Name, 10f, FontStyle.Italic)).Height));
 			}
 		}
 		else
 		{
-			for (int j = 0; j <= WrapText(sukien, pictureBox1.Width - 56, new Font(Font.Name, 10f, FontStyle.Italic)).Count - 1; j++)
+			for (int j = 0; j <= WrapText(sukien, LW(pictureBox1) - 56, PxFont(Font.Name, 10f, FontStyle.Italic)).Count - 1; j++)
 			{
-				e.Graphics.DrawString(WrapText(sukien, pictureBox1.Width - 56, new Font(Font.Name, 10f, FontStyle.Italic))[j], new Font(Font.Name, 10f, FontStyle.Italic), new SolidBrush(Color.Blue), new PointF(((float)pictureBox1.Width - GetSizeOfText(e.Graphics, WrapText(sukien, pictureBox1.Width - 56, new Font(Font.Name, 10f, FontStyle.Italic))[j], new Font(Font.Name, 10f, FontStyle.Italic)).Width) / 2f, 316f + (float)j * GetSizeOfText(e.Graphics, WrapText(sukien, pictureBox1.Width - 56, new Font(Font.Name, 10f, FontStyle.Italic))[j], new Font(Font.Name, 10f, FontStyle.Italic)).Height));
+				e.Graphics.DrawString(WrapText(sukien, LW(pictureBox1) - 56, PxFont(Font.Name, 10f, FontStyle.Italic))[j], PxFont(Font.Name, 10f, FontStyle.Italic), new SolidBrush(Color.Blue), new PointF(((float)LW(pictureBox1) - GetSizeOfText(e.Graphics, WrapText(sukien, LW(pictureBox1) - 56, PxFont(Font.Name, 10f, FontStyle.Italic))[j], PxFont(Font.Name, 10f, FontStyle.Italic)).Width) / 2f, 316f + (float)j * GetSizeOfText(e.Graphics, WrapText(sukien, LW(pictureBox1) - 56, PxFont(Font.Name, 10f, FontStyle.Italic))[j], PxFont(Font.Name, 10f, FontStyle.Italic)).Height));
 			}
 		}
-		e.Graphics.DrawLine(Pens.DarkGray, new Point(0, 356), new Point(pictureBox1.Width, 356));
-		e.Graphics.DrawLine(Pens.DarkGray, new Point(140, 356), new Point(140, pictureBox1.Height));
-		e.Graphics.DrawLine(Pens.DarkGray, new Point(pictureBox1.Width - 140, 356), new Point(pictureBox1.Width - 140, pictureBox1.Height));
-		e.Graphics.DrawString(Solar2Lunar(dt.Day, dt.Month, dt.Year).ToString().Substring(0, 2), new Font("Arial", 40f, FontStyle.Bold), new SolidBrush(Color.Black), new PointF(((float)pictureBox1.Width - GetSizeOfText(e.Graphics, Solar2Lunar(dt.Day, dt.Month, dt.Year).ToString().Substring(0, 2), new Font("Arial", 40f, FontStyle.Bold)).Width) / 2f, 380f));
-		List<string> list = WrapText(GetThanginString(int.Parse(Solar2Lunar(dt.Day, dt.Month, dt.Year).ToString().Trim().Split('/')[1].Trim())), pictureBox1.Width - 300, new Font("Arial", 12f, FontStyle.Bold));
+		e.Graphics.DrawLine(Pens.DarkGray, new Point(0, 356), new Point(LW(pictureBox1), 356));
+		e.Graphics.DrawLine(Pens.DarkGray, new Point(140, 356), new Point(140, LH(pictureBox1)));
+		e.Graphics.DrawLine(Pens.DarkGray, new Point(LW(pictureBox1) - 140, 356), new Point(LW(pictureBox1) - 140, LH(pictureBox1)));
+		e.Graphics.DrawString(Solar2Lunar(dt.Day, dt.Month, dt.Year).ToString().Substring(0, 2), PxFont("Arial", 40f, FontStyle.Bold), new SolidBrush(Color.Black), new PointF(((float)LW(pictureBox1) - GetSizeOfText(e.Graphics, Solar2Lunar(dt.Day, dt.Month, dt.Year).ToString().Substring(0, 2), PxFont("Arial", 40f, FontStyle.Bold)).Width) / 2f, 380f));
+		List<string> list = WrapText(GetThanginString(int.Parse(Solar2Lunar(dt.Day, dt.Month, dt.Year).ToString().Trim().Split('/')[1].Trim())), LW(pictureBox1) - 300, PxFont("Arial", 12f, FontStyle.Bold));
 		for (int k = 0; k <= list.Count - 1; k++)
 		{
-			e.Graphics.DrawString(list[k], new Font("Arial", 12f, FontStyle.Bold), new SolidBrush(Color.Black), new PointF(140f + ((float)(pictureBox1.Width - 280) - GetSizeOfText(e.Graphics, list[k], new Font("Arial", 12f, FontStyle.Bold)).Width) / 2f, 440f + (float)k * GetSizeOfText(e.Graphics, list[k], new Font("Arial", 12f, FontStyle.Bold)).Height));
+			e.Graphics.DrawString(list[k], PxFont("Arial", 12f, FontStyle.Bold), new SolidBrush(Color.Black), new PointF(140f + ((float)(LW(pictureBox1) - 280) - GetSizeOfText(e.Graphics, list[k], PxFont("Arial", 12f, FontStyle.Bold)).Width) / 2f, 440f + (float)k * GetSizeOfText(e.Graphics, list[k], PxFont("Arial", 12f, FontStyle.Bold)).Height));
 		}
-		e.Graphics.DrawString(CanChiNam(dt.Year).ToUpper(), new Font("Arial", 16f, FontStyle.Bold), new SolidBrush(Color.Brown), new PointF(140f + ((float)(pictureBox1.Width - 280) - GetSizeOfText(e.Graphics, CanChiNam(dt.Year).ToUpper(), new Font("Arial", 16f, FontStyle.Bold)).Width) / 2f, 440f + GetSizeOfText(e.Graphics, CanChiNam(dt.Year).ToUpper(), new Font("Arial", 16f, FontStyle.Bold)).Height));
-		e.Graphics.DrawString("Tháng " + CanChiThang(int.Parse(Solar2Lunar(dt.Day, dt.Month, dt.Year).ToString().Substring(3, 2)), int.Parse(Solar2Lunar(dt.Day, dt.Month, dt.Year).ToString().Substring(6, 4))), new Font(Font.Name, 10f, FontStyle.Regular), new SolidBrush(Color.Black), new PointF(140f - GetSizeOfText(e.Graphics, "Tháng " + CanChiThang(int.Parse(Solar2Lunar(dt.Day, dt.Month, dt.Year).ToString().Substring(3, 2)), int.Parse(Solar2Lunar(dt.Day, dt.Month, dt.Year).ToString().Substring(6, 4))), new Font(Font.Name, 10f, FontStyle.Regular)).Width, 363f));
-		e.Graphics.DrawString("Ngày " + CanChiNgay(dt.Day, dt.Month, dt.Year), new Font(Font.Name, 10f, FontStyle.Regular), new SolidBrush(Color.Black), new PointF(140f - GetSizeOfText(e.Graphics, "Ngày " + CanChiNgay(dt.Day, dt.Month, dt.Year), new Font(Font.Name, 10f, FontStyle.Regular)).Width, 391f));
-		e.Graphics.DrawString(DateTime.Now.TimeOfDay.ToString().Split('.')[0].Trim(), new Font(Font.Name, 10f, FontStyle.Regular), new SolidBrush(Color.Black), new PointF(140f - GetSizeOfText(e.Graphics, DateTime.Now.TimeOfDay.ToString().Split('.')[0].Trim(), new Font(Font.Name, 10f, FontStyle.Regular)).Width, 419f));
+		e.Graphics.DrawString(CanChiNam(dt.Year).ToUpper(), PxFont("Arial", 16f, FontStyle.Bold), new SolidBrush(Color.Brown), new PointF(140f + ((float)(LW(pictureBox1) - 280) - GetSizeOfText(e.Graphics, CanChiNam(dt.Year).ToUpper(), PxFont("Arial", 16f, FontStyle.Bold)).Width) / 2f, 440f + GetSizeOfText(e.Graphics, CanChiNam(dt.Year).ToUpper(), PxFont("Arial", 16f, FontStyle.Bold)).Height));
+		e.Graphics.DrawString("Tháng " + CanChiThang(int.Parse(Solar2Lunar(dt.Day, dt.Month, dt.Year).ToString().Substring(3, 2)), int.Parse(Solar2Lunar(dt.Day, dt.Month, dt.Year).ToString().Substring(6, 4))), PxFont(Font.Name, 10f, FontStyle.Regular), new SolidBrush(Color.Black), new PointF(140f - GetSizeOfText(e.Graphics, "Tháng " + CanChiThang(int.Parse(Solar2Lunar(dt.Day, dt.Month, dt.Year).ToString().Substring(3, 2)), int.Parse(Solar2Lunar(dt.Day, dt.Month, dt.Year).ToString().Substring(6, 4))), PxFont(Font.Name, 10f, FontStyle.Regular)).Width, 363f));
+		e.Graphics.DrawString("Ngày " + CanChiNgay(dt.Day, dt.Month, dt.Year), PxFont(Font.Name, 10f, FontStyle.Regular), new SolidBrush(Color.Black), new PointF(140f - GetSizeOfText(e.Graphics, "Ngày " + CanChiNgay(dt.Day, dt.Month, dt.Year), PxFont(Font.Name, 10f, FontStyle.Regular)).Width, 391f));
+		e.Graphics.DrawString(DateTime.Now.TimeOfDay.ToString().Split('.')[0].Trim(), PxFont(Font.Name, 10f, FontStyle.Regular), new SolidBrush(Color.Black), new PointF(140f - GetSizeOfText(e.Graphics, DateTime.Now.TimeOfDay.ToString().Split('.')[0].Trim(), PxFont(Font.Name, 10f, FontStyle.Regular)).Width, 419f));
 		if (CheckDay(int.Parse(Solar2Lunar(dt.Day, dt.Month, dt.Year).ToString().Substring(3, 2)), CanChiNgay(dt.Day, dt.Month, dt.Year).Split(' ')[1].Trim()) == "Hoàng Đạo")
 		{
-			e.Graphics.DrawString("Ngày Hoàng Đạo", new Font(Font.Name, 10f, FontStyle.Regular), new SolidBrush(Color.Black), new PointF(pictureBox1.Width - 140 + 3, 363f));
-			e.Graphics.DrawImage(Icons.star_16, new Point(pictureBox1.Width - 140 + Convert.ToInt32(GetSizeOfText(e.Graphics, "Ngày Hoàng Đạo", new Font(Font.Name, 10f, FontStyle.Regular)).Width), 360));
-			for (int l = 0; l <= WrapText("Giờ Hoàng Đạo: " + GetGioHD(dt), 120, new Font(Font.Name, 10f, FontStyle.Regular)).Count - 1; l++)
+			e.Graphics.DrawString("Ngày Hoàng Đạo", PxFont(Font.Name, 10f, FontStyle.Regular), new SolidBrush(Color.Black), new PointF(LW(pictureBox1) - 140 + 3, 363f));
+			e.Graphics.DrawImage(Icons.star_16, new Point(LW(pictureBox1) - 140 + Convert.ToInt32(GetSizeOfText(e.Graphics, "Ngày Hoàng Đạo", PxFont(Font.Name, 10f, FontStyle.Regular)).Width), 360));
+			for (int l = 0; l <= WrapText("Giờ Hoàng Đạo: " + GetGioHD(dt), 120, PxFont(Font.Name, 10f, FontStyle.Regular)).Count - 1; l++)
 			{
-				e.Graphics.DrawString(WrapText("Giờ Hoàng Đạo: " + GetGioHD(dt), 120, new Font(Font.Name, 10f, FontStyle.Regular))[l], new Font(Font.Name, 10f, FontStyle.Regular), new SolidBrush(Color.Black), new PointF(pictureBox1.Width - 140 + 3, 419f + (float)l * (5f + GetSizeOfText(e.Graphics, WrapText("Giờ Hoàng Đạo: " + GetGioHD(dt), 120, new Font(Font.Name, 10f, FontStyle.Regular))[l], new Font(Font.Name, 10f, FontStyle.Regular)).Height)));
+				e.Graphics.DrawString(WrapText("Giờ Hoàng Đạo: " + GetGioHD(dt), 120, PxFont(Font.Name, 10f, FontStyle.Regular))[l], PxFont(Font.Name, 10f, FontStyle.Regular), new SolidBrush(Color.Black), new PointF(LW(pictureBox1) - 140 + 3, 419f + (float)l * (5f + GetSizeOfText(e.Graphics, WrapText("Giờ Hoàng Đạo: " + GetGioHD(dt), 120, PxFont(Font.Name, 10f, FontStyle.Regular))[l], PxFont(Font.Name, 10f, FontStyle.Regular)).Height)));
 			}
 		}
 		else if (CheckDay(int.Parse(Solar2Lunar(dt.Day, dt.Month, dt.Year).ToString().Substring(3, 2)), CanChiNgay(dt.Day, dt.Month, dt.Year).Split(' ')[1].Trim()) == "Hắc Đạo")
 		{
-			e.Graphics.DrawString("Ngày Hắc Đạo", new Font(Font.Name, 10f, FontStyle.Regular), new SolidBrush(Color.Black), new PointF(pictureBox1.Width - 140 + 3, 363f));
-			e.Graphics.DrawImage(Icons.star_16_black, new Point(pictureBox1.Width - 140 + Convert.ToInt32(GetSizeOfText(e.Graphics, "Ngày Hoàng Đạo", new Font(Font.Name, 10f, FontStyle.Regular)).Width), 360));
-			for (int m = 0; m <= WrapText("Giờ Hoàng Đạo: " + GetGioHD(dt), 120, new Font(Font.Name, 10f, FontStyle.Regular)).Count - 1; m++)
+			e.Graphics.DrawString("Ngày Hắc Đạo", PxFont(Font.Name, 10f, FontStyle.Regular), new SolidBrush(Color.Black), new PointF(LW(pictureBox1) - 140 + 3, 363f));
+			e.Graphics.DrawImage(Icons.star_16_black, new Point(LW(pictureBox1) - 140 + Convert.ToInt32(GetSizeOfText(e.Graphics, "Ngày Hoàng Đạo", PxFont(Font.Name, 10f, FontStyle.Regular)).Width), 360));
+			for (int m = 0; m <= WrapText("Giờ Hoàng Đạo: " + GetGioHD(dt), 120, PxFont(Font.Name, 10f, FontStyle.Regular)).Count - 1; m++)
 			{
-				e.Graphics.DrawString(WrapText("Giờ Hoàng Đạo: " + GetGioHD(dt), 120, new Font(Font.Name, 10f, FontStyle.Regular))[m], new Font(Font.Name, 10f, FontStyle.Regular), new SolidBrush(Color.Black), new PointF(pictureBox1.Width - 140 + 3, 391f + (float)m * (5f + GetSizeOfText(e.Graphics, WrapText("Giờ Hoàng Đạo: " + GetGioHD(dt), 120, new Font(Font.Name, 10f, FontStyle.Regular))[m], new Font(Font.Name, 10f, FontStyle.Regular)).Height)));
+				e.Graphics.DrawString(WrapText("Giờ Hoàng Đạo: " + GetGioHD(dt), 120, PxFont(Font.Name, 10f, FontStyle.Regular))[m], PxFont(Font.Name, 10f, FontStyle.Regular), new SolidBrush(Color.Black), new PointF(LW(pictureBox1) - 140 + 3, 391f + (float)m * (5f + GetSizeOfText(e.Graphics, WrapText("Giờ Hoàng Đạo: " + GetGioHD(dt), 120, PxFont(Font.Name, 10f, FontStyle.Regular))[m], PxFont(Font.Name, 10f, FontStyle.Regular)).Height)));
 			}
 		}
 		else
 		{
-			for (int n = 0; n <= WrapText("Giờ Hoàng Đạo: " + GetGioHD(dt), 120, new Font(Font.Name, 10f, FontStyle.Regular)).Count - 1; n++)
+			for (int n = 0; n <= WrapText("Giờ Hoàng Đạo: " + GetGioHD(dt), 120, PxFont(Font.Name, 10f, FontStyle.Regular)).Count - 1; n++)
 			{
-				e.Graphics.DrawString(WrapText("Giờ Hoàng Đạo: " + GetGioHD(dt), 120, new Font(Font.Name, 10f, FontStyle.Regular))[n], new Font(Font.Name, 10f, FontStyle.Regular), new SolidBrush(Color.Black), new PointF(pictureBox1.Width - 140 + 3, 391f + (float)n * (5f + GetSizeOfText(e.Graphics, WrapText("Giờ Hoàng Đạo: " + GetGioHD(dt), 120, new Font(Font.Name, 10f, FontStyle.Regular))[n], new Font(Font.Name, 10f, FontStyle.Regular)).Height)));
+				e.Graphics.DrawString(WrapText("Giờ Hoàng Đạo: " + GetGioHD(dt), 120, PxFont(Font.Name, 10f, FontStyle.Regular))[n], PxFont(Font.Name, 10f, FontStyle.Regular), new SolidBrush(Color.Black), new PointF(LW(pictureBox1) - 140 + 3, 391f + (float)n * (5f + GetSizeOfText(e.Graphics, WrapText("Giờ Hoàng Đạo: " + GetGioHD(dt), 120, PxFont(Font.Name, 10f, FontStyle.Regular))[n], PxFont(Font.Name, 10f, FontStyle.Regular)).Height)));
 			}
 		}
 	}
@@ -785,11 +800,12 @@ public class GD_Tienich_LichVanNien : Form
 		{
 			FillData();
 			e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-			e.Graphics.FillRectangle(new SolidBrush(Color.FromArgb(150, Color.White)), pictureBox2.ClientRectangle);
-			e.Graphics.DrawRectangle(Pens.DarkGray, new Rectangle(0, 0, pictureBox2.Width - 1, pictureBox2.Height - 1));
-			e.Graphics.DrawString("LỊCH THÁNG " + dt.Month + "/" + dt.Year, new Font("Arial", 18f, FontStyle.Bold), Brushes.Black, new PointF(((float)pictureBox2.Width - GetSizeOfText(e.Graphics, "LỊCH THÁNG " + dt.Month + "/" + dt.Year, new Font("Arial", 18f, FontStyle.Bold)).Width) / 2f, 30f));
-			int num = (pictureBox2.Width - 10) / 7;
-			int num2 = (pictureBox2.Width - 7 * num) / 2;
+			e.Graphics.ScaleTransform(DpiF, DpiF); // vẽ theo toạ độ thiết kế 96 DPI, phóng theo DPI màn hình
+			e.Graphics.FillRectangle(new SolidBrush(Color.FromArgb(150, Color.White)), new Rectangle(0, 0, LW(pictureBox2), LH(pictureBox2)));
+			e.Graphics.DrawRectangle(Pens.DarkGray, new Rectangle(0, 0, LW(pictureBox2) - 1, LH(pictureBox2) - 1));
+			e.Graphics.DrawString("LỊCH THÁNG " + dt.Month + "/" + dt.Year, PxFont("Arial", 18f, FontStyle.Bold), Brushes.Black, new PointF(((float)LW(pictureBox2) - GetSizeOfText(e.Graphics, "LỊCH THÁNG " + dt.Month + "/" + dt.Year, PxFont("Arial", 18f, FontStyle.Bold)).Width) / 2f, 30f));
+			int num = (LW(pictureBox2) - 10) / 7;
+			int num2 = (LW(pictureBox2) - 7 * num) / 2;
 			for (int i = 0; i <= 7; i++)
 			{
 				e.Graphics.DrawLine(Pens.Black, new Point(num2 + i * num, 70), new Point(num2 + i * num, 100 + num * 6));
@@ -803,7 +819,7 @@ public class GD_Tienich_LichVanNien : Form
 			{
 				string text = "";
 				text = ((k < 0 || k > 5) ? "CN" : ("T" + (k + 2)));
-				e.Graphics.DrawString(text, new Font("Arial", 12f, FontStyle.Bold), Brushes.Black, new PointF((float)(num2 + k * num) + ((float)num - GetSizeOfText(e.Graphics, text, new Font("Arial", 12f, FontStyle.Bold)).Width) / 2f, 70f + (30f - GetSizeOfText(e.Graphics, text, new Font("Arial", 12f, FontStyle.Bold)).Height) / 2f));
+				e.Graphics.DrawString(text, PxFont("Arial", 12f, FontStyle.Bold), Brushes.Black, new PointF((float)(num2 + k * num) + ((float)num - GetSizeOfText(e.Graphics, text, PxFont("Arial", 12f, FontStyle.Bold)).Width) / 2f, 70f + (30f - GetSizeOfText(e.Graphics, text, PxFont("Arial", 12f, FontStyle.Bold)).Height) / 2f));
 			}
 			for (int l = 0; l <= 6; l++)
 			{
@@ -815,48 +831,48 @@ public class GD_Tienich_LichVanNien : Form
 					}
 					if (m == 0 && l < stday.Y)
 					{
-						e.Graphics.DrawString(arr[m, l].ToString(), new Font("Arial", 16f, FontStyle.Bold), new SolidBrush(Color.FromArgb(127, Color.Black)), new PointF(num2 + num * l, 100 + num * m));
+						e.Graphics.DrawString(arr[m, l].ToString(), PxFont("Arial", 16f, FontStyle.Bold), new SolidBrush(Color.FromArgb(127, Color.Black)), new PointF(num2 + num * l, 100 + num * m));
 						if (dt.Month > 1)
 						{
-							e.Graphics.DrawString(Solar2Lunar(arr[m, l], dt.Month - 1, dt.Year).ToString().Trim().Substring(0, 2), new Font("Arial", 10f, FontStyle.Regular), new SolidBrush(Color.FromArgb(150, Color.Blue)), new PointF((float)(num2 + num * l + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], dt.Month - 1, dt.Year).ToString().Trim().Substring(0, 2), new Font("Arial", 10f, FontStyle.Regular)).Width, (float)(100 + num * m + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], dt.Month - 1, dt.Year).ToString().Trim().Substring(0, 2), new Font("Arial", 10f, FontStyle.Regular)).Height));
+							e.Graphics.DrawString(Solar2Lunar(arr[m, l], dt.Month - 1, dt.Year).ToString().Trim().Substring(0, 2), PxFont("Arial", 10f, FontStyle.Regular), new SolidBrush(Color.FromArgb(150, Color.Blue)), new PointF((float)(num2 + num * l + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], dt.Month - 1, dt.Year).ToString().Trim().Substring(0, 2), PxFont("Arial", 10f, FontStyle.Regular)).Width, (float)(100 + num * m + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], dt.Month - 1, dt.Year).ToString().Trim().Substring(0, 2), PxFont("Arial", 10f, FontStyle.Regular)).Height));
 						}
 						else
 						{
-							e.Graphics.DrawString(Solar2Lunar(arr[m, l], 12, dt.Year - 1).ToString().Trim().Substring(0, 2), new Font("Arial", 10f, FontStyle.Regular), new SolidBrush(Color.FromArgb(150, Color.Blue)), new PointF((float)(num2 + num * l + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], 12, dt.Year - 1).ToString().Trim().Substring(0, 2), new Font("Arial", 10f, FontStyle.Regular)).Width, (float)(100 + num * m + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], 12, dt.Year - 1).ToString().Trim().Substring(0, 2), new Font("Arial", 10f, FontStyle.Regular)).Height));
+							e.Graphics.DrawString(Solar2Lunar(arr[m, l], 12, dt.Year - 1).ToString().Trim().Substring(0, 2), PxFont("Arial", 10f, FontStyle.Regular), new SolidBrush(Color.FromArgb(150, Color.Blue)), new PointF((float)(num2 + num * l + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], 12, dt.Year - 1).ToString().Trim().Substring(0, 2), PxFont("Arial", 10f, FontStyle.Regular)).Width, (float)(100 + num * m + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], 12, dt.Year - 1).ToString().Trim().Substring(0, 2), PxFont("Arial", 10f, FontStyle.Regular)).Height));
 						}
 						continue;
 					}
 					if (m == enday.X && l > enday.Y)
 					{
-						e.Graphics.DrawString(arr[m, l].ToString(), new Font("Arial", 16f, FontStyle.Bold), new SolidBrush(Color.FromArgb(127, Color.Black)), new PointF(num2 + num * l, 100 + num * m));
+						e.Graphics.DrawString(arr[m, l].ToString(), PxFont("Arial", 16f, FontStyle.Bold), new SolidBrush(Color.FromArgb(127, Color.Black)), new PointF(num2 + num * l, 100 + num * m));
 						if (dt.Month < 12)
 						{
-							e.Graphics.DrawString(Solar2Lunar(arr[m, l], dt.Month + 1, dt.Year).ToString().Trim().Substring(0, 2), new Font("Arial", 10f, FontStyle.Regular), new SolidBrush(Color.FromArgb(150, Color.Blue)), new PointF((float)(num2 + num * l + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], dt.Month + 1, dt.Year).ToString().Trim().Substring(0, 2), new Font("Arial", 10f, FontStyle.Regular)).Width, (float)(100 + num * m + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], dt.Month + 1, dt.Year).ToString().Trim().Substring(0, 2), new Font("Arial", 10f, FontStyle.Regular)).Height));
+							e.Graphics.DrawString(Solar2Lunar(arr[m, l], dt.Month + 1, dt.Year).ToString().Trim().Substring(0, 2), PxFont("Arial", 10f, FontStyle.Regular), new SolidBrush(Color.FromArgb(150, Color.Blue)), new PointF((float)(num2 + num * l + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], dt.Month + 1, dt.Year).ToString().Trim().Substring(0, 2), PxFont("Arial", 10f, FontStyle.Regular)).Width, (float)(100 + num * m + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], dt.Month + 1, dt.Year).ToString().Trim().Substring(0, 2), PxFont("Arial", 10f, FontStyle.Regular)).Height));
 						}
 						else
 						{
-							e.Graphics.DrawString(Solar2Lunar(arr[m, l], 1, dt.Year + 1).ToString().Trim().Substring(0, 2), new Font("Arial", 10f, FontStyle.Regular), new SolidBrush(Color.FromArgb(150, Color.Blue)), new PointF((float)(num2 + num * l + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], 1, dt.Year + 1).ToString().Trim().Substring(0, 2), new Font("Arial", 10f, FontStyle.Regular)).Width, (float)(100 + num * m + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], 1, dt.Year + 1).ToString().Trim().Substring(0, 2), new Font("Arial", 10f, FontStyle.Regular)).Height));
+							e.Graphics.DrawString(Solar2Lunar(arr[m, l], 1, dt.Year + 1).ToString().Trim().Substring(0, 2), PxFont("Arial", 10f, FontStyle.Regular), new SolidBrush(Color.FromArgb(150, Color.Blue)), new PointF((float)(num2 + num * l + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], 1, dt.Year + 1).ToString().Trim().Substring(0, 2), PxFont("Arial", 10f, FontStyle.Regular)).Width, (float)(100 + num * m + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], 1, dt.Year + 1).ToString().Trim().Substring(0, 2), PxFont("Arial", 10f, FontStyle.Regular)).Height));
 						}
 						continue;
 					}
-					e.Graphics.DrawString(arr[m, l].ToString(), new Font("Arial", 16f, FontStyle.Bold), Brushes.Black, new PointF(num2 + num * l, 100 + num * m));
+					e.Graphics.DrawString(arr[m, l].ToString(), PxFont("Arial", 16f, FontStyle.Bold), Brushes.Black, new PointF(num2 + num * l, 100 + num * m));
 					if (l == stday.Y && m == 0)
 					{
-						e.Graphics.DrawString(Solar2Lunar(arr[m, l], dt.Month, dt.Year).ToString().Trim().Substring(0, 2), new Font("Arial", 10f, FontStyle.Regular), Brushes.Blue, new PointF((float)(num2 + num * l + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], dt.Month, dt.Year).ToString().Trim().Substring(0, 2), new Font("Arial", 10f, FontStyle.Regular)).Width, (float)(100 + num * m + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], dt.Month, dt.Year).ToString().Trim().Substring(0, 2), new Font("Arial", 10f, FontStyle.Regular)).Height));
+						e.Graphics.DrawString(Solar2Lunar(arr[m, l], dt.Month, dt.Year).ToString().Trim().Substring(0, 2), PxFont("Arial", 10f, FontStyle.Regular), Brushes.Blue, new PointF((float)(num2 + num * l + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], dt.Month, dt.Year).ToString().Trim().Substring(0, 2), PxFont("Arial", 10f, FontStyle.Regular)).Width, (float)(100 + num * m + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], dt.Month, dt.Year).ToString().Trim().Substring(0, 2), PxFont("Arial", 10f, FontStyle.Regular)).Height));
 					}
 					else if (Solar2Lunar(arr[m, l], dt.Month, dt.Year).ToString().Trim().Substring(0, 2) == "01")
 					{
 						string text2 = Solar2Lunar(arr[m, l], dt.Month, dt.Year).ToString().Trim().Substring(0, 2);
 						text2 = text2 + "/" + Solar2Lunar(arr[m, l], dt.Month, dt.Year).ToString().Trim().Substring(3, 2);
-						e.Graphics.DrawString(text2, new Font("Arial", 10f, FontStyle.Regular), Brushes.Blue, new PointF((float)(num2 - 15 + num * l + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], dt.Month, dt.Year).ToString().Trim().Substring(0, 2), new Font("Arial", 10f, FontStyle.Regular)).Width, (float)(100 + num * m + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], dt.Month, dt.Year).ToString().Trim().Substring(0, 2), new Font("Arial", 10f, FontStyle.Regular)).Height));
+						e.Graphics.DrawString(text2, PxFont("Arial", 10f, FontStyle.Regular), Brushes.Blue, new PointF((float)(num2 - 15 + num * l + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], dt.Month, dt.Year).ToString().Trim().Substring(0, 2), PxFont("Arial", 10f, FontStyle.Regular)).Width, (float)(100 + num * m + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], dt.Month, dt.Year).ToString().Trim().Substring(0, 2), PxFont("Arial", 10f, FontStyle.Regular)).Height));
 					}
 					else
 					{
-						e.Graphics.DrawString(Solar2Lunar(arr[m, l], dt.Month, dt.Year).ToString().Trim().Substring(0, 2), new Font("Arial", 10f, FontStyle.Regular), Brushes.Blue, new PointF((float)(num2 + num * l + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], dt.Month, dt.Year).ToString().Trim().Substring(0, 2), new Font("Arial", 10f, FontStyle.Regular)).Width, (float)(100 + num * m + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], dt.Month, dt.Year).ToString().Trim().Substring(0, 2), new Font("Arial", 10f, FontStyle.Regular)).Height));
+						e.Graphics.DrawString(Solar2Lunar(arr[m, l], dt.Month, dt.Year).ToString().Trim().Substring(0, 2), PxFont("Arial", 10f, FontStyle.Regular), Brushes.Blue, new PointF((float)(num2 + num * l + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], dt.Month, dt.Year).ToString().Trim().Substring(0, 2), PxFont("Arial", 10f, FontStyle.Regular)).Width, (float)(100 + num * m + num) - GetSizeOfText(e.Graphics, Solar2Lunar(arr[m, l], dt.Month, dt.Year).ToString().Trim().Substring(0, 2), PxFont("Arial", 10f, FontStyle.Regular)).Height));
 					}
 					if (arr[m, l].ToString("00") + "/" + dt.Month.ToString("00") + "/" + dt.Year == DateTime.Today.ToString("dd/MM/yyyy"))
 					{
-						e.Graphics.DrawString(arr[m, l].ToString(), new Font("Arial", 16f, FontStyle.Bold), Brushes.Red, new PointF(num2 + num * l, 100 + num * m));
+						e.Graphics.DrawString(arr[m, l].ToString(), PxFont("Arial", 16f, FontStyle.Bold), Brushes.Red, new PointF(num2 + num * l, 100 + num * m));
 					}
 				}
 			}
@@ -1132,8 +1148,8 @@ public class GD_Tienich_LichVanNien : Form
 		this.pictureBox2.TabStop = false;
 		this.pictureBox2.Visible = false;
 		this.pictureBox2.Paint += new System.Windows.Forms.PaintEventHandler(LichBan_Paint);
-		base.AutoScaleDimensions = new System.Drawing.SizeF(9f, 19f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(384, 542);
 		base.Controls.Add(this.pic_CLose);
 		base.Controls.Add(this.panel1);

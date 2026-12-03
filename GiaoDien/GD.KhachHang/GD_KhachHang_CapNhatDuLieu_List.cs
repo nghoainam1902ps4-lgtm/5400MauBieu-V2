@@ -277,7 +277,9 @@ public class GD_KhachHang_CapNhatDuLieu_List : BaseForm
             // 
             // F_Client_Client_Attribute_List
             // 
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            // Scale theo DPI màn hình (trước đây None: không scale). Ở 100% hệ số = 1, không đổi gì.
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.CancelButton = this._btClose;
             this.ClientSize = new System.Drawing.Size(854, 537);
             this.Controls.Add(this._btShow);

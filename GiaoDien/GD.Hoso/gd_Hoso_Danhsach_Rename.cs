@@ -13,7 +13,7 @@ public class gd_Hoso_Danhsach_Rename : BaseForm
 {
 	private IContainer components;
 
-	private Text5491Old txtName;
+	private TextBox_5491 txtName;
 
 	private Button_5491 btnOK;
 
@@ -57,7 +57,7 @@ public class gd_Hoso_Danhsach_Rename : BaseForm
 	private void InitializeComponent()
 	{
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GD.Hoso.gd_Hoso_Danhsach_Rename));
-		this.txtName = new Controls.Controls.Text5491Old();
+		this.txtName = new Controls.Controls.TextBox_5491();
 		this.btnOK = new Controls.Controls.Button_5491();
 		this.btnCancel = new Controls.Controls.Button_5491();
 		base.SuspendLayout();
@@ -93,8 +93,8 @@ public class gd_Hoso_Danhsach_Rename : BaseForm
 		this.btnCancel.TabIndex = 2;
 		this.btnCancel.Click += new System.EventHandler(btnCancel_Click);
 		base.AcceptButton = this.btnOK;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(8f, 16f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this.btnCancel;
 		base.ClientSize = new System.Drawing.Size(372, 150);
 		base.ControlBox = false;

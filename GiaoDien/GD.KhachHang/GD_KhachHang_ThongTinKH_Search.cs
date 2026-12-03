@@ -288,8 +288,8 @@ public class GD_KhachHang_ThongTinKH_Search : BaseForm1
         // 
         // F_Client_Client_Search
         // 
-        this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
-        this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+        this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+        this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
         this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(249)))), ((int)(((byte)(255)))));
         this.CancelButton = this._btClose;
         this.ClientSize = new System.Drawing.Size(954, 557);

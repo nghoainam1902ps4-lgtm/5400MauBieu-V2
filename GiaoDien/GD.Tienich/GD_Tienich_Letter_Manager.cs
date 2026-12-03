@@ -273,8 +273,8 @@ public class GD_Tienich_Letter_Manager : BaseForm
 		this._col_Position.Name = "_col_Position";
 		this._col_Position.ReadOnly = true;
 		this._col_Position.Width = 88;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(954, 520);
 		base.Controls.Add(this._grid);
 		base.Controls.Add(this._btClose);

@@ -5,6 +5,7 @@ using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using Models.Helpers;
+using Sunny.UI;
 
 namespace Controls.Controls;
 
@@ -22,7 +23,7 @@ public class DropDownList_5491 : UserControl
 
     private ComboBox_5491 _cbBox;
 
-    private Label _lbTitle;
+    private UILabel _lbTitle;
 
     public bool IsTrigger { get; set; }
 
@@ -181,7 +182,7 @@ public class DropDownList_5491 : UserControl
 
     private void InitializeComponent()
     {
-        this._lbTitle = new System.Windows.Forms.Label();
+        this._lbTitle = new Sunny.UI.UILabel();
         this._cbBox = new global::Controls.Controls.ComboBox_5491();
         base.SuspendLayout();
         this._lbTitle.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -207,7 +208,7 @@ public class DropDownList_5491 : UserControl
         base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
         base.Controls.Add(this._lbTitle);
         base.Controls.Add(this._cbBox);
-        base.Name = "DropDownList_Old";
+        base.Name = "DropDownList_5491";
         base.Size = new System.Drawing.Size(276, 53);
         base.ResumeLayout(false);
     }

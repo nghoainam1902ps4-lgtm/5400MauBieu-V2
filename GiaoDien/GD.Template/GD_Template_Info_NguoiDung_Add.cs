@@ -30,13 +30,13 @@ public class GD_Template_Info_NguoiDung_Add : BaseForm, IFormOwner
 
 	private Button_5491 _btClose;
 
-	private Text5491Old _txtTitle;
+	private TextBox_5491 _txtTitle;
 
-	private Text5491Old _txtPosition;
+	private TextBox_5491 _txtPosition;
 
 	private RichText_MB _txtDefault;
 
-	private DropDownList_Old _txtReference;
+	private DropDownList_5491 _txtReference;
 
 	private Label btnFormulaHelp;
 
@@ -125,10 +125,10 @@ public class GD_Template_Info_NguoiDung_Add : BaseForm, IFormOwner
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GD.Template.GD_Template_Info_NguoiDung_Add));
 		this._btSave = new Controls.Controls.Button_5491();
 		this._btClose = new Controls.Controls.Button_5491();
-		this._txtTitle = new Controls.Controls.Text5491Old();
-		this._txtPosition = new Controls.Controls.Text5491Old();
+		this._txtTitle = new Controls.Controls.TextBox_5491();
+		this._txtPosition = new Controls.Controls.TextBox_5491();
 		this._txtDefault = new Controls.Controls.RichText_MB();
-		this._txtReference = new Controls.Controls.DropDownList_Old();
+		this._txtReference = new Controls.Controls.DropDownList_5491();
 		this.btnFormulaHelp = new System.Windows.Forms.Label();
 		this.cbAcceptEdit = new Controls.Controls.Btn_Switch();
 		base.SuspendLayout();
@@ -218,8 +218,8 @@ public class GD_Template_Info_NguoiDung_Add : BaseForm, IFormOwner
 		this.cbAcceptEdit.Size = new System.Drawing.Size(437, 28);
 		this.cbAcceptEdit.TabIndex = 31;
 		base.AcceptButton = this._btSave;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this._btClose;
 		base.ClientSize = new System.Drawing.Size(664, 481);
 		base.Controls.Add(this.cbAcceptEdit);

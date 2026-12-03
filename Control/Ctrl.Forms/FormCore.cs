@@ -90,6 +90,28 @@ public class FormCore : UIForm2, IForm, IFormOwner
 		base.StartPosition = FormStartPosition.CenterScreen;
 	}
 
+	/// <summary>
+	/// Chạy hàm trên UI thread. Dialog SunnyUI là Form nên không được tạo từ thread nền
+	/// (MessageBox.Show cũ thì chịu được), vì vậy các helper hộp thoại đều đi qua đây.
+	/// </summary>
+	protected T InvokeOnUi<T>(Func<T> func)
+	{
+		if (InvokeRequired)
+		{
+			return (T)Invoke(func);
+		}
+		return func();
+	}
+
+	protected void InvokeOnUi(Action action)
+	{
+		InvokeOnUi(() =>
+		{
+			action();
+			return true;
+		});
+	}
+
 	protected static UserClientModel GetUserInfo()
 	{
 		return null;
@@ -106,12 +128,27 @@ public class FormCore : UIForm2, IForm, IFormOwner
 
 	public void ShowError(string mess, string title = "")
 	{
-		MessageBox.Show(mess, (title == "") ? Res_Warning.ErrorTitle : title, MessageBoxButtons.OK, MessageBoxIcon.Hand);
+		InvokeOnUi(() => this.ShowErrorDialog(string.IsNullOrEmpty(title) ? Res_Warning.ErrorTitle : title, mess, UIStyle.Red));
 	}
 
 	public void ShowMessage(string message)
 	{
-		MessageBox.Show(message, Text, MessageBoxButtons.OK);
+		InvokeOnUi(() => this.ShowInfoDialog(Text, message, UIStyle.Blue));
+	}
+
+	// Khi form tự scale theo DPI (125%...): scale bổ sung control nằm trong UIPanel/UIGroupBox
+	// (WinForms bỏ qua vì SunnyUI đặt AutoScaleMode = None cho các container này). Ở 100% không chạy.
+	// Bỏ qua lần scale lúc form còn trống (UIBaseForm tự scale theo font trong InitializeComponent của nó).
+	private bool _sunnyContainersScaled;
+
+	protected override void ScaleControl(SizeF factor, BoundsSpecified specified)
+	{
+		base.ScaleControl(factor, specified);
+		if (!_sunnyContainersScaled && Controls.Count > 0 && (factor.Width != 1f || factor.Height != 1f) && !global::Controls.Helpers.DpiHelper.IsManualScaling)
+		{
+			_sunnyContainersScaled = true;
+			global::Controls.Helpers.DpiHelper.ScaleInsideSunnyContainers(this, factor);
+		}
 	}
 
 	protected override void Dispose(bool disposing)
@@ -126,19 +163,27 @@ public class FormCore : UIForm2, IForm, IFormOwner
 	private void InitializeComponent()
 	{
 		base.SuspendLayout();
+		// LƯU Ý cho form con: vì ở đây là None, form con PHẢI đặt AutoScaleMode = Dpi TRƯỚC rồi mới đặt
+		// AutoScaleDimensions = new SizeF(96F, 96F). Đặt ngược thứ tự (kiểu designer sinh ra) thì
+		// WinForms bỏ qua AutoScaleDimensions => form không scale theo DPI (ở 125% bị title bar che).
 		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
 		base.ClientSize = new System.Drawing.Size(284, 261);
 		base.Name = "FormCore";
 		this.Text = "FormCore";
 		base.Font = new System.Drawing.Font("Microsoft Sans Serif", 9f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
 		base.Resizable = true;
-		UIStyles.GlobalFont	 = true;
+		// PHẢI đặt lại font toàn cục mỗi lần tạo form (không chuyển sang static/chạy một lần):
+		// form chính GD_Homes_Main cũng đặt GlobalFontName qua UIStyleManager (hiện cũng là
+		// "Microsoft Sans Serif"); dòng dưới đảm bảo mọi form con luôn dùng font chung này.
+		UIStyles.GlobalFont = true;
 		UIStyles.GlobalFontName = "Microsoft Sans Serif";
-        base.ResumeLayout(false);
+		base.ResumeLayout(false);
 		UIStyles.CultureInfo = CultureInfos.en_US;
-		
-
-    }
+		// SunnyUI không có sẵn tiếng Việt: ghi đè chữ trên nút của các hộp thoại (OK/Cancel).
+		// Bộ chuỗi en_US là một instance dùng chung nên gán ở đây áp dụng cho mọi dialog SunnyUI.
+		UIStyles.CurrentResources.OK = "Đồng ý";
+		UIStyles.CurrentResources.Cancel = "Hủy";
+	}
 
 	void IForm.Show()
 	{

@@ -13,6 +13,7 @@ using Models.Models.Core;
 using Models.Models.Update;
 using Models.ResourceFiles.Messages;
 using Sunny.UI;
+using Dpi = Controls.Helpers.DpiHelper;
 
 namespace GD.CapNhat;
 
@@ -155,17 +156,17 @@ public class GD_CapNhat_Checking : BaseForm
 	{
 		if (info != null && info.HasUpdate)
 		{
-			_panel.Height = 348;
+			_panel.Height = Dpi.Scale(348);
 			_link.Tag = info.Link;
-			_txtUpdateContent.Height = 284;
-			_panel.Location = new Point(2, 35);
+			_txtUpdateContent.Height = Dpi.Scale(284);
+			_panel.Location = new Point(Dpi.Scale(2), Dpi.Scale(35));
 			_link.Text = "Update " + info.Version + " (" + info.Link + ")";
 		}
 		else
 		{
-			_panel.Height = 371;
-			_txtUpdateContent.Height = 307;
-			_panel.Location = new Point(2, 35);
+			_panel.Height = Dpi.Scale(371);
+			_txtUpdateContent.Height = Dpi.Scale(307);
+			_panel.Location = new Point(Dpi.Scale(2), Dpi.Scale(35));
 		}
 	}
 
@@ -285,8 +286,8 @@ public class GD_CapNhat_Checking : BaseForm
 		this.label1.TabIndex = 11;
 		this.label1.Text = resources.GetString("label1.Text");
 		base.AcceptButton = this._bt_Update;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this._btClose;
 		base.ClientSize = new System.Drawing.Size(711, 511);
 		base.Controls.Add(this.label1);

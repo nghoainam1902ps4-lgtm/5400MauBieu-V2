@@ -360,8 +360,8 @@ public class gd_Template_FileMauBieu_check_invalid : BaseForm
 		this.colFormProp.Name = "colFormProp";
 		this.colFormProp.ReadOnly = true;
 		this.colFormProp.Width = 169;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(909, 521);
 		base.Controls.Add(this.btnCheck);
 		base.Controls.Add(this.btnClose);

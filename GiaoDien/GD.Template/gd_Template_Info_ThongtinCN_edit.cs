@@ -19,9 +19,9 @@ public class gd_Template_Info_ThongtinCN_edit : BaseForm
 
 	private IContainer components;
 
-	private Text5491Old txtName;
+	private TextBox_5491 txtName;
 
-	private Text5491Old txtIDX;
+	private TextBox_5491 txtIDX;
 
 	private Button_5491 btnClose;
 
@@ -78,8 +78,8 @@ public class gd_Template_Info_ThongtinCN_edit : BaseForm
 	private void InitializeComponent()
 	{
 		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GD.Template.gd_Template_Info_ThongtinCN_edit));
-		this.txtName = new Controls.Controls.Text5491Old();
-		this.txtIDX = new Controls.Controls.Text5491Old();
+		this.txtName = new Controls.Controls.TextBox_5491();
+		this.txtIDX = new Controls.Controls.TextBox_5491();
 		this.btnClose = new Controls.Controls.Button_5491();
 		this.btnSave = new Controls.Controls.Button_5491();
 		base.SuspendLayout();
@@ -125,8 +125,8 @@ public class gd_Template_Info_ThongtinCN_edit : BaseForm
 		this.btnSave.Text = "Lưu";
 		this.btnSave.Click += new System.EventHandler(btnSave_Click);
 		base.AcceptButton = this.btnSave;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this.btnClose;
 		base.ClientSize = new System.Drawing.Size(558, 238);
 		base.Controls.Add(this.txtName);

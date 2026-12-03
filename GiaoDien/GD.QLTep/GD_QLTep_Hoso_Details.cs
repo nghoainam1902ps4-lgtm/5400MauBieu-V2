@@ -144,8 +144,8 @@ public class GD_QLTep_Hoso_Details : BaseForm
 		this.col_ButtonName.Name = "col_ButtonName";
 		this.col_ButtonName.ReadOnly = true;
 		this.col_ButtonName.Width = 107;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(8f, 16f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(743, 295);
 		base.Controls.Add(this.grid);
 		base.Controls.Add(this._btClose);

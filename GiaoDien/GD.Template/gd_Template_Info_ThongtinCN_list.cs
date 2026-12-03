@@ -248,8 +248,8 @@ public class gd_Template_Info_ThongtinCN_list : BaseForm
 		this.col_Name.MinimumWidth = 300;
 		this.col_Name.Name = "col_Name";
 		this.col_Name.ReadOnly = true;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(715, 450);
 		base.Controls.Add(this._btClose);
 		base.Controls.Add(this.btnDelete);

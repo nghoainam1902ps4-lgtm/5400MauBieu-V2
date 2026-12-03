@@ -7,7 +7,7 @@ using Sunny.UI;
 
 namespace Controls.Controls;
 
-public class Text5491Old : UserControl, IApcControl
+public class TextBox_5491 : UserControl, IApcControl
 {
     private IContainer components;
 
@@ -146,7 +146,7 @@ public class Text5491Old : UserControl, IApcControl
         }
     }
 
-    public Text5491Old()
+    public TextBox_5491()
     {
         InitializeComponent();
     }
@@ -194,7 +194,7 @@ public class Text5491Old : UserControl, IApcControl
         base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
         base.Controls.Add(this._lbTitle);
         base.Controls.Add(this._txtProperty);
-        base.Name = "Text5491Old";
+        base.Name = "TextBox_5491";
         base.Size = new System.Drawing.Size(276, 52);
         base.ResumeLayout(false);
         base.PerformLayout();

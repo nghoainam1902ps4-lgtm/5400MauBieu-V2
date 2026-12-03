@@ -125,8 +125,8 @@ public class GD_Tienich_QRCodeGroupConfigUpsert : BaseForm
 		this.btnSave.Text = "Lưu";
 		this.btnSave.Click += new System.EventHandler(btnSave_Click);
 		base.AcceptButton = this.btnSave;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this.btnClose;
 		base.ClientSize = new System.Drawing.Size(436, 128);
 		base.Controls.Add(this.btnClose);

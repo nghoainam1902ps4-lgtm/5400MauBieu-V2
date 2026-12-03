@@ -239,6 +239,21 @@ namespace Controls.Forms
             MessageBox.Show(message, Text, MessageBoxButtons.OK);
         }
 
+        // Khi form tự scale theo DPI (125%...): scale bổ sung control nằm trong UIPanel/UIGroupBox
+        // (WinForms bỏ qua vì SunnyUI đặt AutoScaleMode = None cho các container này). Ở 100% không chạy.
+        // Bỏ qua lần scale lúc form còn trống (UIBaseForm tự scale theo font trong InitializeComponent của nó).
+        private bool _sunnyContainersScaled;
+
+        protected override void ScaleControl(SizeF factor, BoundsSpecified specified)
+        {
+            base.ScaleControl(factor, specified);
+            if (!_sunnyContainersScaled && Controls.Count > 0 && (factor.Width != 1f || factor.Height != 1f) && !global::Controls.Helpers.DpiHelper.IsManualScaling)
+            {
+                _sunnyContainersScaled = true;
+                global::Controls.Helpers.DpiHelper.ScaleInsideSunnyContainers(this, factor);
+            }
+        }
+
         protected override void Dispose(bool disposing)
         {
             if (disposing && components != null)

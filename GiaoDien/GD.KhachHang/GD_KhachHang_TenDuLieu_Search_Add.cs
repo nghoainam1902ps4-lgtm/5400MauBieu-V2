@@ -169,8 +169,8 @@ public class GD_KhachHang_TenDuLieu_Search_Add : BaseForm
 		this._cbxIsShow.Name = "_cbxIsShow";
 		this._cbxIsShow.Size = new System.Drawing.Size(138, 24);
 		this._cbxIsShow.TabIndex = 8;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(479, 180);
 		base.Controls.Add(this._cbxIsShow);
 		base.Controls.Add(this._btClose);

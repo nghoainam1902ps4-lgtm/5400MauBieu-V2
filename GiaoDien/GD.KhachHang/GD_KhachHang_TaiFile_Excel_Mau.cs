@@ -237,8 +237,8 @@ public class GD_KhachHang_TaiFile_Excel_Mau : BaseForm
 		this._colCreateTime.Name = "_colCreateTime";
 		this._colCreateTime.ReadOnly = true;
 		this._colCreateTime.Width = 200;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(701, 405);
 		base.Controls.Add(this._btDelete);
 		base.Controls.Add(this._btDownload);

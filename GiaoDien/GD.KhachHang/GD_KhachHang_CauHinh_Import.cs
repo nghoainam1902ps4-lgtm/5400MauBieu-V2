@@ -243,8 +243,8 @@ public class GD_KhachHang_CauHinh_Import : BaseForm
 		this._colAttributeTitle.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
 		this._colAttributeTitle.HeaderText = "Tên dữ liệu trong ứng dụng";
 		this._colAttributeTitle.Name = "_colAttributeTitle";
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(835, 414);
 		base.Controls.Add(this._grid);
 		base.Controls.Add(this._btDelete);

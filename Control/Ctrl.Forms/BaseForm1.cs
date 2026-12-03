@@ -45,7 +45,7 @@ public class BaseForm1 : FormCore1, IForm
 
     protected DialogResult ShowConfirmOrCancel(string messages)
     {
-        return MessageBox.Show(messages, Res_Warning.ConfirmTitle, MessageBoxButtons.YesNoCancel);
+        return UIYesNoCancelForm.Show(this, Res_Warning.ConfirmTitle, messages);
     }
 
     protected void ShowSuccess()
@@ -62,7 +62,7 @@ public class BaseForm1 : FormCore1, IForm
             if (formTracking.HasChange)
             {
                 formTracking.BringToFront();
-                switch (MessageBox.Show(Res_Warning.ConfirmExit, Res_Warning.ConfirmTitle, MessageBoxButtons.YesNoCancel))
+                switch (ShowConfirmOrCancel(Res_Warning.ConfirmExit))
                 {
                     case DialogResult.Yes:
                         break;

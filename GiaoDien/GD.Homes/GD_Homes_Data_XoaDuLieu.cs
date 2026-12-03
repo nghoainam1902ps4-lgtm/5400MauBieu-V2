@@ -300,8 +300,8 @@ public class GD_Homes_Data_XoaDuLieu : BaseForm, IFormOwner
             // 
             // F_Main_Delete_Data
             // 
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.ClientSize = new System.Drawing.Size(330, 420);
             this.Controls.Add(this._label6);
             this.Controls.Add(this._label5);

@@ -28,6 +28,7 @@ using Models.ResourceFiles.Core;
 using Models.ResourceFiles.Messages;
 using Models.ResourceFiles.Profile;
 using Sunny.UI;
+using Dpi = Controls.Helpers.DpiHelper;
 
 namespace GD.Hoso;
 
@@ -613,15 +614,15 @@ public class gd_Hoso_Danhsach : BaseForm
 			};
             // Tính toán độ dài tiêu đề tab
             Size textSize = TextRenderer.MeasureText(tabPage.Text, _tabControl.Font);
-            int tabWidth = textSize.Width + 30; // Thêm một khoảng cách cho padding
-            _tabControl.ItemSize = new Size(tabWidth, 30); // Cập nhật kích thước ItemSize
+            int tabWidth = textSize.Width + Dpi.Scale(30); // Thêm một khoảng cách cho padding
+            _tabControl.ItemSize = new Size(tabWidth, Dpi.Scale(30)); // Cập nhật kích thước ItemSize
 
 
 
 
             Panel panel = new Panel();
             panel.Name = "topPanel";
-            panel.Height = 30;
+            panel.Height = Dpi.Scale(30);
 			panel.Dock = DockStyle.Top;
 			Panel panel2 = new Panel();
 			panel2.Name = "mainPanel";
@@ -629,10 +630,10 @@ public class gd_Hoso_Danhsach : BaseForm
 			panel2.Dock = DockStyle.Fill;
             Btn_Switch checkBox = new Btn_Switch
             {
-				Width = 90,
+				Width = Dpi.Scale(90),
                 Label = "Chọn",
                 Name = "cbChoose",
-                Location = new Point(6, 2),
+                Location = new Point(Dpi.Scale(6), Dpi.Scale(2)),
 				Checked = profileClientAssetModel.IsSelected
 			};
 			checkBox.CheckedChanged += delegate(object sender, EventArgs e)
@@ -652,8 +653,8 @@ public class gd_Hoso_Danhsach : BaseForm
             Btn_Switch checkBox2 = new Btn_Switch();
 			checkBox2.Name = "cbSelectAll";
 			checkBox2.Label = "Chọn tất cả";
-            checkBox2.Width = 200;
-            checkBox2.Location = new Point(95, 2);
+            checkBox2.Width = Dpi.Scale(200);
+            checkBox2.Location = new Point(Dpi.Scale(95), Dpi.Scale(2));
 			checkBox2.CheckedChanged += delegate(object sender, EventArgs e)
 			{
 				if (_tabControl.TabPages.Count > 0)
@@ -679,7 +680,7 @@ public class gd_Hoso_Danhsach : BaseForm
             grid5491.Dock = DockStyle.Fill;
 			grid5491.Name = "dataGridView";
 			//grid5491.RowTemplate.Height = 27;
-			grid5491.Size = new Size(790, 460);
+			grid5491.Size = new Size(Dpi.Scale(790), Dpi.Scale(460));
 			grid5491.TabIndex = 0;
 			grid5491.AllowUserToOrderColumns = false;
 			grid5491.AllowUserToDeleteRows = false;
@@ -1417,8 +1418,8 @@ public class gd_Hoso_Danhsach : BaseForm
 		this.pnMain.Padding = new System.Windows.Forms.Padding(4, 0, 4, 0);
 		this.pnMain.Size = new System.Drawing.Size(827, 561);
 		this.pnMain.TabIndex = 23;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.ClientSize = new System.Drawing.Size(827, 561);
 		base.Controls.Add(this.pnMain);
 		base.Name = "f_profile_asset";

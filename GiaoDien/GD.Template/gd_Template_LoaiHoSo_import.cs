@@ -44,11 +44,11 @@ public class gd_Template_LoaiHoSo_import : BaseForm
 
 	private LabelMB _label1;
 
-	private CheckBox_Old _cbFolderShow;
+	private CheckBox_5491 _cbFolderShow;
 
-	private CheckBox_Old _cbFolderShowProject;
+	private CheckBox_5491 _cbFolderShowProject;
 
-	private CheckBox_Old _cbFolderShowAsset;
+	private CheckBox_5491 _cbFolderShowAsset;
 
 	private TextBox _txtTitle;
 
@@ -56,7 +56,7 @@ public class gd_Template_LoaiHoSo_import : BaseForm
 
 	private CheckBox_5491 _cbIsShowAsset;
 
-	private Combobox_Old _cbAssetType;
+	private ComboBox_5491 _cbAssetType;
 
 	private LabelMB _label2;
 
@@ -228,9 +228,7 @@ public class gd_Template_LoaiHoSo_import : BaseForm
 						{
 							_cbAssetType.DisplayMember = "Title";
 							_cbAssetType.Tag = responseModel.Data.Folder.Assets;
-							ComboBox.ObjectCollection items = _cbAssetType.Items;
-							object[] items2 = responseModel.Data.AssetCategories.ToArray();
-							items.AddRange(items2);
+							_cbAssetType.AddRange(responseModel.Data.AssetCategories);
 							_cbAssetType.SelectedIndex = 0;
 						}
 					}
@@ -502,13 +500,13 @@ public class gd_Template_LoaiHoSo_import : BaseForm
 		this._btClose = new Controls.Controls.Button_5491();
 		this._btSave = new Controls.Controls.Button_5491();
 		this._label1 = new Controls.Controls.LabelMB();
-		this._cbFolderShow = new Controls.Controls.CheckBox_Old();
-		this._cbFolderShowProject = new Controls.Controls.CheckBox_Old();
-		this._cbFolderShowAsset = new Controls.Controls.CheckBox_Old();
+		this._cbFolderShow = new Controls.Controls.CheckBox_5491();
+		this._cbFolderShowProject = new Controls.Controls.CheckBox_5491();
+		this._cbFolderShowAsset = new Controls.Controls.CheckBox_5491();
 		this._txtTitle = new System.Windows.Forms.TextBox();
 		this.tabPage4 = new System.Windows.Forms.TabPage();
 		this._cbIsShowAsset = new Controls.Controls.CheckBox_5491();
-		this._cbAssetType = new Controls.Controls.Combobox_Old();
+		this._cbAssetType = new Controls.Controls.ComboBox_5491();
 		this._label2 = new Controls.Controls.LabelMB();
 		this._txtAssetTypeCode = new System.Windows.Forms.TextBox();
 		this._gridAssets = new Controls.Controls.Grid5491();
@@ -636,9 +634,7 @@ public class gd_Template_LoaiHoSo_import : BaseForm
 		this._cbIsShowAsset.Name = "_cbIsShowAsset";
 		this._cbIsShowAsset.Size = new System.Drawing.Size(104, 24);
 		this._cbIsShowAsset.TabIndex = 26;
-		this._cbAssetType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
 		this._cbAssetType.Font = new System.Drawing.Font("Microsoft Sans Serif", 12f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-		this._cbAssetType.FormattingEnabled = true;
 		this._cbAssetType.IsUserChange = false;
 		this._cbAssetType.Location = new System.Drawing.Point(6, 6);
 		this._cbAssetType.Name = "_cbAssetType";
@@ -800,7 +796,7 @@ public class gd_Template_LoaiHoSo_import : BaseForm
 		this.tabControl1.Controls.Add(this.tabPage2);
 		this.tabControl1.Controls.Add(this.tabPage3);
 		this.tabControl1.Controls.Add(this.tabPage4);
-		this.tabControl1.Font = new System.Drawing.Font("Arial", 12f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+		this.tabControl1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
 		this.tabControl1.Location = new System.Drawing.Point(12, 94);
 		this.tabControl1.Name = "tabControl1";
 		this.tabControl1.SelectedIndex = 0;
@@ -853,8 +849,8 @@ public class gd_Template_LoaiHoSo_import : BaseForm
 		this._col_ClientAttribute_AttrReferenceName.HeaderText = "Dữ liệu liên kết";
 		this._col_ClientAttribute_AttrReferenceName.Name = "_col_ClientAttribute_AttrReferenceName";
 		this._col_ClientAttribute_AttrReferenceName.ReadOnly = true;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this._btClose;
 		base.ClientSize = new System.Drawing.Size(871, 521);
 		base.Controls.Add(this._cbFolderShow);

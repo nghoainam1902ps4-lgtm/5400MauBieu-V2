@@ -312,8 +312,8 @@ public class gd_Template_DanhSach_LoaiDS_manage : BaseForm
 		this._btView.TabIndex = 3;
 		this._btView.Click += new System.EventHandler(_btView_Click);
 		base.AcceptButton = this._btAdd;
-		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 13f);
-		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+		base.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
 		base.CancelButton = this._btClose;
 		base.ClientSize = new System.Drawing.Size(674, 475);
 		base.Controls.Add(this._btView);

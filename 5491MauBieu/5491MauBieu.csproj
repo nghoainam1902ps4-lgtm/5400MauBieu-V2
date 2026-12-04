@@ -41,6 +41,20 @@
       <HintPath>..\Lib\Trinet.Core.IO.Ntfs.dll</HintPath>
     </Reference>
   </ItemGroup>
+  <!-- DLL nạp lúc chạy mà không project nào tham chiếu lúc biên dịch: chép ra output, bước PostBuild chuyển vào ThuVien. -->
+  <ItemGroup>
+    <None Include="..\Lib\SQLite.Interop.dll" Link="SQLite.Interop.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="..\Lib\pdfium_x86.dll" Link="pdfium_x86.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="..\Lib\System.Data.SqlServerCe.dll" Link="System.Data.SqlServerCe.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="..\Lib\AForge.Math.dll" Link="AForge.Math.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+  <!-- Update.exe (cài gói cập nhật) phải nằm cạnh 5491MauBieu.exe: build project Update trước rồi chép sang. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Update\Update.csproj" ReferenceOutputAssembly="false" Private="false" />
+  </ItemGroup>
+  <Target Name="CopyUpdateExe" AfterTargets="CopyFilesToOutputDirectory">
+    <Copy SourceFiles="..\Update\bin\$(Configuration)\net40\Update.exe;..\Update\bin\$(Configuration)\net40\Update.exe.config" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" />
+  </Target>
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">
     <Exec Command="; Move all assemblies and related files to lib folder&#xD;&#xA;ROBOCOPY &quot;$(TargetDir) &quot; &quot;$(TargetDir)ThuVien &quot; /XF *.exe *.config *.manifest /XD ThuVien Backup Data HoSoKH Images Imports Language Log MauHoSo Temp TempFolder Updates /E /IS /MOVE&#xD;&#xA;if %25errorlevel%25 leq 4 exit 0 else exit %25errorlevel%25" />
   </Target>

@@ -15,5 +15,5 @@ using log4net.Config;
 [assembly: XmlConfigurator(Watch = true)]
 [assembly: ComVisible(false)]
 [assembly: Guid("518820de-1c38-4886-9183-fe82267b0b52")]
-[assembly: AssemblyFileVersion("1.0.1")]
+[assembly: AssemblyFileVersion("1.0.2")]
 [assembly: AssemblyVersion("1.0.0.0")]

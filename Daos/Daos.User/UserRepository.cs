@@ -299,11 +299,14 @@ public class UserRepository : BaseRepository, IUserRepository
 			}
 			else
 			{
+				// Phương án của các tab danh sách sắp bị xoá theo người dùng (tab nằm trong hồ sơ của người khác vẫn còn hồ sơ).
+				Daos.PhuongAn.PhuongAnSchema.DeleteInstancesOfUserAssets(cnn, null, user_UserEntity.SiteId, user_UserEntity.Id);
 				cnn.Execute("\r\n                        delete from Users_Users where SiteId = @p0 and Id = @p1;\r\n                        delete from Info_Generals where SiteId = @p0 and CreatedBy = @p1;\r\n                        delete from Info_Personals where SiteId = @p0 and CreatedBy = @p1;\r\n                        delete from Utility_Notes where SiteId = @p0 and CreatedBy = @p1;\r\n                        delete from Client_AssetAttributeValues where SiteId = @p0 and CreatedBy = @p1;\r\n                        delete from Client_Assets where SiteId = @p0 and CreatedBy = @p1;\r\n                        delete from Client_AttributeValues where SiteId = @p0 and CreatedBy = @p1;\r\n                        delete from Client_ClientInfo where SiteId = @p0 and CreatedBy = @p1;\r\n                    ", new
 				{
 					p0 = user_UserEntity.SiteId,
 					p1 = user_UserEntity.Id
 				}, null, null, null);
+				Daos.PhuongAn.PhuongAnSchema.DeleteOrphanInstances(cnn);
 			}
 		}
 		return responseModel;

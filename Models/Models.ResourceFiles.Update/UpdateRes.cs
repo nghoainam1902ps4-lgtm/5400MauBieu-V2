@@ -96,6 +96,8 @@ public class UpdateRes
 
 	public static string UpdateQRCode => ResourceManager.GetString("UpdateQRCode", resourceCulture);
 
+	public static string UpdatePhuongAn => ResourceManager.GetString("UpdatePhuongAn", resourceCulture);
+
 	public static string UpdateReport => ResourceManager.GetString("UpdateReport", resourceCulture);
 
 	public static string UpdateSuccess => ResourceManager.GetString("UpdateSuccess", resourceCulture);

@@ -254,6 +254,9 @@ public partial class GD_Homes_Main : FormCore, IMainForm
             MauBieuIoc.Kernel.Bind<IUpdateEnterRepository>().To<UpdateEnterRepository>();
             MauBieuIoc.Kernel.Bind<IUtilityService>().To<UtilityServices>();
             MauBieuIoc.Kernel.Bind<IUtilityRepository>().To<UtilityRepository>();
+            MauBieuIoc.Kernel.Bind<Models.Interfaces.PhuongAn.IPhuongAnRepository>().To<Daos.PhuongAn.PhuongAnRepository>();
+            MauBieuIoc.Kernel.Bind<Models.Interfaces.PhuongAn.IPhuongAnService>().To<MSel.PhuongAn.PhuongAnService>();
+            MauBieuIoc.Kernel.Bind<Models.Interfaces.PhuongAn.IPhuongAnBusiness>().To<BUS.PhuongAn.PhuongAnBusiness>();
         }
         catch (Exception ex)
         {

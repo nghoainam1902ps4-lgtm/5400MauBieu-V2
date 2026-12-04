@@ -306,6 +306,7 @@ public class UpdateEnterRepository : BaseRepository, IUpdateEnterRepository
 				dbConnection.Execute("Delete from Client_Attributes", null, dbTransaction, null, null);
 				dbConnection.Execute("Delete from Client_AttributeValues", null, dbTransaction, null, null);
 				dbConnection.Execute("Delete from Client_ClientInfo", null, dbTransaction, null, null);
+				Daos.PhuongAn.PhuongAnSchema.DeleteOrphanInstances(dbConnection, dbTransaction);
 				dbConnection.Execute("Delete from Client_AttributeSearchs", null, dbTransaction, null, null);
 				dbConnection.Execute("Delete from Client_Import_Attributes", null, dbTransaction, null, null);
 				dbConnection.Execute("Delete from File_Files", null, dbTransaction, null, null);

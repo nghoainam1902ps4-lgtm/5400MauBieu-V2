@@ -291,11 +291,30 @@ public class gd_Template_Menu_manage : BaseForm
             var resp = svc.UpdateModule(GetUser(), edit);
             if (resp.Status == Status.Success)
             {
-                LoadData();
+                // Chỉ cập nhật dòng vừa gạt, không nạp lại cả lưới: giữ nguyên chỗ đang cuộn và dòng đang chọn.
+                tag.Show = newVal;
                 GetMain()?.ReloadMenu();
+            }
+            else
+            {
+                RevertSwitch(row.Cells[_col_Show.Index], tag.Show);
             }
         }
         catch { }
+    }
+
+    // Lưu không được: gạt nút về như cũ để lưới hiện đúng dữ liệu đã lưu.
+    private void RevertSwitch(DataGridViewCell cell, bool saved)
+    {
+        _suppressSwitchSave = true;
+        try
+        {
+            cell.Value = saved;
+        }
+        finally
+        {
+            _suppressSwitchSave = false;
+        }
     }
 
     // Helpers to reach protected members of FormCore safely

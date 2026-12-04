@@ -224,6 +224,8 @@ public class DocxHelper
                     }
                 }
             }
+            // Bảng nguyên khối [Bảng.Tên] (phương án kiểu bảng tính).
+            DocxBlockWriter.Insert(docx, generateInfo.Blocks);
             foreach (DocxKeyValue property2 in generateInfo.Properties)
             {
                 text = property2.Key;

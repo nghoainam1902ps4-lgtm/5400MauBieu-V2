@@ -13,6 +13,7 @@ using System.Reflection;
 using Controls.Controls;
 using Controls.Forms;
 using Controls.Interfaces;
+using GD.PhuongAn;
 using GD.QLTep;
 using GD.Template;
 using GD.Tienich;
@@ -26,12 +27,14 @@ using Models.Interfaces.Core;
 using Models.Interfaces.FileManager;
 using Models.Interfaces.Info;
 using Models.Interfaces.Main;
+using Models.Interfaces.PhuongAn;
 using Models.Interfaces.Profile;
 using Models.Interfaces.Template;
 using Models.Models.Client;
 using Models.Models.Core;
 using Models.Models.Info;
 using Models.Models.Profile;
+using Models.PhuongAn;
 using Models.ResourceFiles.Messages;
 using Models.ResourceFiles.Profile;
 using Sunny.UI;
@@ -1076,6 +1079,7 @@ public class gd_HoSo_TaoHoSo : BaseForm, IFormTracking
             }
             _groupBox.Controls.Cast<Control>().Last().Margin = new Padding(0, 0, 2, 15);
         }
+        AddPhuongAnButton();
         _ = _groupBox.PreferredSize.Height;
         _ = _groupBox.Height;
         Btn_Switch switchButton = new Btn_Switch
@@ -1416,6 +1420,9 @@ public class gd_HoSo_TaoHoSo : BaseForm, IFormTracking
         string formText = Text;
         List<KeyValuePair<string, string>> gridRows = _grid.Rows.Cast<DataGridViewRow>().Select((DataGridViewRow q) => new KeyValuePair<string, string>(q.Cells[_col_Name.Index].Value?.ToString() ?? string.Empty, q.Cells[_col_Value.Index].Value?.ToString())).ToList();
         string firstRowValue = ((_grid.Rows.Count > 0) ? ((_grid.Rows[0].Cells[_col_Value.Index].Value as string) ?? string.Empty) : string.Empty);
+        // Thuộc tính điền Word cũng phải chụp trên UI thread (GetGenerateProperties đọc _grid).
+        List<DocxKeyValue> snapshotProperties = GetGenerateProperties<DocxKeyValue>();
+        PaDocxData phuongAnData = BuildPhuongAnDocxData(snapshotClientInfo);
         loading.DoWork += delegate (object loadingSender, DoWorkEventArgs eLoading)
         {
             try
@@ -1590,7 +1597,8 @@ public class gd_HoSo_TaoHoSo : BaseForm, IFormTracking
                         foreach (int item2 in list2)
                         {
                             FileInfo fileInfo2 = dictionary[item2];
-                            FileGenerateInfo<DocxKeyValue> fileGenerateInfo = GetFileGenerateInfo<DocxKeyValue>(fileInfo2.FullName, fileType, clientInfo.AssetCategories, (item2 == -1) ? ((int?)null) : new int?(item2), multiPrintAssetCateId);
+                            FileGenerateInfo<DocxKeyValue> fileGenerateInfo = GetFileGenerateInfo(fileInfo2.FullName, fileType, clientInfo.AssetCategories, (item2 == -1) ? ((int?)null) : new int?(item2), multiPrintAssetCateId, snapshotProperties.Select((DocxKeyValue q) => new DocxKeyValue(q.Key, q.Value)).ToList());
+                            MergePhuongAn(fileGenerateInfo, phuongAnData);
                             try
                             {
                                 ResponseModel responseModel2 = DocxHelper.Generate(fileGenerateInfo);
@@ -1738,6 +1746,9 @@ public class gd_HoSo_TaoHoSo : BaseForm, IFormTracking
             [ExtFormulaName.DanhSachNoi] = DanhSachNoi
         };
         f_profile_asset3.ReloadClientAction = ReloadClient;
+        // Phương án / Dự án theo tab danh sách: cần mã khách hàng hiện tại (hồ sơ có thể vừa được lưu sau khi mở danh sách).
+        f_profile_asset3.ClientIdProvider = () => _clientInfo?.ClientId;
+        f_profile_asset3.ClientTitleProvider = () => string.IsNullOrWhiteSpace(_clientInfo?.Title) ? Text : _clientInfo.Title.Trim();
         f_profile_asset3.Init(clientInfo, profileTemplateTableModel, _profileFolderTemplateId, ClipboardConfigs, QRCodeConfigs, _generalInfo);
         f_profile_asset3.UpdateClientAssetCategoryHandler = delegate (ProfileClientAssetCategoryModel category, bool changed)
         {
@@ -1759,12 +1770,12 @@ public class gd_HoSo_TaoHoSo : BaseForm, IFormTracking
         f_profile_asset3.Show();
     }
 
-    private FileGenerateInfo<T> GetFileGenerateInfo<T>(string pathFile, FileType fileType, List<ProfileClientAssetCategoryModel> clientAssetCategories, int? position, Guid multiPrintAssetCateId) where T : IKeyValue, new()
+    private FileGenerateInfo<T> GetFileGenerateInfo<T>(string pathFile, FileType fileType, List<ProfileClientAssetCategoryModel> clientAssetCategories, int? position, Guid multiPrintAssetCateId, List<T> baseProperties) where T : IKeyValue, new()
     {
         FileGenerateInfo<T> fileGenerateInfo = new FileGenerateInfo<T>
         {
             FilePath = pathFile,
-            Properties = GetGenerateProperties<T>(),
+            Properties = baseProperties,
             Tables = new List<FileTableInfo<T>>()
         };
         string input = string.Empty;
@@ -2055,6 +2066,153 @@ public class gd_HoSo_TaoHoSo : BaseForm, IFormTracking
         }
         return fileGenerateInfo;
     }
+
+    #region Phương án / Dự án
+
+    private IPhuongAnBusiness _phuongAnBusiness;
+
+    private IPhuongAnBusiness PhuongAnBusiness => _phuongAnBusiness ?? (_phuongAnBusiness = MauBieuIoc.Kernel.Get<IPhuongAnBusiness>(new IParameter[0]));
+
+    // Nút hiện khi loại hồ sơ có mẫu phương án dùng được, hoặc hồ sơ đã có phương án.
+    private void AddPhuongAnButton()
+    {
+        try
+        {
+            bool hasTemplates = PhuongAnBusiness.GetTemplatesForFolder(FormCore.User, _profileFolderTemplateId).Count > 0;
+            bool hasInstances = _clientInfo?.ClientId != null && PhuongAnBusiness.GetInstances(FormCore.User, _clientInfo.ClientId.Value, null).Count > 0;
+            if (!hasTemplates && !hasInstances)
+            {
+                return;
+            }
+        }
+        catch (Exception ex)
+        {
+            ApcLog.Logger?.Error(ex);
+            return;
+        }
+        // Cùng loại nút với các nút mẫu biểu bên cạnh (Button_5491MB), chữ xanh đậm để dễ nhận ra.
+        Button_5491MB button = new Button_5491MB
+        {
+            Name = "_btPhuongAn",
+            Size = new Size(Dpi.Scale(205), Dpi.Scale(33)),
+            Text = "Phương án / Dự án",
+            Margin = new Padding(5, 0, 0, 15),
+            Font = new Font("Microsoft Sans Serif", 11f, FontStyle.Bold, GraphicsUnit.Point, 0),
+            Cursor = System.Windows.Forms.Cursors.Hand
+        };
+        button.ForeColor = Color.FromArgb(0, 112, 192);
+        new ToolTip().SetToolTip(button, "Lập bảng tính doanh thu, chi phí, hiệu quả phương án; số liệu điền vào Word qua các khoá [..]");
+        button.Click += buttonPhuongAn_Click;
+        _groupBox.Controls.Add(button);
+    }
+
+    private void buttonPhuongAn_Click(object sender, EventArgs e)
+    {
+        if (!_clientInfo.ClientId.HasValue || _clientInfo.ClientId.Value == Guid.Empty)
+        {
+            if (ShowConfirm("Cần lưu hồ sơ trước khi lập phương án. Lưu hồ sơ ngay?") != DialogResult.Yes || !SaveData() || !_clientInfo.ClientId.HasValue)
+            {
+                return;
+            }
+        }
+        // Mở bảng tính phương án của hồ sơ (chép từ mẫu nếu hồ sơ chưa có); đã lưu thì điền các ô đặt tên vào dòng hồ sơ cùng tên.
+        Dictionary<string, string> outputs;
+        try
+        {
+            outputs = PaLauncher.Open(PhuongAnBusiness, FormCore.User, _clientInfo.ClientId.Value, _profileFolderTemplateId, Text);
+        }
+        catch (Exception ex)
+        {
+            ApcLog.Logger?.Error(ex);
+            this.ShowErrorDialog(Text, "Không mở được phương án / dự án.\r\n" + ex.Message, UIStyle.Red, false, 0);
+            return;
+        }
+        if (outputs != null)
+        {
+            PushPhuongAnOutputs(outputs);
+        }
+    }
+
+    // Ô đặt tên của phương án điền vào trường Dữ liệu của dòng hồ sơ cùng Tên dữ liệu (dòng nhập tay, không có công thức);
+    // từ đó hồ sơ tự điền vào Word như mọi dòng khác.
+    private void PushPhuongAnOutputs(Dictionary<string, string> outputs)
+    {
+        _grid.EndEdit();
+        int pushed = 0;
+        foreach (DataGridViewRow row in (IEnumerable)_grid.Rows)
+        {
+            // Ô danh sách chọn chỉ nhận giá trị có trong danh sách: không ghi số của phương án vào (như ở tab danh sách).
+            if (!(row.Tag is GridAttributeRow attributeRow) || attributeRow.RowType != GridRowType.Client || !string.IsNullOrEmpty(attributeRow.Formula) || row.Cells[_col_Value.Index].ReadOnly
+                || row.Cells[_col_Value.Index] is DataGridViewComboBoxCell)
+            {
+                continue;
+            }
+            string name = (row.Cells[_col_Name.Index].Value as string)?.Trim();
+            if (!string.IsNullOrEmpty(name) && outputs.TryGetValue(name, out string value))
+            {
+                if (!Equals(row.Cells[_col_Value.Index].Value as string ?? string.Empty, value ?? string.Empty))
+                {
+                    row.Cells[_col_Value.Index].Value = value;
+                    pushed++;
+                }
+            }
+        }
+        if (pushed > 0)
+        {
+            HasChange = true;
+        }
+        // Chỉ báo ngắn gọn là đã lưu, như phương án của tab danh sách (không liệt kê từng ô điền / chưa khớp).
+        this.ShowSuccessTip("Đã lưu phương án / dự án.");
+    }
+
+    // Phương án của cả hồ sơ, kèm phương án của các tab danh sách đang bật «Chọn» (vd hợp đồng tín dụng đang in).
+    private PaDocxData BuildPhuongAnDocxData(ProfileClientInfoModel clientInfo)
+    {
+        Guid? clientId = clientInfo?.ClientId;
+        if (!clientId.HasValue || clientId.Value == Guid.Empty)
+        {
+            return null;
+        }
+        try
+        {
+            List<Guid> assetIds = (clientInfo.AssetCategories ?? new List<ProfileClientAssetCategoryModel>())
+                .SelectMany((ProfileClientAssetCategoryModel c) => c.ClientAssets ?? new List<ProfileClientAssetModel>())
+                .Where((ProfileClientAssetModel a) => a.IsSelected && a.AssetId != Guid.Empty)
+                .Select((ProfileClientAssetModel a) => a.AssetId)
+                .Distinct()
+                .ToList();
+            return PhuongAnBusiness.BuildDocxData(FormCore.User, clientId.Value, assetIds);
+        }
+        catch (Exception ex)
+        {
+            // Lỗi phương án không được chặn việc in hồ sơ.
+            ApcLog.Logger?.Error(ex);
+            return null;
+        }
+    }
+
+    // Phương án chỉ chèn bảng vào Word. Ô một giá trị không điền thẳng vào Word: đã điền vào trường Dữ liệu
+    // của dòng hồ sơ cùng tên (lúc lưu phương án), Word lấy từ dòng hồ sơ như mọi dữ liệu khác.
+    private static void MergePhuongAn(FileGenerateInfo<DocxKeyValue> info, PaDocxData data)
+    {
+        if (data == null)
+        {
+            return;
+        }
+        if (data.Tables.Count > 0 || data.Blocks.Count > 0)
+        {
+            string fullText = DocxHelper.GetFullText(info.FilePath);
+            info.Tables.AddRange(data.Tables.Where((FileTableInfo<DocxKeyValue> t) => t.Names.Any((string n) => fullText.IndexOf(n, StringComparison.Ordinal) >= 0)));
+            // Bảng nguyên khối [Bảng.Tên]: chèn cả bảng tại chỗ đặt khoá.
+            List<DocxBlockTable> blocks = data.Blocks.Where((DocxBlockTable b) => fullText.IndexOf(b.Key, StringComparison.OrdinalIgnoreCase) >= 0).ToList();
+            if (blocks.Count > 0)
+            {
+                info.Blocks = (info.Blocks ?? new List<DocxBlockTable>()).Concat(blocks).ToList();
+            }
+        }
+    }
+
+    #endregion
 
     private ProfileClientInfoModel GetClientInfo()
     {

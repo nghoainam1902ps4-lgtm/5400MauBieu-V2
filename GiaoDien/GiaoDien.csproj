@@ -54,6 +54,10 @@
     <Reference Include="Ninject">
       <HintPath>..\Lib\Ninject.dll</HintPath>
     </Reference>
+    <Reference Include="unvell.ReoGrid">
+      <HintPath>..\Lib\unvell.ReoGrid.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase" />
     <Reference Include="System.Core" />
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="zxing">

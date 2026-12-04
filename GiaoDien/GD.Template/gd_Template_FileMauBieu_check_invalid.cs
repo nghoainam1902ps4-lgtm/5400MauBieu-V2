@@ -14,9 +14,11 @@ using Models.Helpers;
 using Models.Interfaces.Core;
 using Models.Interfaces.FileManager;
 using Models.Interfaces.Info;
+using Models.Interfaces.PhuongAn;
 using Models.Interfaces.Template;
 using Models.Models.Info;
 using Models.Models.Template;
+using Models.PhuongAn;
 using Models.ResourceFiles.Profile;
 using Models.ResourceFiles.Messages;
 using Sunny.UI;
@@ -40,6 +42,10 @@ public class gd_Template_FileMauBieu_check_invalid : BaseForm
 	private List<DocumentListItemModel> _files;
 
 	private List<CheckInvalidAttribueModel> validModels = new List<CheckInvalidAttribueModel>();
+
+	// Khoá bảng của các mẫu phương án dùng được cho loại hồ sơ này: hợp lệ nhưng chỉ hiện khi có trong file.
+	// Khoá ô của phương án ([Tên], [Tên bằng chữ]) phải có dòng hồ sơ cùng tên mới điền được, thiếu thì báo đỏ như khoá lạ.
+	private HashSet<string> _phuongAnKeys = new HashSet<string>(StringComparer.Ordinal);
 
 	private IContainer components;
 
@@ -139,6 +145,22 @@ public class gd_Template_FileMauBieu_check_invalid : BaseForm
 									{
 										_grid.Rows[checkInvalidAttribueModel.RowIndex].Cells[_files.IndexOf(item) + 1].Style.ForeColor = Color.Red;
 										_grid.Rows[checkInvalidAttribueModel.RowIndex].Cells[_files.IndexOf(item) + 1].Value = matchedItem;
+									}
+									else if (_phuongAnKeys.Contains(matchedItem))
+									{
+										DataGridViewRow paRow = _grid.AddRow();
+										paRow.Cells[colFormProp.Index].Value = matchedItem;
+										paRow.Cells[colFormProp.Index].ToolTipText = "Khoá bảng của phương án / dự án";
+										paRow.Cells[colFormProp.Index].Style.ForeColor = Color.FromArgb(0, 112, 192);
+										_grid.Rows[paRow.Index].Cells[_files.IndexOf(item) + 1].Value = matchedItem;
+										validModels.Add(new CheckInvalidAttribueModel
+										{
+											RowIndex = paRow.Index,
+											AttributeTitle = matchedItem,
+											AttributeTitleAlias = StringHelper.MakeAlias(matchedItem, removeSpecialChar: false, KeepUpper: true, KeepSpace: true),
+											IsInvalid = false,
+											IsMatched = true
+										});
 									}
 									else
 									{
@@ -272,8 +294,33 @@ public class gd_Template_FileMauBieu_check_invalid : BaseForm
 				}
 				_grid.AutoResizeColumns();
 			});
+			LoadPhuongAnKeys();
 		};
 		loading.RunWorkerAsync();
+	}
+
+	private void LoadPhuongAnKeys()
+	{
+		try
+		{
+			IPhuongAnBusiness business = MauBieuIoc.Kernel.Get<IPhuongAnBusiness>(new IParameter[0]);
+			foreach (PaTemplateModel template in business.GetTemplatesForFolder(FormCore.User, _folderId))
+			{
+				try
+				{
+					_phuongAnKeys.UnionWith(PaKeys.List(template.Definition));
+				}
+				catch (Exception ex)
+				{
+					// Một mẫu hỏng không được làm mất khoá của các mẫu còn lại.
+					ApcLog.Logger?.Error(ex);
+				}
+			}
+		}
+		catch (Exception ex)
+		{
+			ApcLog.Logger?.Error(ex);
+		}
 	}
 
 	private void btnClose_Click(object sender, EventArgs e)

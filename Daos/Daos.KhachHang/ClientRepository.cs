@@ -224,6 +224,7 @@ public class ClientRepository : BaseRepository, IClientRepository
                 clientIds = ownedIds
             }, dbTransaction, null, null);
         }
+        Daos.PhuongAn.PhuongAnSchema.DeleteOrphanInstances(cnn, dbTransaction);
         dbTransaction.Commit();
         responseModel.Status = Status.Success;
         responseModel.Message = Res_Messages.DeleteSuccess;

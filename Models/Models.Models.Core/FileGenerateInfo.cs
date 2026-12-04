@@ -10,4 +10,7 @@ public class FileGenerateInfo<T> where T : IKeyValue, new()
 	public List<T> Properties { get; set; }
 
 	public List<FileTableInfo<T>> Tables { get; set; }
+
+	// Bảng chèn nguyên khối tại khoá [Bảng.Tên] (null = không có).
+	public List<DocxBlockTable> Blocks { get; set; }
 }

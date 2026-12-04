@@ -518,6 +518,7 @@ public class MainRepository : BaseRepository, IMainRepository
 			if (model.DeleteCustomer)
 			{
 				cnn.Execute("\r\n                    Delete from Client_ClientInfo;\r\n                    Delete from Client_AttributeValues;\r\n                    Delete from Client_Assets;\r\n                    Delete from Client_AssetAttributeValues;\r\n                ", null, null, null, null);
+				Daos.PhuongAn.PhuongAnSchema.DeleteOrphanInstances(cnn);
 			}
 			if (model.DeleteFolder)
 			{

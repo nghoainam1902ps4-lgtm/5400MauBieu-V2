@@ -301,6 +301,7 @@ public class UpdateRepository : BaseRepository, IUpdateRepository, IClientSearch
 		{
 			db.Execute("\r\n                CREATE TABLE Template_FolderRoles (\r\n\t                FolderId UNIQUEIDENTIFIER NOT NULL,\r\n\t                UserId UNIQUEIDENTIFIER NOT NULL,\r\n\t                IsAutoPrint BIT NOT NULL,\r\n\t                CONSTRAINT Template_FolderRoles_PK PRIMARY KEY (FolderId,UserId)\r\n                );", param, null, null, null);
 		}
+		Daos.PhuongAn.PhuongAnSchema.Ensure(db);
 		// Cũng chạy sau khi khôi phục bản sao lưu (ScriptUpdate), vì DB cũ chưa có index.
 		EnsurePerformanceIndexes(db);
 	}
@@ -1118,6 +1119,11 @@ public class UpdateRepository : BaseRepository, IUpdateRepository, IClientSearch
 			using (SQLiteConnection sQLiteConnection = new SQLiteConnection("Data Source=" + text + ";Version=3;Pooling=False"))
 			{
 				source.Open();
+				if (createUpdate.PhuongAn)
+				{
+					// DB chưa từng mở tính năng Phương án vẫn có bảng rỗng trong gói (máy nhận hiểu là "không có mẫu nào").
+					Daos.PhuongAn.PhuongAnSchema.Ensure(source);
+				}
 				sQLiteConnection.Open();
 				source.BackupDatabase(sQLiteConnection, "main", "main", -1, null, 0);
 				// Whitelist: xoá MỌI bảng không nằm trong danh sách được phép phát hành,
@@ -1186,6 +1192,11 @@ public class UpdateRepository : BaseRepository, IUpdateRepository, IClientSearch
 		if (createUpdate.QRCode)
 		{
 			hashSet.UnionWith(new string[2] { "App_QRCodeGroupOption", "App_QRCodeOption" });
+		}
+		if (createUpdate.PhuongAn)
+		{
+			// Client_PhuongAn (phương án của từng hồ sơ) KHÔNG đồng bộ.
+			hashSet.UnionWith(new string[2] { "PA_Templates", "PA_TemplateFolders" });
 		}
 		return hashSet;
 	}

@@ -66,6 +66,18 @@ public class UpdateCreateViewModel
 		}
 	}
 
+	public bool PhuongAn
+	{
+		get
+		{
+			return _model.PhuongAn;
+		}
+		set
+		{
+			_model.PhuongAn = value;
+		}
+	}
+
 	public bool FolderAndDoc
 	{
 		get
@@ -137,7 +149,8 @@ public class UpdateCreateViewModel
 			Personal = true,
 			ImExport = true,
 			Clipboard = true,
-			QRCode = true
+			QRCode = true,
+			PhuongAn = true
 		};
 	}
 

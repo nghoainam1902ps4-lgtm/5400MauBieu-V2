@@ -15,4 +15,7 @@ public class CustomUpdateModel
 	public bool Clipboard { get; set; }
 
 	public bool QRCode { get; set; }
+
+	// Mặc định true: file UpdateCustom.5491 ghi từ bản cũ không có trường này thì vẫn nhận nhóm Phương án.
+	public bool PhuongAn { get; set; } = true;
 }

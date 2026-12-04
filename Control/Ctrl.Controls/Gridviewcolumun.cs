@@ -109,6 +109,25 @@ namespace Controls.Controls
             }
         }
 
+        // Rê chuột vào nút gạt: con trỏ bàn tay như mọi nút bấm được của app (Btn_Switch, Button_5491...).
+        protected override void OnMouseEnter(int rowIndex)
+        {
+            base.OnMouseEnter(rowIndex);
+            if (rowIndex >= 0 && DataGridView != null)
+            {
+                DataGridView.Cursor = Cursors.Hand;
+            }
+        }
+
+        protected override void OnMouseLeave(int rowIndex)
+        {
+            base.OnMouseLeave(rowIndex);
+            if (DataGridView != null && DataGridView.Cursor == Cursors.Hand)
+            {
+                DataGridView.Cursor = Cursors.Default;
+            }
+        }
+
         protected override void OnMouseUp(DataGridViewCellMouseEventArgs e)
         {
             base.OnMouseUp(e);

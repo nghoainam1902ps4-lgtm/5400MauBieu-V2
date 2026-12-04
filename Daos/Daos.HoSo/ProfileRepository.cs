@@ -556,12 +556,15 @@ public class ProfileRepository : BaseRepository, IProfileRepository
 							AttributeId = item.AttributeId
 						}, dbTransaction, null);
 					}
+					// Id tab cũ -> tab mới, để phương án của từng tab danh sách đi theo tab mới.
+					Dictionary<Guid, Guid> assetMap = new Dictionary<Guid, Guid>();
 					foreach (ClientAssetEntity item2 in dbConnection.Query<ClientAssetEntity>("\r\n                            select * from Client_Assets where ClientId = @p0\r\n                            ", new
 					{
 						p0 = clientId
 					}, null, buffered: true, null, null))
 					{
 						Guid guid = Guid.NewGuid();
+						assetMap[item2.Id] = guid;
 						dbConnection.Insert(new ClientAssetEntity
 						{
 							Id = guid,
@@ -593,6 +596,7 @@ public class ProfileRepository : BaseRepository, IProfileRepository
 							}, dbTransaction, null);
 						}
 					}
+					Daos.PhuongAn.PhuongAnSchema.CopyInstances(dbConnection, dbTransaction, clientId, newClientId, user.Id, user.SiteId, assetMap);
 					dbTransaction.Commit();
 				}
 				responseModel.Status = Status.Success;
@@ -756,7 +760,9 @@ public class ProfileRepository : BaseRepository, IProfileRepository
 								CreatedTime = DateTime.Now,
 								UpdatedTime = DateTime.Now,
 								CategoryId = item.CategoryId,
-								ClientId = clientInfo.ClientId.Value
+								ClientId = clientInfo.ClientId.Value,
+								// Tab mới đã có sẵn Id (vd đã lập phương án cho tab trước khi lưu hồ sơ): giữ cả tên tab.
+								Title = item.Title
 							}, dbTransaction, null);
 						}
 					}
@@ -828,6 +834,7 @@ public class ProfileRepository : BaseRepository, IProfileRepository
 					ids = list
 				}, dbTransaction, null, null);
 			}
+			Daos.PhuongAn.PhuongAnSchema.DeleteOrphanTabInstances(db, dbTransaction, clientEntity.Id);
 			dbTransaction.Commit();
 		}
 		return clientInfo.ClientId.Value;

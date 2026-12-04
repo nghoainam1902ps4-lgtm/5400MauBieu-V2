@@ -37,6 +37,7 @@
   <data name="DeleteComplete" xml:space="preserve"><value>Xóa thành công!</value></data>
   <data name="CurrentIsLastest" xml:space="preserve"><value>Không tìm thấy file đồng bộ mới nào!</value></data>
   <data name="UpdateQRCode" xml:space="preserve"><value>Cấu hình QR code</value></data>
+  <data name="UpdatePhuongAn" xml:space="preserve"><value>Phương án, dự án</value></data>
   <data name="UpdateSuccess" xml:space="preserve"><value>Cập nhật thành công. Vui lòng khởi động lại chương trình!</value></data>
   <data name="UpdateReport" xml:space="preserve"><value>Tiến trình thực hiện</value></data>
   <data name="InvalidTime" xml:space="preserve"><value>Thời gian nhập không hợp lệ. Vui lòng thử lại!</value></data>

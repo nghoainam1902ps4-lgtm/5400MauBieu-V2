@@ -70,6 +70,8 @@ public class GD_CapNhat_Check : BaseForm
 
 	private Btn_Switch cbQRCode;
 
+	private Btn_Switch cbPhuongAn;
+
 	private Btn_Switch cbPersonal;
 
 	private Btn_Switch cbClipboard;
@@ -128,6 +130,8 @@ public class GD_CapNhat_Check : BaseForm
 				cbClipboard.Enabled = content.ClipboardCanEdit;
 				cbQRCode.Checked = content.QRCode;
 				cbQRCode.Enabled = content.QRCodeCanEdit;
+				cbPhuongAn.Checked = content.PhuongAn;
+				cbPhuongAn.Enabled = content.PhuongAnCanEdit;
 				_updateVersion = content.UpdateVersion;
 				List<string> updateInfo = rep.Data.UpdateInfo;
 				if ((updateInfo != null && updateInfo.Count > 0) || content.UpdateContent.IsNotNullAndWhiteSpace())
@@ -183,18 +187,19 @@ public class GD_CapNhat_Check : BaseForm
 
 	private void btnUpdate_Click(object sender, EventArgs e)
 	{
+		CustomUpdateModel model = new CustomUpdateModel
+		{
+			Branch = cbBranch.Checked,
+			Clipboard = cbClipboard.Checked,
+			FolderAndDoc = cbFolderAndDoc.Checked,
+			General = cbGeneral.Checked,
+			ImExport = cbImExport.Checked,
+			Personal = cbPersonal.Checked,
+			QRCode = cbQRCode.Checked,
+			PhuongAn = cbPhuongAn.Checked
+		};
 		if (CheckUpdateVersion())
 		{
-			CustomUpdateModel model = new CustomUpdateModel
-			{
-				Branch = cbBranch.Checked,
-				Clipboard = cbClipboard.Checked,
-				FolderAndDoc = cbFolderAndDoc.Checked,
-				General = cbGeneral.Checked,
-				ImExport = cbImExport.Checked,
-				Personal = cbPersonal.Checked,
-				QRCode = cbQRCode.Checked
-			};
 			_busniess.ProcessPackage(this, FormCore.User, model, _appSetting.AppVersion, _appSetting.LinkUpdate + "\\Files", delegate(ResponseModel<string> rep)
 			{
 				if (rep.Status == Status.Success)
@@ -211,7 +216,10 @@ public class GD_CapNhat_Check : BaseForm
 		}
 		else
 		{
-			if (File.Exists(_updateConfig.FileUpdateVersion))
+			// Cùng phiên bản: nhận dữ liệu ở lần khởi động sau. Ghi lựa chọn nhóm dữ liệu của người dùng
+			// (trước đây bị bỏ qua) và xoá dấu "đã nhận" kể cả khi chưa có file phiên bản.
+			File.WriteAllText(_updateConfig.FileUpdateCustom, JsonHelper.Serialize(model));
+			if (File.Exists(_updateConfig.FileUpdateTime))
 			{
 				File.Delete(_updateConfig.FileUpdateTime);
 			}
@@ -312,6 +320,7 @@ public class GD_CapNhat_Check : BaseForm
 		this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
 		this.cbBranch = new Controls.Controls.Btn_Switch();
         this.cbQRCode = new Controls.Controls.Btn_Switch();
+        this.cbPhuongAn = new Controls.Controls.Btn_Switch();
 		this.cbPersonal = new Controls.Controls.Btn_Switch();
 		this.cbClipboard = new Controls.Controls.Btn_Switch();
 		this.cbGeneral = new Controls.Controls.Btn_Switch();
@@ -438,6 +447,7 @@ public class GD_CapNhat_Check : BaseForm
 		this.tableLayoutPanel1.Controls.Add(this.cbGeneral, 2, 0);
 		this.tableLayoutPanel1.Controls.Add(this.cbFolderAndDoc, 0, 1);
 		this.tableLayoutPanel1.Controls.Add(this.cbImExport, 1, 1);
+		this.tableLayoutPanel1.Controls.Add(this.cbPhuongAn, 2, 1);
 		this.tableLayoutPanel1.Location = new System.Drawing.Point(14, 255);
 		this.tableLayoutPanel1.Name = "tableLayoutPanel1";
 		this.tableLayoutPanel1.RowCount = 3;
@@ -461,6 +471,12 @@ public class GD_CapNhat_Check : BaseForm
 		this.cbQRCode.Size = new System.Drawing.Size(188, 24);
 		this.cbQRCode.TabIndex = 28;
 		this.cbQRCode.Label = "Cấu hình QR code";
+		this.cbPhuongAn.Font = new System.Drawing.Font("Microsoft Sans Serif", 12f);
+		this.cbPhuongAn.Location = new System.Drawing.Point(465, 33);
+		this.cbPhuongAn.Name = "cbPhuongAn";
+		this.cbPhuongAn.Size = new System.Drawing.Size(188, 24);
+		this.cbPhuongAn.TabIndex = 29;
+		this.cbPhuongAn.Label = "Phương án, dự án";
 		//this.cbQRCode.UseVisualStyleBackColor = true;
 		//this.cbPersonal.AutoSize = true;
 		this.cbPersonal.Font = new System.Drawing.Font("Microsoft Sans Serif", 12f);

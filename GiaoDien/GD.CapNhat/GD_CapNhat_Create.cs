@@ -57,6 +57,8 @@ public class GD_CapNhat_Create : BaseForm
 
 	private Btn_Switch cbQRCode;
 
+	private Btn_Switch cbPhuongAn;
+
 	private TableLayoutPanel tableLayoutPanel1;
 
 	public GD_CapNhat_Create(IUpdateBusiness business, IAppSetting appSetting)
@@ -80,6 +82,7 @@ public class GD_CapNhat_Create : BaseForm
         cbPersonal.Checked = _viewModel.Personal;
         cbClipboard.Checked = _viewModel.Clipboard;
         cbQRCode.Checked = _viewModel.QRCode;
+        cbPhuongAn.Checked = _viewModel.PhuongAn;
 
     }
 
@@ -181,6 +184,11 @@ public class GD_CapNhat_Create : BaseForm
 		_viewModel.QRCode = cbQRCode.Checked;
 	}
 
+	private void cbPhuongAn_CheckedChanged(object sender, EventArgs e)
+	{
+		_viewModel.PhuongAn = cbPhuongAn.Checked;
+	}
+
 	protected override void Dispose(bool disposing)
 	{
 		if (disposing && components != null)
@@ -208,6 +216,7 @@ public class GD_CapNhat_Create : BaseForm
 		this.btnSelectFolder = new Controls.Controls.Button_5491();
 		this.cbClipboard = new Controls.Controls.Btn_Switch();
 		this.cbQRCode = new Controls.Controls.Btn_Switch();
+		this.cbPhuongAn = new Controls.Controls.Btn_Switch();
 		this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
 		this.tableLayoutPanel1.SuspendLayout();
 		base.SuspendLayout();
@@ -338,6 +347,13 @@ public class GD_CapNhat_Create : BaseForm
 		this.cbQRCode.Size = new System.Drawing.Size(188, 24);
 		this.cbQRCode.TabIndex = 28;
 		this.cbQRCode.Label = "Cấu hình QR code";
+		this.cbPhuongAn.Font = new System.Drawing.Font("Microsoft Sans Serif", 12f);
+		this.cbPhuongAn.Location = new System.Drawing.Point(465, 33);
+		this.cbPhuongAn.Name = "cbPhuongAn";
+		this.cbPhuongAn.Size = new System.Drawing.Size(188, 24);
+		this.cbPhuongAn.TabIndex = 29;
+		this.cbPhuongAn.Label = "Phương án, dự án";
+		this.cbPhuongAn.CheckedChanged += new System.EventHandler(cbPhuongAn_CheckedChanged);
 		//this.cbQRCode.UseVisualStyleBackColor = true;
 		this.cbQRCode.CheckedChanged += new System.EventHandler(cbQRCode_CheckedChanged);
 		this.tableLayoutPanel1.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
@@ -352,6 +368,7 @@ public class GD_CapNhat_Create : BaseForm
 		this.tableLayoutPanel1.Controls.Add(this.cbGeneral, 2, 0);
 		this.tableLayoutPanel1.Controls.Add(this.cbFolderAndDoc, 0, 1);
 		this.tableLayoutPanel1.Controls.Add(this.cbImExport, 1, 1);
+		this.tableLayoutPanel1.Controls.Add(this.cbPhuongAn, 2, 1);
 		this.tableLayoutPanel1.Location = new System.Drawing.Point(12, 117);
 		this.tableLayoutPanel1.Name = "tableLayoutPanel1";
 		this.tableLayoutPanel1.RowCount = 3;

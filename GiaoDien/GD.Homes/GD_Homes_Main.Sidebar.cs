@@ -22,6 +22,7 @@ using GD.KhachHang;
 using GD.QLTep;
 using GD.Homes;
 using GD.Hoso;
+using GD.PhuongAn;
 using GD.Properties;
 using GD.Template;
 using GD.CapNhat;
@@ -241,6 +242,7 @@ public partial class GD_Homes_Main
                 fileManager.IsRootConnect = true;
                 fileManager.Show();
             }))
+            .Add(new SidebarItem("Mẫu phương án / dự án", IconsMenu.ic_view_list, () => Get<GD_PhuongAn_QuanLyMau>().Show()))
             .Add(new SidebarItem("Cấu hình Clipboard", IconsMenu.ic_clipboard, () =>
             {
                 GD_Tienich_ClipboardConfig form = Get<GD_Tienich_ClipboardConfig>();

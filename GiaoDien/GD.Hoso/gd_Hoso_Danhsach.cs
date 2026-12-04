@@ -32,7 +32,7 @@ using Dpi = Controls.Helpers.DpiHelper;
 
 namespace GD.Hoso;
 
-public class gd_Hoso_Danhsach : BaseForm
+public partial class gd_Hoso_Danhsach : BaseForm
 {
 	public delegate void UpdateClientAssetCategory(ProfileClientAssetCategoryModel category, bool changed);
 
@@ -350,6 +350,7 @@ public class gd_Hoso_Danhsach : BaseForm
 		CreateClientAssetTab(clientAssets);
 		_tabControl.SelectedIndex = _tabControl.TabCount - 1;
 		ChangeGridFontSize(FormCore.AppSetting.ProfileFontSize);
+		AddPhuongAnButton();
 	}
 
 	public void RefreshGridData(Grid5491 grid)
@@ -790,6 +791,10 @@ public class gd_Hoso_Danhsach : BaseForm
 			attributeLoaded = true;
 			panel.Controls.Add(checkBox);
 			panel.Controls.Add(checkBox2);
+			// «Chọn» tự nới theo chữ (và theo DPI) nên có thể tràn sang chỗ «Chọn tất cả», che mất công tắc: luôn đặt «Chọn tất cả» sau mép phải của «Chọn».
+			checkBox2.Left = Math.Max(checkBox2.Left, checkBox.Right + Dpi.Scale(8));
+			checkBox.SizeChanged += delegate { checkBox2.Left = checkBox.Right + Dpi.Scale(8); };
+			checkBox2.BringToFront();
 			panel2.Controls.Add(grid5491);
 			tabPage.Controls.Add(panel2);
 			tabPage.Controls.Add(panel);

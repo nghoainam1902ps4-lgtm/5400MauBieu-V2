@@ -17,10 +17,12 @@ using Models.Extensions;
 using Models.Helpers;
 using Models.Interfaces.Core;
 using Models.Interfaces.Main;
+using Models.Interfaces.PhuongAn;
 using Models.Interfaces.Template;
 using Models.Interfaces.Update;
 using Models.Models.Core;
 using Models.Models.Update;
+using Models.PhuongAn;
 using Models.ResourceFiles.Messages;
 using Models.ResourceFiles.Update;
 
@@ -386,7 +388,7 @@ public class UpdateBusiness : IUpdateBusiness
 								File.Delete(files[i]);
 							}
 						}
-						if (createUpdate.Branch || createUpdate.FolderAndDoc || createUpdate.General || createUpdate.Personal || createUpdate.ImExport || createUpdate.Clipboard || createUpdate.QRCode)
+						if (createUpdate.Branch || createUpdate.FolderAndDoc || createUpdate.General || createUpdate.Personal || createUpdate.ImExport || createUpdate.Clipboard || createUpdate.QRCode || createUpdate.PhuongAn)
 						{
 							string filePath = text2 + "\\Update.db";
 							byte[] updateDb = _updateService.GetUpdateDb(user, createUpdate);
@@ -458,7 +460,8 @@ public class UpdateBusiness : IUpdateBusiness
 									UpdateContent = createUpdate.UpdateContent,
 									UpdateVersion = createUpdate.UpdateVersion,
 									Clipboard = createUpdate.Clipboard,
-									QRCode = createUpdate.QRCode
+									QRCode = createUpdate.QRCode,
+									PhuongAn = createUpdate.PhuongAn
 								},
 								UpdateInfo = new List<string>()
 							};
@@ -489,6 +492,10 @@ public class UpdateBusiness : IUpdateBusiness
 							if (createUpdate.QRCode)
 							{
 								contentUpdateVersion.UpdateInfo.Add(UpdateRes.UpdateQRCode);
+							}
+							if (createUpdate.PhuongAn)
+							{
+								contentUpdateVersion.UpdateInfo.Add(UpdateRes.UpdatePhuongAn);
 							}
 							update_VersionEntity.Content = JsonHelper.Serialize(contentUpdateVersion);
 							sQLiteConnection2.Insert(update_VersionEntity, null, null);
@@ -613,6 +620,11 @@ public class UpdateBusiness : IUpdateBusiness
 				Collect(list, "Client_AttributeSearchs", UpdateInternalData<ClientAttributeSearchEntity>(user, loading, updateFolderPath, "Client_AttributeSearchs"));
 				Collect(list, "Client_Attributes", UpdateInternalData<ClientAttributeEntity>(user, loading, updateFolderPath, "Client_Attributes"));
 				Collect(list, "Client_AssetAttributes", UpdateInternalData<ClientAssetAttributeEntity>(user, loading, updateFolderPath, "Client_AssetAttributes"));
+			}
+			// Sau nhóm Hồ sơ mẫu biểu: gán mẫu cho loại hồ sơ cần Template_Folders đã cập nhật.
+			if (content.PhuongAn)
+			{
+				Collect(list, "PA_Templates", UpdateInternalDataForPhuongAn(user, loading, updateFolderPath));
 			}
 			if (content.Clipboard)
 			{
@@ -739,6 +751,46 @@ public class UpdateBusiness : IUpdateBusiness
 		}
 	}
 
+	// Phương án: trộn theo Id thay cho xoá sạch rồi chèn lại, để mẫu do máy nhận tự tạo không bị mất.
+	private ResponseModel UpdateInternalDataForPhuongAn(UserModel user, ILoading loading, string updateFolderPath)
+	{
+		try
+		{
+			loading.ReportProgress(0, "Updating PA_Templates...");
+			bool parseViaFramework = updateFolderPath.StartsWith("\\\\");
+			List<PA_TemplateEntity> templates;
+			List<PA_TemplateFolderEntity> folders;
+			using (SQLiteConnection sQLiteConnection = new SQLiteConnection("Data Source=" + updateFolderPath + "\\Update\\Update.db;Version=3", parseViaFramework))
+			{
+				sQLiteConnection.Open();
+				if (!UpdateTableExists(sQLiteConnection, "PA_Templates"))
+				{
+					// Gói tạo từ bản cũ hoặc không chọn nhóm này: không đụng tới mẫu ở máy nhận.
+					return new ResponseModel
+					{
+						Status = Status.Success
+					};
+				}
+				templates = sQLiteConnection.Query<PA_TemplateEntity>("select * from PA_Templates", null, null, buffered: true, null, null).ToList();
+				folders = UpdateTableExists(sQLiteConnection, "PA_TemplateFolders") ? sQLiteConnection.Query<PA_TemplateFolderEntity>("select * from PA_TemplateFolders", null, null, buffered: true, null, null).ToList() : new List<PA_TemplateFolderEntity>();
+			}
+			ResponseModel<PaMergeReport> merged = MauBieuIoc.Kernel.Get<IPhuongAnService>(new IParameter[0]).MergeSynced(user, templates, folders);
+			return new ResponseModel
+			{
+				Status = merged.Status,
+				Message = merged.Message
+			};
+		}
+		catch (Exception ex)
+		{
+			return new ResponseModel
+			{
+				Status = Status.Fail,
+				Message = ex.Message
+			};
+		}
+	}
+
 	private ResponseModel UpdateInternalDataForPersonal(UserModel user, ILoading loading, string updateFolderPath, string table)
 	{
 		try
@@ -847,6 +899,7 @@ public class UpdateBusiness : IUpdateBusiness
 						responseModel.Data.Content.PersonalCanEdit = responseModel.Data.Content.Personal;
 						responseModel.Data.Content.ClipboardCanEdit = responseModel.Data.Content.Clipboard;
 						responseModel.Data.Content.QRCodeCanEdit = responseModel.Data.Content.QRCode;
+						responseModel.Data.Content.PhuongAnCanEdit = responseModel.Data.Content.PhuongAn;
 						responseModel.Data.Content.FolderAndDocCanEdit = responseModel.Data.Content.FolderAndDoc;
 						responseModel.Data.Content.ImExportCanEdit = responseModel.Data.Content.ImExport;
 						if (File.Exists(_updateConfig.FileUpdateCustom))
@@ -857,6 +910,7 @@ public class UpdateBusiness : IUpdateBusiness
 							responseModel.Data.Content.Personal = responseModel.Data.Content.Personal && customUpdateModel.Personal;
 							responseModel.Data.Content.Clipboard = responseModel.Data.Content.Clipboard && customUpdateModel.Clipboard;
 							responseModel.Data.Content.QRCode = responseModel.Data.Content.QRCode && customUpdateModel.QRCode;
+							responseModel.Data.Content.PhuongAn = responseModel.Data.Content.PhuongAn && customUpdateModel.PhuongAn;
 							responseModel.Data.Content.FolderAndDoc = responseModel.Data.Content.FolderAndDoc && customUpdateModel.FolderAndDoc;
 							responseModel.Data.Content.ImExport = responseModel.Data.Content.ImExport && customUpdateModel.ImExport;
 						}

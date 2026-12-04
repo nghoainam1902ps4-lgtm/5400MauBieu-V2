@@ -32,6 +32,11 @@ public class CreateUpdateModel
 
 	public bool QRCodeCanEdit { get; set; }
 
+	// Mẫu phương án/dự án (PA_Templates, PA_TemplateFolders).
+	public bool PhuongAn { get; set; }
+
+	public bool PhuongAnCanEdit { get; set; }
+
 	public string UpdateVersion { get; set; }
 
 	public string UpdateContent { get; set; }

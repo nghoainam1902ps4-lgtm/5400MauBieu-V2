@@ -23,4 +23,8 @@ public interface ITemplateModuleService
 
 	[OperationContract]
 	ResponseModel DeleteModule(UserModel user, IEnumerable<Guid> ids);
+
+	/// <summary>Các ảnh riêng ("b64:...") đang dùng làm icon cho Menu / Nhóm hồ sơ / Loại hồ sơ, không trùng.</summary>
+	[OperationContract]
+	List<string> GetCustomMenuIcons(UserModel user);
 }

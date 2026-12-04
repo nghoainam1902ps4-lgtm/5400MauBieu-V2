@@ -29,6 +29,26 @@ public class TemplateModuleRepository : BaseRepository, ITemplateModuleRepositor
 		return cnn.Query<ModuleListItemModel>("\r\n            select Id,Title,IsShow as Show,Position,ImgMenu from template_groups\r\n            Order By Position\r\n            ", null, null, buffered: true, null, null).ToList();
 	}
 
+	/// <summary>
+	/// Ảnh riêng (ImgMenu dạng "b64:...") đang dùng ở cả 3 cấp menu, không trùng, theo thứ tự gặp đầu tiên
+	/// (Menu → Nhóm hồ sơ → Loại hồ sơ). Không lọc SiteId: icon không phải dữ liệu riêng của chi nhánh.
+	/// </summary>
+	public List<string> GetCustomMenuIcons(UserModel user)
+	{
+		using IDbConnection cnn = OpenDb();
+		return cnn.Query<string>(@"
+            select ImgMenu from (
+                select ImgMenu, 1 as Lvl, Position from Template_Groups where ImgMenu like 'b64:%'
+                union all
+                select ImgMenu, 2, Position from Template_Categories where ImgMenu like 'b64:%'
+                union all
+                select ImgMenu, 3, Position from Template_Folders where ImgMenu like 'b64:%'
+            )
+            group by ImgMenu
+            order by min(Lvl * 1000000 + ifnull(Position, 0))
+            ").ToList();
+	}
+
 	public ModuleEditModel GetUpdateModule(UserModel user, Guid id)
 	{
 		using IDbConnection cnn = OpenDb();

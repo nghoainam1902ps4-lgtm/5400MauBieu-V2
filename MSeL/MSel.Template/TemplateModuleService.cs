@@ -43,6 +43,11 @@ public class TemplateModuleService : SecurityService, ITemplateModuleService
 		return _templateModuleRepository.GetUpdateModule(user, id);
 	}
 
+	public List<string> GetCustomMenuIcons(UserModel user)
+	{
+		return _templateModuleRepository.GetCustomMenuIcons(user);
+	}
+
 	public ResponseModel UpdateModule(UserModel user, ModuleEditModel model)
 	{
 		ResponseModel responseModel = new ResponseModel();

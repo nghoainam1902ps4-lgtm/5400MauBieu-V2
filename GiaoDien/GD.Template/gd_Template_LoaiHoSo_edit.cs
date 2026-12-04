@@ -96,20 +96,7 @@ public class gd_Template_LoaiHoSo_edit : BaseForm
             .Map(cbAddBreackLine, (FolderEditModel m) => m.IsShowBreakLine);
 		lbSelectedFolderName.Text = updateFolder.SelectedFolderName;
 		_formHelper.Model = updateFolder;
-        string txtimg = _formHelper.Model.ImgMenu;
-        if (txtimg != null)
-        {
-            Bitmap menuIcon = null;
-            var propertyInfo = typeof(IconsMenu).GetProperty(txtimg, BindingFlags.Static | BindingFlags.Public);
-            menuIcon = (Bitmap)propertyInfo.GetValue(null, null);
-            ImgMenu.Image = menuIcon;
-            ImgMenu.Text = txtimg;
-        }
-        else
-        {
-            ImgMenu.Image = IconsMenu.blank;
-            ImgMenu.Text = "blank";
-        }
+        ImgMenu.SetMenuIcon(_formHelper.Model.ImgMenu, "blank");
     }
 
 	private void _cbGroups_SelectedIndexChanged(object sender, EventArgs e)
@@ -126,17 +113,14 @@ public class gd_Template_LoaiHoSo_edit : BaseForm
     }
     private void _btImage_Click(object sender, EventArgs e)
     {
-        gd_template_Img_Menu obj = new gd_template_Img_Menu();
-        obj.SuccessFunc = delegate (string txtimg, string txtimg2)
+        using (gd_template_Img_Menu obj = new gd_template_Img_Menu { CurrentKey = ImgMenu.GetMenuIconKey() })
         {
-            Bitmap menuIcon = null;
-            var propertyInfo = typeof(IconsMenu).GetProperty(txtimg, BindingFlags.Static | BindingFlags.Public);
-            menuIcon = (Bitmap)propertyInfo.GetValue(null, null);
-            ImgMenu.Image = menuIcon;
-            ImgMenu.Text = txtimg;
-            ImgMenu.Name = txtimg;
-        };
-        obj.ShowDialog();
+            obj.SuccessFunc = delegate (string txtimg, string txtimg2)
+            {
+                ImgMenu.SetMenuIcon(txtimg, "blank");
+            };
+            obj.ShowDialog(); // Không truyền owner: BaseForm đã tự gán Owner = MainForm, gán lại sẽ lỗi "circular control reference".
+        }
     }
     private void _btSave_Click(object sender, EventArgs e)
 	{

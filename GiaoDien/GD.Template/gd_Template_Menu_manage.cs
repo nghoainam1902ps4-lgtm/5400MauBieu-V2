@@ -140,22 +140,6 @@ public class gd_Template_Menu_manage : BaseForm
         Close();
     }
 
-        private Bitmap ResizeIcon(Bitmap originalIcon, int width, int height)
-        {
-            if (originalIcon == null) return null;
-            
-            Bitmap resizedIcon = new Bitmap(width, height);
-            using (Graphics g = Graphics.FromImage(resizedIcon))
-            {
-                g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
-                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
-                g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
-                g.CompositingQuality = System.Drawing.Drawing2D.CompositingQuality.HighQuality;
-                g.DrawImage(originalIcon, 0, 0, width, height);
-            }
-            return resizedIcon;
-        }
-
         private void LoadData()
     {
         _suppressSwitchSave = true;
@@ -170,29 +154,8 @@ public class gd_Template_Menu_manage : BaseForm
                 dataGridViewRow.Cells[_col_Title.Index].Value = module.Title;
                 dataGridViewRow.Cells[_col_Position.Index].Value = module.Position;
                 //dataGridViewRow.Cells[_col_Image.Index].Value = IconsMenu.ic_work;
-                Bitmap menuIcon = null;
-                if (string.IsNullOrEmpty(module.ImgMenu))
-                {
-                    menuIcon = IconsMenu.ic_work;
-                }
-                else
-                {
-                    var propertyInfo = typeof(IconsMenu).GetProperty(module.ImgMenu, BindingFlags.Static | BindingFlags.Public);
-                    if (propertyInfo != null)
-                    {
-                        menuIcon = propertyInfo.GetValue(null, null) as Bitmap;
-
-                        if (menuIcon == null)
-                        {
-                            menuIcon = IconsMenu.ic_work;
-                        }
-                    }
-                    else
-                    {
-                        menuIcon = IconsMenu.ic_work;
-                    }
-                }
-                dataGridViewRow.Cells[_col_Image.Index].Value = ResizeIcon(menuIcon, 24, 24);
+                // Ảnh 24x24 lấy từ cache dùng chung (không tạo Bitmap mới mỗi dòng).
+                dataGridViewRow.Cells[_col_Image.Index].Value = MenuIconStore.Get(module.ImgMenu, "ic_work", 24);
             }
         }
         finally

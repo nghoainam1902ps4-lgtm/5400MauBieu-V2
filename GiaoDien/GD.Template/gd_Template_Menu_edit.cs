@@ -48,19 +48,7 @@ public class gd_Template_Menu_edit : BaseForm
 	{
 		_formHelper.Map(_cbIsShow, (ModuleEditModel m) => m.IsShow).Map(_txtTitle, (ModuleEditModel m) => m.Title).Map(_txtPosition, (ModuleEditModel m) => m.Position).Map(new ImageButtonWrapper_5491(_imgMenu), (ModuleEditModel m) => m.ImgMenu);
 		_formHelper.Model = _templateModuleService.GetUpdateModule(FormCore.User, id);
-        string txtimg = _formHelper.Model.ImgMenu;
-		if (txtimg != null)
-		{
-			Bitmap menuIcon = null;
-			var propertyInfo = typeof(IconsMenu).GetProperty(txtimg, BindingFlags.Static | BindingFlags.Public);
-			menuIcon = (Bitmap)propertyInfo.GetValue(null, null);
-			_imgMenu.Image = menuIcon;
-		}
-		else
-		{
-			_imgMenu.Image = IconsMenu.ic_work;
-			_imgMenu.Text = "ic_work";
-        }
+        _imgMenu.SetMenuIcon(_formHelper.Model.ImgMenu, "ic_work");
     }
 
 	private void f_template_module_edit_Load(object sender, EventArgs e)
@@ -68,17 +56,14 @@ public class gd_Template_Menu_edit : BaseForm
 	}
     private void _btImage_Click(object sender, EventArgs e)
     {
-        gd_template_Img_Menu obj = new gd_template_Img_Menu();
-        obj.SuccessFunc = delegate (string txtimg, string txtimg2)
+        using (gd_template_Img_Menu obj = new gd_template_Img_Menu { CurrentKey = _imgMenu.GetMenuIconKey() })
         {
-            Bitmap menuIcon = null;
-            var propertyInfo = typeof(IconsMenu).GetProperty(txtimg, BindingFlags.Static | BindingFlags.Public);
-            menuIcon = (Bitmap)propertyInfo.GetValue(null, null);
-            _imgMenu.Image = menuIcon;
-            _imgMenu.Text = txtimg;
-            _imgMenu.Name = txtimg;
-        };
-        obj.ShowDialog();
+            obj.SuccessFunc = delegate (string txtimg, string txtimg2)
+            {
+                _imgMenu.SetMenuIcon(txtimg, "ic_work");
+            };
+            obj.ShowDialog(); // Không truyền owner: BaseForm đã tự gán Owner = MainForm, gán lại sẽ lỗi "circular control reference".
+        }
     }
     private void _btSave_Click(object sender, EventArgs e)
 	{

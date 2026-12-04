@@ -57,7 +57,7 @@ public class gd_Template_NhomHoSo_add : BaseForm
 		_cbGroups.SelectedValue = groupId;
 		_formHelper.Map(_cbIsShow, (CategoryCreateModel m) => m.IsShow).Map(_txtTitle, (CategoryCreateModel m) => m.Title).Map(_txtPosition, (CategoryCreateModel m) => m.Position)
 			.Map(cbAddBreackLine, (CategoryCreateModel m) => m.IsShowBreakLine).Map(new ImageButtonWrapper_5491(ImgMenu), (CategoryCreateModel m) => m.ImgMenu);
-		ImgMenu.Text = "blank";
+		ImgMenu.SetMenuIcon("blank", "blank");
     }
 
 	private void f_template_category_add_Load(object sender, EventArgs e)
@@ -65,17 +65,14 @@ public class gd_Template_NhomHoSo_add : BaseForm
 	}
     private void _btImage_Click(object sender, EventArgs e)
     {
-        gd_template_Img_Menu obj = new gd_template_Img_Menu();
-        obj.SuccessFunc = delegate (string txtimg, string txtimg2)
+        using (gd_template_Img_Menu obj = new gd_template_Img_Menu { CurrentKey = ImgMenu.GetMenuIconKey() })
         {
-            Bitmap menuIcon = null;
-            var propertyInfo = typeof(IconsMenu).GetProperty(txtimg, BindingFlags.Static | BindingFlags.Public);
-            menuIcon = (Bitmap)propertyInfo.GetValue(null, null);
-            ImgMenu.Image = menuIcon;
-            ImgMenu.Text = txtimg;
-            ImgMenu.Name = txtimg;
-        };
-        obj.ShowDialog();
+            obj.SuccessFunc = delegate (string txtimg, string txtimg2)
+            {
+                ImgMenu.SetMenuIcon(txtimg, "blank");
+            };
+            obj.ShowDialog(); // Không truyền owner: BaseForm đã tự gán Owner = MainForm, gán lại sẽ lỗi "circular control reference".
+        }
     }
     private void _btSave_Click(object sender, EventArgs e)
 	{

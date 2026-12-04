@@ -58,7 +58,7 @@ public class gd_Template_Menu_add : BaseForm
 		_cbIsShow.Checked = true;
 		//_formHelper.Map(_cbIsShow, (ModuleCreateModel m) => m.IsShow).Map(_txtTitle, (ModuleCreateModel m) => m.Title).Map(_txtPosition, (ModuleCreateModel m) => m.Position);
         _formHelper.Map(_cbIsShow, (ModuleCreateModel m) => m.IsShow).Map(_txtTitle, (ModuleCreateModel m) => m.Title).Map(_txtPosition, (ModuleCreateModel m) => m.Position).Map(new ImageButtonWrapper_5491(_imgMenu), (ModuleCreateModel m) => m.ImgMenu);
-		_imgMenu.Text = "ic_work";
+		_imgMenu.SetMenuIcon("ic_work", "ic_work");
     }
 
 	private void _btSave_Click(object sender, EventArgs e)
@@ -84,17 +84,14 @@ public class gd_Template_Menu_add : BaseForm
 	}
     private void _btImage_Click(object sender, EventArgs e)
     {
-            gd_template_Img_Menu obj = new gd_template_Img_Menu();
-            obj.SuccessFunc = delegate (string txtimg,string txtimg2)
+        using (gd_template_Img_Menu obj = new gd_template_Img_Menu { CurrentKey = _imgMenu.GetMenuIconKey() })
+        {
+            obj.SuccessFunc = delegate (string txtimg, string txtimg2)
             {
-                Bitmap menuIcon = null;
-                var propertyInfo = typeof(IconsMenu).GetProperty(txtimg, BindingFlags.Static | BindingFlags.Public);
-                menuIcon = (Bitmap)propertyInfo.GetValue(null, null);
-				_imgMenu.Image = menuIcon;
-                _imgMenu.Text = txtimg;
-				_imgMenu.Name = txtimg;
+                _imgMenu.SetMenuIcon(txtimg, "ic_work");
             };
-            obj.ShowDialog(); 
+            obj.ShowDialog(); // Không truyền owner: BaseForm đã tự gán Owner = MainForm, gán lại sẽ lỗi "circular control reference".
+        }
     }
     protected override void Dispose(bool disposing)
 	{

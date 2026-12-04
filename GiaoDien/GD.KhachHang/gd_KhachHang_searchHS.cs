@@ -821,49 +821,10 @@ namespace GD.KhachHang
             this.Text = $"Tìm kiếm hồ sơ, mẫu biểu - Tìm thấy {results.Count} kết quả";
         }
 
-        private Bitmap ResizeIcon(Bitmap originalIcon, int width, int height)
+        /// <summary>Icon 24x24 dùng chung từ cache (tìm kiếm chạy theo từng phím gõ: không tạo Bitmap mới mỗi dòng).</summary>
+        private static Bitmap LoadMenuIcon(string iconName)
         {
-            if (originalIcon == null) return null;
-            
-            Bitmap resizedIcon = new Bitmap(width, height);
-            using (Graphics g = Graphics.FromImage(resizedIcon))
-            {
-                g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
-                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
-                g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
-                g.CompositingQuality = System.Drawing.Drawing2D.CompositingQuality.HighQuality;
-                g.DrawImage(originalIcon, 0, 0, width, height);
-            }
-            return resizedIcon;
-        }
-
-        private Bitmap LoadMenuIcon(string iconName)
-        {
-            Bitmap menuIcon = null;
-            
-            if (string.IsNullOrEmpty(iconName))
-            {
-                menuIcon = IconsMenu.blank; // Default icon
-            }
-            else
-            {
-                var propertyInfo = typeof(IconsMenu).GetProperty(iconName, BindingFlags.Static | BindingFlags.Public);
-                if (propertyInfo != null)
-                {
-                    menuIcon = propertyInfo.GetValue(null, null) as Bitmap;
-
-                    if (menuIcon == null)
-                    {
-                        menuIcon = IconsMenu.blank; // Fallback to default
-                    }
-                }
-                else
-                {
-                    menuIcon = IconsMenu.blank; // Fallback to default
-                }
-            }
-            
-            return ResizeIcon(menuIcon, 24, 24);
+            return MenuIconStore.Get(iconName, "blank", 24);
         }
 
         private MenuModel GetSelectedModule()

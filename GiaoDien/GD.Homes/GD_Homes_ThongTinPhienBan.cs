@@ -71,7 +71,7 @@ public class GD_Homes_ThongTinPhienBan : BaseForm
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(412, 41);
             this.label4.TabIndex = 9;
-            this.label4.Text = "5491 Mẫu biểu - Phiên bản 1.0.2\r\nCopyright ©  2025";
+            this.label4.Text = "5491 Mẫu biểu - Phiên bản 1.0.3\r\nCopyright ©  2025";
             this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label1

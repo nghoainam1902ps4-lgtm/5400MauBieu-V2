@@ -159,29 +159,7 @@ public class gd_Template_LoaiHoSo_copy : BaseForm
 			dataGridViewRow.Cells[_col_select.Index].Value = true;
 			dataGridViewRow.Cells[_col_Title.Index].Value = folder.Title;
 			//them iconmenu
-            Bitmap menuIcon = null;
-            if (string.IsNullOrEmpty(folder.ImgMenu))
-            {
-                menuIcon = IconsMenu.blank;
-            }
-            else
-            {
-                var propertyInfo = typeof(IconsMenu).GetProperty(folder.ImgMenu, BindingFlags.Static | BindingFlags.Public);
-                if (propertyInfo != null)
-                {
-                    menuIcon = propertyInfo.GetValue(null, null) as Bitmap;
-
-                    if (menuIcon == null)
-                    {
-                        menuIcon = IconsMenu.blank;
-                    }
-                }
-                else
-                {
-                    menuIcon = IconsMenu.blank;
-                }
-            }
-            dataGridViewRow.Cells[_col_Image.Index].Value = menuIcon;
+            dataGridViewRow.Cells[_col_Image.Index].Value = MenuIconStore.Get(folder.ImgMenu, "blank");
 			//het them
         }
 	}

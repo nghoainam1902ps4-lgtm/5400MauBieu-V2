@@ -16,4 +16,6 @@ public interface ITemplateModuleRepository
 	ResponseModel UpdateModule(UserModel user, ModuleEditModel model);
 
 	ResponseModel DeleteModule(UserModel user, IEnumerable<Guid> ids);
+
+	List<string> GetCustomMenuIcons(UserModel user);
 }

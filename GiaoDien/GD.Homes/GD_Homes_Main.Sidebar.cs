@@ -161,7 +161,7 @@ public partial class GD_Homes_Main
             }
             foreach (MenuModel menu in menus)
             {
-                items.Add(BuildDatabaseItem(menu, IconsMenu.ic_work));
+                items.Add(BuildDatabaseItem(menu, MenuIconStore.Get("ic_work")));
             }
         }
         catch (Exception ex)
@@ -182,7 +182,7 @@ public partial class GD_Homes_Main
         {
             foreach (MenuModel sub in menu.SubMenus)
             {
-                item.Add(BuildDatabaseItem(sub, IconsMenu.blank));
+                item.Add(BuildDatabaseItem(sub, MenuIconStore.Get("blank")));
             }
         }
         else
@@ -192,19 +192,10 @@ public partial class GD_Homes_Main
         return item;
     }
 
-    /// <summary>Icon theo tên thuộc tính trong IconsMenu (cột ImgMenu); null nếu không có.</summary>
+    /// <summary>Icon theo cột ImgMenu (tên icon có sẵn hoặc ảnh riêng); null nếu không có.</summary>
     private static Bitmap MenuIcon(string name)
     {
-        if (string.IsNullOrEmpty(name))
-        {
-            return null;
-        }
-        PropertyInfo property = typeof(IconsMenu).GetProperty(name, BindingFlags.Static | BindingFlags.Public);
-        if (property == null || property.PropertyType != typeof(Bitmap))
-        {
-            return null;
-        }
-        return (Bitmap)property.GetValue(null, null);
+        return MenuIconStore.Get(name);
     }
 
     private SidebarItem BuildDataMenu()

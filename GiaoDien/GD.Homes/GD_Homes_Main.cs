@@ -430,23 +430,7 @@ public partial class GD_Homes_Main : FormCore, IMainForm
             //Them doan nay
             foreach (MenuModel menu in menus)
             {
-                Bitmap menuIcon = null;
-                if (!string.IsNullOrEmpty(menu.ImgMenu))
-                {
-                    var propertyInfo = typeof(IconsMenu).GetProperty(menu.ImgMenu, BindingFlags.Static | BindingFlags.Public);
-                    if (propertyInfo != null && propertyInfo.PropertyType == typeof(Bitmap))
-                    {
-                        menuIcon = (Bitmap)propertyInfo.GetValue(null, null);
-                    }
-                    else
-                    {
-
-                    }
-                }
-                if (menuIcon == null)
-                {
-                    menuIcon = IconsMenu.ic_work;
-                }
+                Bitmap menuIcon = MenuIconStore.Get(menu.ImgMenu, "ic_work");
                 ToolStripMenuItem toolStripMenuItem = new ToolStripMenuItem(menu.Title, menuIcon);
                 if (menu.ShowSeparatorBefore)
                 {
@@ -649,22 +633,7 @@ public partial class GD_Homes_Main : FormCore, IMainForm
         foreach (MenuModel menu in menus)
         {
             //lay icon menu
-            Bitmap menuIcon = null;
-            if (!string.IsNullOrEmpty(menu.ImgMenu))
-            {
-                var propertyInfo = typeof(IconsMenu).GetProperty(menu.ImgMenu, BindingFlags.Static | BindingFlags.Public);
-                if (propertyInfo != null && propertyInfo.PropertyType == typeof(Bitmap))
-                {
-                    menuIcon = (Bitmap)propertyInfo.GetValue(null, null);
-                }
-                else
-                {
-                }
-            }
-            if (menuIcon == null)
-            {
-                menuIcon = IconsMenu.blank;
-            }
+            Bitmap menuIcon = MenuIconStore.Get(menu.ImgMenu, "blank");
             //end
             ToolStripMenuItem toolStripMenuItem = new ToolStripMenuItem(menu.Title, menuIcon, delegate
             {
@@ -709,22 +678,7 @@ public partial class GD_Homes_Main : FormCore, IMainForm
             });
             if (!string.IsNullOrWhiteSpace(menu.ShortcutKeyString) && (menu.SubMenus == null || menu.SubMenus.Count == 0))
             {
-                Bitmap menuIcon2 = null;
-                if (!string.IsNullOrEmpty(menu.ImgMenu))
-                {
-                    var propertyInfo = typeof(IconsMenu).GetProperty(menu.ImgMenu, BindingFlags.Static | BindingFlags.Public);
-                    if (propertyInfo != null && propertyInfo.PropertyType == typeof(Bitmap))
-                    {
-                        menuIcon2 = (Bitmap)propertyInfo.GetValue(null, null);
-                    }
-                    else
-                    {
-                    }
-                }
-                if (menuIcon2 == null)
-                {
-                    menuIcon2 = IconsMenu.blank;
-                }
+                Bitmap menuIcon2 = MenuIconStore.Get(menu.ImgMenu, "blank");
                 //toolStripMenuItem.Text = "(" + menu.ShortcutKeyString + ") " + toolStripMenuItem.Text;
                 toolStripMenuItem.Text = toolStripMenuItem.Text;
                 toolStripMenuItem.Image = menuIcon2;

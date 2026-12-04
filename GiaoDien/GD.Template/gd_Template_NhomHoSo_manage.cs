@@ -162,22 +162,6 @@ public class gd_Template_NhomHoSo_manage : BaseForm
 		Close();
 	}
 
-	private Bitmap ResizeIcon(Bitmap originalIcon, int width, int height)
-	{
-		if (originalIcon == null) return null;
-		
-		Bitmap resizedIcon = new Bitmap(width, height);
-		using (Graphics g = Graphics.FromImage(resizedIcon))
-		{
-			g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
-			g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
-			g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
-			g.CompositingQuality = System.Drawing.Drawing2D.CompositingQuality.HighQuality;
-			g.DrawImage(originalIcon, 0, 0, width, height);
-		}
-		return resizedIcon;
-	}
-
 	private void LoadData()
 	{
 		_suppressSwitchSave = true;
@@ -197,29 +181,8 @@ public class gd_Template_NhomHoSo_manage : BaseForm
 				dataGridViewRow.Cells[_col_Title.Index].Value = category.Title;
 				dataGridViewRow.Cells[_col_Position.Index].Value = category.Position;
             //Them icon menu
-            Bitmap menuIcon = null;
-            if (string.IsNullOrEmpty(category.ImgMenu))
-            {
-                menuIcon = IconsMenu.blank;
-            }
-            else
-            {
-                var propertyInfo = typeof(IconsMenu).GetProperty(category.ImgMenu, BindingFlags.Static | BindingFlags.Public);
-                if (propertyInfo != null)
-                {
-                    menuIcon = propertyInfo.GetValue(null, null) as Bitmap;
-
-                    if (menuIcon == null)
-                    {
-                        menuIcon = IconsMenu.blank;
-                    }
-                }
-                else
-                {
-                    menuIcon = IconsMenu.blank;
-                }
-            }
-            dataGridViewRow.Cells[_col_Image.Index].Value = ResizeIcon(menuIcon, 24, 24);
+            // Ảnh 24x24 lấy từ cache dùng chung (không tạo Bitmap mới mỗi dòng).
+            dataGridViewRow.Cells[_col_Image.Index].Value = MenuIconStore.Get(category.ImgMenu, "blank", 24);
             //end
         }
 		}

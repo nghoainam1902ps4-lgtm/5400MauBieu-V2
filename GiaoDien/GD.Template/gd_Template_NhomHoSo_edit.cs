@@ -60,34 +60,18 @@ public class gd_Template_NhomHoSo_edit : BaseForm
 		_formHelper.Map(_cbIsShow, (CategoryEditModel m) => m.IsShow).Map(_txtTitle, (CategoryEditModel m) => m.Title).Map(_txtPosition, (CategoryEditModel m) => m.Position)
 			.Map(cbAddBreackLine, (CategoryEditModel m) => m.IsShowBreakLine).Map(new ImageButtonWrapper_5491(ImgMenu), (CategoryEditModel m) => m.ImgMenu);
 		_formHelper.Model = updateCategory;
-        string txtimg = _formHelper.Model.ImgMenu;
-        if (txtimg != null)
-        {
-            Bitmap menuIcon = null;
-            var propertyInfo = typeof(IconsMenu).GetProperty(txtimg, BindingFlags.Static | BindingFlags.Public);
-            menuIcon = (Bitmap)propertyInfo.GetValue(null, null);
-            ImgMenu.Image = menuIcon;
-			ImgMenu.Text = txtimg;
-        }
-        else
-        {
-            ImgMenu.Image = IconsMenu.blank;
-            ImgMenu.Text = "blank";
-        }
+        ImgMenu.SetMenuIcon(_formHelper.Model.ImgMenu, "blank");
     }
     private void _btImage_Click(object sender, EventArgs e)
     {
-        gd_template_Img_Menu obj = new gd_template_Img_Menu();
-        obj.SuccessFunc = delegate (string txtimg, string txtimg2)
+        using (gd_template_Img_Menu obj = new gd_template_Img_Menu { CurrentKey = ImgMenu.GetMenuIconKey() })
         {
-            Bitmap menuIcon = null;
-            var propertyInfo = typeof(IconsMenu).GetProperty(txtimg, BindingFlags.Static | BindingFlags.Public);
-            menuIcon = (Bitmap)propertyInfo.GetValue(null, null);
-            ImgMenu.Image = menuIcon;
-            ImgMenu.Text = txtimg;
-            ImgMenu.Name = txtimg;
-        };
-        obj.ShowDialog();
+            obj.SuccessFunc = delegate (string txtimg, string txtimg2)
+            {
+                ImgMenu.SetMenuIcon(txtimg, "blank");
+            };
+            obj.ShowDialog(); // Không truyền owner: BaseForm đã tự gán Owner = MainForm, gán lại sẽ lỗi "circular control reference".
+        }
     }
     private void f_template_category_edit_Load(object sender, EventArgs e)
 	{

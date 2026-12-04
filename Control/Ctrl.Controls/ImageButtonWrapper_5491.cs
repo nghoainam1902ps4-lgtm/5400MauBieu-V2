@@ -1,4 +1,6 @@
-﻿using Controls.Interfaces;
+﻿using Controls.Controls;
+using Controls.Interfaces;
+using Models.ResourceFiles.Core;
 using Sunny.UI;
 
 public class ImageButtonWrapper_5491 : IApcControl
@@ -10,10 +12,15 @@ public class ImageButtonWrapper_5491 : IApcControl
         _imageButton = imageButton;
     }
 
+    /// <summary>Key icon menu: giữ ở Tag, Text của nút chỉ để hiển thị (xem <see cref="MenuIconButtonExtensions"/>).</summary>
     public string Text
     {
-        get => _imageButton.Text;
-        set => _imageButton.Text = value;
+        get => _imageButton.GetMenuIconKey();
+        set
+        {
+            _imageButton.Tag = value;
+            _imageButton.Text = MenuIconStore.DisplayName(value);
+        }
     }
 
     public string Label
